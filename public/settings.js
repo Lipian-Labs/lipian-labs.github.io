@@ -15,7 +15,7 @@
       name: "theme",
       key: "lipian-labs-theme",
       attribute: "data-theme",
-      values: ["dark", "light", "paper", "crimson", "mint", "mono", AUTO],
+      values: ["dark", "light", "paper", "crimson", "mint", "mono", "frost", "frost-dark", "blush", "blush-dark", "chalk", AUTO],
       fallback: "dark",
     },
     {

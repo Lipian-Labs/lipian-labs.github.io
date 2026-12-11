@@ -13,6 +13,11 @@ export const themes: Choice[] = [
   { value: "crimson", label: "Crimson", note: "Crimson and cream" },
   { value: "mint", label: "Mint", note: "Trial: pale mint, ink, red accent" },
   { value: "mono", label: "Mono", note: "Trial: black, white, lime accent" },
+  { value: "frost", label: "Frost", note: "Trial: mint white, ink, lime accent" },
+  { value: "frost-dark", label: "Frost dark", note: "Trial: ink, mint white, lime accent" },
+  { value: "blush", label: "Blush", note: "Trial: pink white, ink, lime accent" },
+  { value: "blush-dark", label: "Blush dark", note: "Trial: ink, pink white, lime accent" },
+  { value: "chalk", label: "Chalk", note: "Trial: off-white, ink, lime accent" },
   { value: "auto", label: "Auto", note: "Dark or Light, as the system" },
 ];
 

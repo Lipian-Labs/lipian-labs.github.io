@@ -50,3 +50,46 @@
   --on-accent: #0c0c0c;
   color-scheme: dark;
 }
+
+/* Trial pairs for a light page that is not lime: a near-white ground with a faint tint, the ink
+   for text, and the lime kept as the accent only. Each tint has a dark twin, the tint as the ink.
+   Chalk has no tint; its dark twin is Mono. */
+[data-theme="frost"] {
+  --bg: #f1f7f1;
+  --fg: #16210a;
+  --accent: #b8f135;
+  --on-accent: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="frost-dark"] {
+  --bg: #121614;
+  --fg: #e6f2e8;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: dark;
+}
+
+[data-theme="blush"] {
+  --bg: #fbf1f1;
+  --fg: #1f1416;
+  --accent: #b8f135;
+  --on-accent: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="blush-dark"] {
+  --bg: #181214;
+  --fg: #f6e6e8;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: dark;
+}
+
+[data-theme="chalk"] {
+  --bg: #f6f6f2;
+  --fg: #141414;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: light;
+}

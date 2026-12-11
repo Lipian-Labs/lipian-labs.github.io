@@ -83,8 +83,15 @@ Two trial themes are plainer, in the spirit of a flat poster: one ground, one in
 |---|---|---|---|---|---|
 | Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | Trial |
 | Mono | `#0c0c0c` | `#f2f2ee` | `#b8f135` | 17.4:1 | Trial |
+| Frost | `#f1f7f1` | `#16210a` | `#b8f135` | 15.4:1 | Trial: mint white |
+| Frost dark | `#121614` | `#e6f2e8` | `#b8f135` | 15.8:1 | Trial |
+| Blush | `#fbf1f1` | `#1f1416` | `#b8f135` | 16.2:1 | Trial: pink white |
+| Blush dark | `#181214` | `#f6e6e8` | `#b8f135` | 15.3:1 | Trial |
+| Chalk | `#f6f6f2` | `#141414` | `#b8f135` | 17.0:1 | Trial: off-white; its dark twin is Mono |
 
 Text on the accent is at least 5.3:1 in each (calculated from the colour values).
+
+Frost, Blush and Chalk are trials of a light page that is not lime: a near-white ground, with the lime kept as the accent. The lime is only 1.2:1 against those grounds, so there it is a fill behind ink text, never text or a line on its own.
 
 ### Layout
 
