@@ -1,5 +1,12 @@
 ---
-import { backdrops, corners, fontSets, themes } from "../data/settings";
+import { backdrops, corners, fontSets, layouts, themes } from "../data/settings";
+
+// The groups that need no sample beside each choice.
+const plainGroups = [
+  { legend: "Layout", name: "layout", choices: layouts },
+  { legend: "Background", name: "backdrop", choices: backdrops },
+  { legend: "Corners", name: "corners", choices: corners },
+];
 ---
 
 <aside class="settings frame" id="settings" aria-labelledby="settings-title" data-settings-panel hidden>
@@ -47,34 +54,21 @@ import { backdrops, corners, fontSets, themes } from "../data/settings";
       </div>
     </fieldset>
 
-    <fieldset class="settings__group">
-      <legend class="caption">Background</legend>
-      <div class="settings__choices">
-        {
-          backdrops.map(({ value, label, note }) => (
-            <label class="choice choice--plain" data-panel-item>
-              <input type="radio" name="backdrop" value={value} />
-              <span class="choice__label">{label}</span>
-              <span class="choice__note">{note}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
-
-    <fieldset class="settings__group">
-      <legend class="caption">Corners</legend>
-      <div class="settings__choices">
-        {
-          corners.map(({ value, label, note }) => (
-            <label class="choice choice--plain" data-panel-item>
-              <input type="radio" name="corners" value={value} />
-              <span class="choice__label">{label}</span>
-              <span class="choice__note">{note}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
+    {
+      plainGroups.map(({ legend, name, choices }) => (
+        <fieldset class="settings__group">
+          <legend class="caption">{legend}</legend>
+          <div class="settings__choices">
+            {choices.map(({ value, label, note }) => (
+              <label class="choice choice--plain" data-panel-item>
+                <input type="radio" name={name} value={value} />
+                <span class="choice__label">{label}</span>
+                <span class="choice__note">{note}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
   </div>
 </aside>

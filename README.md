@@ -34,7 +34,7 @@ npm run preview
 | `src/data/settings.ts` | The choices offered in the settings panel. |
 | `src/components/glyphs.ts`, `PixelText.astro` | The pixel lettering, drawn as an inline SVG in the current text colour. |
 | `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
-| `src/styles/` | `site.css` (layout and backgrounds), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `settings.css` (the panel). |
+| `src/styles/` | `site.css` (layout, the scrolling shell and scroll bars), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `backdrops.css` (backgrounds and the stage), `simple.css` (the Simple layout), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
 | `src/scripts/backdrop.ts` | Runs the Background setting: downloads the chosen background's module and starts or stops it. |
 | `src/scripts/shimmer.ts`, `model.ts`, `wireframe.ts`, `scene.ts` | The Shimmer, 3D blocks, 3D wireframe and Image backgrounds. `canvas.ts` and `letters.ts` are what they share. |
@@ -47,12 +47,13 @@ npm run preview
 
 ## Settings
 
-The Settings button in the top bar opens a panel with four independent choices: colour theme, font set, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
+The Settings button in the top bar opens a panel with five independent choices: colour theme, font set, layout, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
 | Colour theme | `lipian-labs-theme` | `data-theme` | Dark |
 | Font set | `lipian-labs-fonts` | `data-fonts` | Pixel |
+| Layout | `lipian-labs-layout` | `data-layout` | HUD |
 | Background | `lipian-labs-backdrop` | `data-backdrop` | Grid |
 | Corners | `lipian-labs-corners` | `data-corners` | Cut |
 
@@ -74,6 +75,30 @@ Each theme is two colours, a background and an ink, set as the CSS variables `--
 | Auto | | | Dark or Light, following the system setting. |
 
 The three trial themes are there to be compared with the four chosen ones. To remove one, delete its block in `themes.css`, its name in the `SETTINGS` table in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
+
+Four more trial themes are plainer, in the spirit of a flat poster: one ground, one ink and one accent. The accent (`--accent`, with `--on-accent` for text on it) colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model. A theme without a third colour uses its ink as the accent.
+
+| Theme | Background | Ink | Accent | Text contrast | Note |
+|---|---|---|---|---|---|
+| Acid | `#0a0a0a` | `#c8ff2e` | `#7fe9ff` | 16.8:1 | Trial |
+| Pink | `#0b0b0b` | `#f4f4f0` | `#ff2d8a` | 17.9:1 | Trial |
+| Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | Trial |
+| Mono | `#0c0c0c` | `#f2f2ee` | `#b8f135` | 17.4:1 | Trial |
+
+Text on the accent is at least 5.3:1 in each (calculated from the colour values).
+
+### Layout
+
+| Choice | What it shows |
+|---|---|
+| HUD (default) | Frames with corner marks, captions, grid and scan lines. |
+| Simple | The same page with almost nothing on it: no frames, corner marks, captions, grid or scan lines; wide margins; one rule between sections; flat cards with room around the text. |
+
+Simple is `src/styles/simple.css`, a set of overrides under `[data-layout="simple"]`: the markup is the same. It works with every theme, font set, background and corner choice. The Grid background shows as a plain page in Simple.
+
+### Scrolling
+
+When scripts run, `public/settings.js` adds the class `shell` to `<html>`: the top bar then stays put and only the page under it (`.page`) scrolls, so the scroll bar starts below the bar. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
 
 ### Font sets
 
@@ -97,17 +122,17 @@ To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` tab
 | Shimmer | A field of small squares in faint shades of the theme's ink, a few of which glow and fade at random. |
 | 3D blocks | The pixel "LL" of the logo built from solid blocks, swaying slowly and leaning a little towards the pointer. Drawn with [three.js](https://threejs.org) (MIT). |
 | 3D wireframe | The same "LL" as an outline, with the same movement. Drawn by hand on a canvas, with no library. |
-| Image | A still isometric drawing of a yard of blocks with the "LL" standing in the middle, along the bottom of the window. |
+| Image | A still isometric drawing of a yard of blocks with the "LL" standing in the middle, shown in the hero. |
 | Off | A plain page in the theme's background colour: nothing is drawn and nothing moves. |
 
 Shimmer is drawn by `src/scripts/shimmer.ts` on one `<canvas>` fixed behind the page. The field is drawn once, and after that only the squares that are changing are redrawn, about eleven times a second, and not at all while the tab is hidden. It takes its colour from the theme's `--fg`, so it works in every theme, and it is redrawn when the theme or the window's size changes. Under `prefers-reduced-motion` the field stays and stops moving. With Shimmer on, the hero, the cards and the footer get a veil of the page colour (84% opaque), so a square glowing behind text is dimmed to a sixth of its strength.
 
-The two 3D choices are there to be compared: they show the same shape, and differ in look and in cost. Both take their colours from the theme's `--bg` and `--fg` and are redrawn when the theme changes. Both stand to the right of the hero's text on a wide window and low in the window on a narrow one, behind the same veils as Shimmer (thinner on the hero, whose text is large). Under `prefers-reduced-motion` each is one still frame, and neither draws while the tab is hidden.
+The two 3D choices and the Image are not spread behind the page: each is drawn inside the stage, an empty box in the hero (`.stage` in `src/styles/backdrops.css`), beside the text on a wide window and under it on a narrow one. The stage takes no room unless one of them is chosen, and each drawing is centred in it and scaled to fit it at every width, so nothing sits behind text or crosses a frame. Both 3D choices take their colours from the theme and are redrawn when the theme changes. Under `prefers-reduced-motion` each is one still frame, and neither draws while the tab is hidden or the stage is scrolled out of view.
 
-- **3D blocks** (`src/scripts/model.ts`) uses three.js, pinned to an exact version in `package.json` and bundled into the site. It draws on a square canvas only as large as the model, at about thirty frames a second. If WebGL is not available the background falls back to Off for that visit and the saved choice is kept. If frames take too long to draw, it stops moving and stays as a still.
+- **3D blocks** (`src/scripts/model.ts`) uses three.js, pinned to an exact version in `package.json` and bundled into the site. The camera backs off until the whole model fits the stage. The tops of the blocks take the theme's accent. If WebGL is not available the background falls back to Off for that visit, the panel shows Off, and the saved choice is kept. If frames take too long to draw, it stops moving and stays as a still.
 - **3D wireframe** (`src/scripts/wireframe.ts`) projects the outline's lines by hand on a 2D canvas.
 
-The Image is `public/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the page as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
+The Image is `public/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the stage as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
 
 Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports each one's module on demand. With JavaScript off the page shows Grid.
 
@@ -117,7 +142,7 @@ Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports
 | Shimmer | `shimmer` and `canvas` modules | 2 KB (1.2 KB) |
 | 3D blocks | three.js with the model, and `letters` | 532 KB (131 KB) |
 | 3D wireframe | `wireframe`, `canvas` and `letters` modules | 3 KB (1.7 KB) |
-| Image | `scene` module and `scene.svg` | 42 KB (7 KB) |
+| Image | `scene` and `canvas` modules and `scene.svg` | 22 KB (4 KB) |
 
 To remove a background, delete its entry in `src/data/settings.ts`, its name in `public/settings.js`, its line in `backdrop.ts` and its module. Removing 3D blocks also removes the `three` and `@types/three` packages.
 
@@ -155,7 +180,7 @@ Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled
 
 - The module does nothing when the visitor asks for reduced motion (`prefers-reduced-motion`).
 - The page does not depend on it. Elements that animate in are hidden only after `public/settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
-- Client JavaScript on every visit: the bundled module (animation and the background loader) is about 20 KB (8 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). A background that draws adds its own module when chosen: see the table under Background.
+- Client JavaScript on every visit: the bundled module (animation and the background loader) is about 20 KB (8 KB gzipped) and `public/settings.js` is about 7 KB (2 KB gzipped). A background that draws adds its own module when chosen: see the table under Background.
 
 ## Brand
 

@@ -1,0 +1,109 @@
+/* The Background setting. Grid and Off are CSS only; the others are drawn by src/scripts. */
+
+/* "Grid", the default: grid lines behind the page and scan lines over it. The Simple layout
+   leaves them out. */
+html:is(:not([data-backdrop]), [data-backdrop="grid"]):not([data-layout="simple"]) body {
+  background-image:
+    linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+html:is(:not([data-backdrop]), [data-backdrop="grid"]):not([data-layout="simple"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in srgb, var(--fg) 5%, transparent) 3px 4px
+  );
+}
+
+/* "Shimmer": text blocks get a veil of the page colour, so a glowing square behind them is
+   dimmed to a fraction and never comes near the text's contrast. */
+html[data-backdrop="shimmer"] {
+  --surface: color-mix(in srgb, var(--bg) 84%, transparent);
+  --veil: var(--surface);
+}
+
+/* The shimmer's canvas: fixed to the window, behind everything, out of the pointer's way. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The stage: an empty box in the hero, beside the text on a wide window and under it on a narrow
+   one. The 3D models and the image are drawn inside it and nowhere else, so they never sit behind
+   text or cross a frame. It takes no room unless one of them is chosen. */
+.stage {
+  display: none;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 24rem;
+  pointer-events: none;
+}
+
+html:is([data-backdrop="model"], [data-backdrop="wireframe"], [data-backdrop="image"]) .stage {
+  display: block;
+}
+
+.stage > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 56rem) {
+  html:is([data-backdrop="model"], [data-backdrop="wireframe"], [data-backdrop="image"]) .hero__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .stage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* "Image": the drawing's faces are solid mixes of the theme's colours, so nearer blocks cover
+   the ones behind. The letters take the accent. */
+.scene path {
+  stroke: color-mix(in srgb, var(--fg) 46%, var(--bg));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene .ground {
+  fill: none;
+}
+
+.scene .t {
+  fill: color-mix(in srgb, var(--fg) 24%, var(--bg));
+}
+
+.scene .l {
+  fill: color-mix(in srgb, var(--fg) 13%, var(--bg));
+}
+
+.scene .r {
+  fill: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.scene .b {
+  fill: color-mix(in srgb, var(--accent) 85%, var(--bg));
+}
+
+@media print, (forced-colors: active) {
+  .backdrop,
+  .stage {
+    display: none !important;
+  }
+}

@@ -133,8 +133,8 @@
 .caption--block {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .caption-row {
@@ -147,11 +147,11 @@
 .button {
   --cut-size: var(--cut-small);
   --rim: var(--edge);
-  --rim-colour: var(--fg);
-  --fill: var(--fg);
+  --rim-colour: var(--accent);
+  --fill: var(--accent);
   display: inline-block;
   padding: 0.6rem 1.1rem;
-  color: var(--bg);
+  color: var(--on-accent);
   font-size: 0.85em;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -162,6 +162,7 @@
 
 .button--plain,
 .button:hover {
+  --rim-colour: var(--fg);
   --fill: var(--bg);
   color: var(--fg);
 }

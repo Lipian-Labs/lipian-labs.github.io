@@ -1,8 +1,8 @@
 // The "3D blocks" background: the pixel "LL" of the logo built from solid blocks with three.js
-// (MIT). Each face is a flat shade between the theme's background and its ink, and every block
-// has an outline in the ink. The model sways slowly and leans a little towards the pointer.
-// Under reduced motion it is one still frame. This module, and three.js with it, is downloaded
-// only when this background is chosen.
+// (MIT), centred in the hero's stage. Each face is a flat shade between the theme's background
+// and its ink, the tops take the theme's accent, and every block has an outline in the ink. The
+// model sways slowly and leans a little towards the pointer. Under reduced motion it is one
+// still frame. This module, and three.js with it, is downloaded only when this background is chosen.
 import {
   BoxGeometry,
   Color,
@@ -17,11 +17,14 @@ import {
   WebGLRenderer,
 } from "three";
 
+import { findStage, stillQuery, themeColour, watch } from "./canvas";
 import { LETTERS_HEIGHT, LETTERS_WIDTH, filledCells } from "./letters";
 
 const BLOCK_DEPTH = 2;
 const FIELD_OF_VIEW = 35;
-const CAMERA_DISTANCE = 25;
+// The room the model needs at its widest sway, in blocks: the camera backs off until it fits.
+const ROOM_WIDTH = 13.5;
+const ROOM_HEIGHT = 10;
 const MAX_PIXEL_RATIO = 1.5;
 const FRAME_MS = 33;
 // When this many frames in a row each take longer than SLOW_FRAME_MS to draw (WebGL without a
@@ -29,33 +32,28 @@ const FRAME_MS = 33;
 const SLOW_FRAME_MS = 24;
 const SLOW_FRAMES_ALLOWED = 8;
 // The model sways from side to side and never turns its back, so the letters stay readable.
-const SWAY = 0.6;
+const SWAY = 0.5;
 const SWAY_PER_MS = 0.00045;
-const STILL_TURN = -0.5;
-const TILT = 0.3;
-const POINTER_TURN = 0.45;
-const POINTER_TILT = 0.2;
+const STILL_TURN = -0.45;
+const TILT = 0.28;
+const POINTER_TURN = 0.3;
+const POINTER_TILT = 0.15;
 const EASE = 0.06;
-const WIDE_PX = 800;
-const RESIZE_WAIT_MS = 160;
-// How much of the ink each kind of face takes: the rest is the background colour.
-const SIDE_SHADE = 0.12;
-const FRONT_SHADE = 0.26;
-const TOP_SHADE = 0.44;
+// How much of the ink (or, for the tops, the accent) each kind of face takes: the rest is the
+// background colour.
+const SIDE_SHADE = 0.14;
+const FRONT_SHADE = 0.3;
+const TOP_SHADE = 0.85;
 const EDGE_SHADE = 0.8;
 
-function themeColour(name: string): Color {
-  return new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
-}
-
 export function start(): () => void {
+  const stage = findStage();
   const canvas = document.createElement("canvas");
-  canvas.className = "backdrop-box";
   canvas.setAttribute("aria-hidden", "true");
   // Throws when WebGL is not available: backdrop.ts then falls back to no background.
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
-  document.body.prepend(canvas);
+  stage.append(canvas);
 
   const side = new MeshBasicMaterial();
   const front = new MeshBasicMaterial();
@@ -75,43 +73,36 @@ export function start(): () => void {
   }
   const scene = new Scene();
   scene.add(model);
-  const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 1, 100);
+  const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 1, 200);
 
-  const stillQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let lastFrame = 0;
   let slowFrames = 0;
   let isTooSlow = false;
-  let resizeTimer = 0;
   let pointerX = 0;
   let pointerY = 0;
   let leanX = 0;
   let leanY = 0;
 
   function recolour(): void {
-    const paper = themeColour("--bg");
-    const ink = themeColour("--fg");
+    const paper = new Color(themeColour("--bg"));
+    const ink = new Color(themeColour("--fg"));
+    const accent = new Color(themeColour("--accent"));
     side.color.copy(paper).lerp(ink, SIDE_SHADE);
     front.color.copy(paper).lerp(ink, FRONT_SHADE);
-    top.color.copy(paper).lerp(ink, TOP_SHADE);
+    top.color.copy(paper).lerp(accent, TOP_SHADE);
     edge.color.copy(paper).lerp(ink, EDGE_SHADE);
   }
 
-  // The canvas is a square only as large as the model needs, which keeps the drawing cheap. On a
-  // wide window it stands to the right of the hero's text; on a narrow one it is centred, low down.
+  // The canvas fills the stage, and the camera stands just far enough back for the whole model
+  // to fit in it, whatever the stage's shape.
   function resize(): void {
-    const isWide = window.innerWidth >= WIDE_PX;
-    const side = isWide
-      ? Math.min(window.innerWidth * 0.5, window.innerHeight * 0.8)
-      : Math.min(window.innerWidth * 0.95, window.innerHeight * 0.55);
-    const left = isWide ? window.innerWidth * 0.95 - side : (window.innerWidth - side) / 2;
-    const top = isWide ? (window.innerHeight - side) / 2 + window.innerHeight * 0.13 : window.innerHeight * 0.96 - side;
-    canvas.style.left = `${left}px`;
-    canvas.style.top = `${top}px`;
-    canvas.style.width = `${side}px`;
-    canvas.style.height = `${side}px`;
-    renderer.setSize(side, side, false);
-    camera.position.z = CAMERA_DISTANCE;
+    const width = Math.max(1, stage.clientWidth);
+    const height = Math.max(1, stage.clientHeight);
+    const halfView = Math.tan((FIELD_OF_VIEW * Math.PI) / 360);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.position.z = Math.max(ROOM_HEIGHT / 2 / halfView, ROOM_WIDTH / 2 / (halfView * camera.aspect));
     camera.updateProjectionMatrix();
   }
 
@@ -120,9 +111,10 @@ export function start(): () => void {
     renderer.render(scene, camera);
   }
 
-  // About thirty frames a second. requestAnimationFrame stops by itself while the tab is hidden.
+  // About thirty frames a second, and none while the stage is scrolled out of view.
+  // requestAnimationFrame stops by itself while the tab is hidden.
   function loop(now: number): void {
-    if (now - lastFrame >= FRAME_MS) {
+    if (watching.isVisible() && now - lastFrame >= FRAME_MS) {
       lastFrame = now;
       leanX += (pointerX - leanX) * EASE;
       leanY += (pointerY - leanY) * EASE;
@@ -151,29 +143,19 @@ export function start(): () => void {
     }
   }
 
-  function onResize(): void {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(redraw, RESIZE_WAIT_MS);
-  }
-
   function onPointer(event: PointerEvent): void {
     pointerX = (event.clientX / window.innerWidth) * 2 - 1;
     pointerY = (event.clientY / window.innerHeight) * 2 - 1;
   }
 
-  window.addEventListener("resize", onResize);
+  const watching = watch(stage, redraw);
   window.addEventListener("pointermove", onPointer, { passive: true });
-  document.addEventListener("lipian:change", redraw);
-  stillQuery.addEventListener("change", redraw);
   redraw();
 
   return () => {
     window.cancelAnimationFrame(frame);
-    window.clearTimeout(resizeTimer);
-    window.removeEventListener("resize", onResize);
     window.removeEventListener("pointermove", onPointer);
-    document.removeEventListener("lipian:change", redraw);
-    stillQuery.removeEventListener("change", redraw);
+    watching.stop();
     for (const item of [box, outline, side, front, top, edge]) {
       item.dispose();
     }

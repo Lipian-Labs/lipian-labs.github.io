@@ -1,7 +1,9 @@
 @import "./themes.css";
 @import "./fonts.css";
 @import "./hud.css";
+@import "./backdrops.css";
 @import "./settings.css";
+@import "./simple.css";
 
 :root {
   --edge: 2px;
@@ -33,18 +35,6 @@ html {
   }
 }
 
-/* Background "Shimmer": text blocks get a veil of the page colour, so a glowing square behind
-   them is dimmed to a fraction and never comes near the text's contrast. */
-html:is([data-backdrop="shimmer"], [data-backdrop="model"], [data-backdrop="wireframe"], [data-backdrop="image"]) {
-  --surface: color-mix(in srgb, var(--bg) 84%, transparent);
-  --veil: var(--surface);
-}
-
-/* The 3D models stand behind the hero, whose text is large, so its veil is thinner there. */
-html:is([data-backdrop="model"], [data-backdrop="wireframe"]) {
-  --veil: color-mix(in srgb, var(--bg) 62%, transparent);
-}
-
 body {
   margin: 0;
   min-height: 100vh;
@@ -52,92 +42,6 @@ body {
   font-family: var(--text);
   font-size: calc(1rem * var(--text-scale));
   line-height: 1.6;
-}
-
-/* Background "Grid", the default: grid lines behind the page and scan lines over it. */
-html:not([data-backdrop]) body,
-html[data-backdrop="grid"] body {
-  background-image:
-    linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px);
-  background-size: var(--grid) var(--grid);
-}
-
-html:not([data-backdrop]) body::after,
-html[data-backdrop="grid"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 3px,
-    color-mix(in srgb, var(--fg) 5%, transparent) 3px 4px
-  );
-}
-
-/* A drawn background (the shimmer's or a 3D model's canvas): fixed to the window, behind
-   everything, out of the pointer's way. */
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* The 3D blocks' canvas: a square that model.ts places and sizes. */
-.backdrop-box {
-  position: fixed;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Background "Image": the drawing sits along the bottom of the window. Its faces are solid
-   mixes of the theme's two colours, so nearer blocks cover the ones behind. */
-.scene {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: -1;
-  width: 100%;
-  height: 72vh;
-  pointer-events: none;
-}
-
-.scene path {
-  stroke: color-mix(in srgb, var(--fg) 46%, var(--bg));
-  stroke-width: 1;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.scene .ground {
-  fill: none;
-}
-
-.scene .t {
-  fill: color-mix(in srgb, var(--fg) 24%, var(--bg));
-}
-
-.scene .l {
-  fill: color-mix(in srgb, var(--fg) 13%, var(--bg));
-}
-
-.scene .r {
-  fill: color-mix(in srgb, var(--fg) 6%, var(--bg));
-}
-
-.scene .b {
-  fill: color-mix(in srgb, var(--fg) 62%, var(--bg));
-}
-
-@media print, (forced-colors: active) {
-  .backdrop,
-  .backdrop-box,
-  .scene {
-    display: none;
-  }
 }
 
 /* While a theme changes, colours ease instead of snapping. */
@@ -222,6 +126,81 @@ button {
   opacity: 0;
 }
 
+/* The shell. settings.js adds "shell" to <html> when scripts run: the top bar then stays put and
+   only the page under it scrolls, so the scroll bar starts below the bar. Without scripts the
+   document scrolls as usual and the bar is sticky. */
+html.shell,
+html.shell body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.shell body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+html.shell .bar {
+  position: static;
+  flex: none;
+}
+
+html.shell .page {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+html.shell .projects {
+  scroll-margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.shell .page {
+    scroll-behavior: auto;
+  }
+}
+
+/* Scroll bars: thin and square, the track in the page colour and the thumb in the ink at reduced
+   strength, stronger under the pointer. Browsers without the WebKit parts get the standard
+   properties, which have no hover state. */
+::-webkit-scrollbar {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 0.15rem solid var(--bg);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--fg) 45%, var(--bg));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fg) 75%, var(--bg));
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--fg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .page,
+  .settings__scroll {
+    scrollbar-color: color-mix(in srgb, var(--fg) 45%, var(--bg)) var(--bg);
+    scrollbar-width: thin;
+  }
+}
+
 /* Top bar */
 .bar {
   position: sticky;
@@ -250,8 +229,8 @@ button {
   width: 2.5rem;
   height: 2.5rem;
   padding: 0.55rem 0.4rem;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Hero */
@@ -293,6 +272,14 @@ button {
   }
 }
 
+/* The text, and beside or under it the stage for a 3D model or the image (backdrops.css). */
+.hero__body {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
 .hero__lead {
   max-width: 34ch;
   font-family: var(--display);
@@ -307,7 +294,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 1.5rem 0 clamp(1.5rem, 4vw, 3rem);
+  margin: 1.5rem 0 0;
 }
 
 /* Projects */

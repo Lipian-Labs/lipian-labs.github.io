@@ -1,5 +1,14 @@
-/* Colour themes: two colours each, a background and an ink. Lines and grids are mixed from the pair.
+/* Colour themes: a background and an ink, and in some a third colour, the accent, for the main
+   button, caption blocks and the tops of the 3D model. Lines and grids are mixed from the pair.
    Dark is the brand and the default. The selectors are not tied to :root so a swatch can show its own theme. */
+
+/* A theme without a third colour uses its ink as the accent. */
+:root,
+[data-theme] {
+  --accent: var(--fg);
+  --on-accent: var(--bg);
+}
+
 :root,
 [data-theme="dark"] {
   --bg: #141414;
@@ -41,5 +50,38 @@
 [data-theme="pulse"] {
   --bg: #14061a;
   --fg: #ff5cd6;
+  color-scheme: dark;
+}
+
+/* Trial themes in a plainer, poster-like spirit: one flat ground, one ink, one accent. */
+[data-theme="acid"] {
+  --bg: #0a0a0a;
+  --fg: #c8ff2e;
+  --accent: #7fe9ff;
+  --on-accent: #0a0a0a;
+  color-scheme: dark;
+}
+
+[data-theme="pink"] {
+  --bg: #0b0b0b;
+  --fg: #f4f4f0;
+  --accent: #ff2d8a;
+  --on-accent: #0b0b0b;
+  color-scheme: dark;
+}
+
+[data-theme="mint"] {
+  --bg: #dfe9e2;
+  --fg: #17211d;
+  --accent: #c8321a;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="mono"] {
+  --bg: #0c0c0c;
+  --fg: #f2f2ee;
+  --accent: #b8f135;
+  --on-accent: #0c0c0c;
   color-scheme: dark;
 }

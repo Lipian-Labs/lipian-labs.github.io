@@ -45,11 +45,15 @@ async function sync(): Promise<void> {
     }
   } catch (cause) {
     // The page is complete without its backdrop (WebGL may be missing, or a file did not arrive):
-    // report the failure and show the plain page. The saved choice is left as it is.
+    // report the failure, show the plain page and mark Off in the panel. The saved choice is left as it is.
     console.warn(`The "${choice}" background could not be shown.`, cause);
     if (mine === request) {
       shown = OFF;
       root.setAttribute(BACKDROP_ATTR, OFF);
+      const off = document.querySelector<HTMLInputElement>(`input[name="backdrop"][value="${OFF}"]`);
+      if (off) {
+        off.checked = true;
+      }
     }
   }
 }

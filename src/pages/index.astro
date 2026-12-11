@@ -16,6 +16,7 @@ const pad = (count: number) => String(count).padStart(2, "0");
   <Header hasSettings />
   <SettingsPanel />
 
+  <div class="page" data-page>
   <main id="main">
     <section class="hero frame" aria-labelledby="hero-title">
       <p class="caption-row caption" data-reveal="hero">
@@ -29,11 +30,17 @@ const pad = (count: number) => String(count).padStart(2, "0");
           <PixelText text="LABS" class="hero__word hero__word--labs" />
         </h1>
       </div>
-      <p class="hero__lead" data-reveal="hero">A home for open-source software.</p>
-      <p class="hero__links" data-reveal="hero">
-        <a class="button" href="#projects">Projects</a>
-        <a class="button button--plain" href={GITHUB_URL}>GitHub</a>
-      </p>
+      <div class="hero__body">
+        <div>
+          <p class="hero__lead" data-reveal="hero">A home for open-source software.</p>
+          <p class="hero__links" data-reveal="hero">
+            <a class="button" href="#projects">Projects</a>
+            <a class="button button--plain" href={GITHUB_URL}>GitHub</a>
+          </p>
+        </div>
+        <!-- Empty unless a 3D model or the image is chosen as the background: they are drawn in here. -->
+        <div class="stage" data-stage aria-hidden="true" data-reveal="hero"></div>
+      </div>
       <p class="caption-row caption" data-reveal="hero">
         <span>Projects: {pad(projects.length)}</span>
         <span>Scroll</span>
@@ -76,4 +83,5 @@ const pad = (count: number) => String(count).padStart(2, "0");
     <p>Lipian Labs</p>
     <p><a href={GITHUB_URL}>github.com/lipian-labs</a></p>
   </footer>
+  </div>
 </Base>

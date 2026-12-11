@@ -3,15 +3,15 @@
 // time: block heights come from a fixed hash of each block's place, not from a random number.
 import { writeFileSync } from "node:fs";
 
-const WIDTH = 34; // blocks from the back corner towards the lower right
-const DEPTH = 22; // blocks from the back corner towards the lower left
+const WIDTH = 23; // blocks from the back corner towards the lower right
+const DEPTH = 17; // blocks from the back corner towards the lower left
 const HALF_TILE = 20; // half a block's width on the page
 const LEVEL = 16; // one level of height on the page
 const LETTER = ["#....", "#....", "#....", "#....", "#....", "#....", "#####"];
 const LETTER_STEP = 6;
 const LETTERS = 2;
 const LETTER_HEIGHT = 4;
-const LETTERS_AT = { x: 12, y: 7 };
+const LETTERS_AT = { x: 6, y: 5 };
 const CLEARING = 1; // empty ground kept around the letters
 const BLOCK_SHARE = 0.34; // how much of the yard has a block on it
 const TALL_SHARE = 0.3; // how many of those are two levels high
@@ -93,7 +93,7 @@ const style =
   "path{stroke:#6b8a26;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}" +
   ".t{fill:#3b4a1c}.l{fill:#2a3318}.r{fill:#1f2416}.b{fill:#b8f135}";
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${viewWidth} ${viewHeight}" preserveAspectRatio="xMidYMax meet">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${viewWidth} ${viewHeight}" preserveAspectRatio="xMidYMid meet">
 <title>An isometric yard of blocks with the letters LL standing in the middle</title>
 <style>${style}</style>
 <rect x="${minX}" y="${minY}" width="${viewWidth}" height="${viewHeight}" fill="#141414" class="ground"/>

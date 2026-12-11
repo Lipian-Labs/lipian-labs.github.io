@@ -1,0 +1,67 @@
+/* Layout "Simple": the same page with almost nothing on it. No frames, corner marks or captions;
+   wide margins; one rule between sections; flat cards. The grid and scan lines are left out in
+   backdrops.css. Every theme, font set, background and corner choice still applies. */
+[data-layout="simple"] {
+  --gutter: clamp(1.25rem, 7vw, 7rem);
+  --space: clamp(4rem, 11vw, 9rem);
+}
+
+/* Frames inside the page lose their outline and corner marks; the settings panel keeps its own. */
+[data-layout="simple"] .page .frame {
+  --rim-colour: transparent;
+}
+
+[data-layout="simple"] .page .frame::after {
+  background: var(--fill);
+}
+
+[data-layout="simple"] .page .caption-row,
+[data-layout="simple"] .projects > .caption {
+  display: none;
+}
+
+[data-layout="simple"] .bar {
+  border-bottom-color: transparent;
+}
+
+[data-layout="simple"] .hero {
+  margin: 0 var(--gutter);
+  padding: var(--space) 0;
+}
+
+[data-layout="simple"] .hero__mark {
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+}
+
+[data-layout="simple"] .hero__links {
+  margin: 2rem 0 0;
+}
+
+/* One rule in the ink colour is all that separates a section from the one before. */
+[data-layout="simple"] .projects {
+  margin: 0 var(--gutter);
+  padding: var(--space) 0;
+  border-top: var(--edge) solid var(--fg);
+}
+
+[data-layout="simple"] .projects__title {
+  margin-top: 0;
+}
+
+[data-layout="simple"] .projects__list {
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+/* A card is a flat block of colour with room around its text. */
+[data-layout="simple"] .project {
+  --fill: color-mix(in srgb, var(--fg) 7%, var(--surface));
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+[data-layout="simple"] .foot {
+  margin: 0 var(--gutter);
+  padding: 2rem 0;
+  border-top: var(--edge) solid var(--fg);
+}

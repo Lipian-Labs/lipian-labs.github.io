@@ -1,7 +1,7 @@
 // The "3D wireframe" background: the pixel "LL" of the logo, pushed out into a solid and drawn as
-// a wireframe in the theme's ink. It sways slowly and leans a little towards the pointer. The
+// a wireframe in the theme's ink, centred in the hero's stage. It sways slowly and leans a little towards the pointer. The
 // projection is done by hand on a canvas: no 3D library. Under reduced motion it is a still.
-import { addLayer, fitToWindow, inkColour, stillQuery } from "./canvas";
+import { addLayer, findStage, fit, stillQuery, themeColour } from "./canvas";
 import { LETTERS_HEIGHT, LETTERS_WIDTH, cellIsFilled } from "./letters";
 
 type Point = [number, number, number];
@@ -9,17 +9,19 @@ type Point = [number, number, number];
 const HALF_DEPTH = 1;
 const CAMERA = 26;
 // The model sways from side to side and never turns its back, so the letters stay readable.
-const SWAY = 0.6;
+const SWAY = 0.5;
 const SWAY_PER_MS = 0.00045;
-const STILL_TURN = -0.5;
+const STILL_TURN = -0.45;
 const TILT = -0.32;
-const POINTER_TURN = 0.45;
-const POINTER_TILT = 0.25;
+const POINTER_TURN = 0.3;
+const POINTER_TILT = 0.15;
 const EASE = 0.06;
 const FRAME_MS = 33;
 const NEAR_STRENGTH = 0.62;
 const FAR_STRENGTH = 0.16;
-const WIDE_PX = 800;
+// The room the shape needs at its widest sway, in grid cells: the drawing is scaled to fit it.
+const ROOM_WIDTH = 15;
+const ROOM_HEIGHT = 10.5;
 
 // The wireframe: the outline of the letters on the front and on the back, joined at every corner.
 function buildEdges(): [Point, Point][] {
@@ -73,18 +75,17 @@ export function start(): () => void {
   let leanY = 0;
   let density = 1;
 
-  const layer = addLayer(redraw);
+  const layer = addLayer(redraw, findStage());
   if (!layer) {
-    return () => undefined;
+    throw new Error("This browser cannot draw on a canvas");
   }
   const { canvas, pen } = layer;
 
   function draw(turn: number, tilt: number): void {
     const { width, height } = canvas;
-    const isWide = window.innerWidth >= WIDE_PX;
-    const centreX = width * (isWide ? 0.72 : 0.5);
-    const centreY = height * (isWide ? 0.6 : 0.66);
-    const scale = Math.min(width * (isWide ? 0.5 : 0.85), height * 0.75) / 12;
+    const centreX = width / 2;
+    const centreY = height / 2;
+    const scale = Math.min(width / ROOM_WIDTH, height / ROOM_HEIGHT);
     const sinTurn = Math.sin(turn);
     const cosTurn = Math.cos(turn);
     const sinTilt = Math.sin(tilt);
@@ -116,8 +117,9 @@ export function start(): () => void {
     }
   }
 
+  // About thirty frames a second, and none while the stage is scrolled out of view.
   function loop(now: number): void {
-    if (now - lastFrame >= FRAME_MS) {
+    if (layer && layer.isVisible() && now - lastFrame >= FRAME_MS) {
       lastFrame = now;
       leanX += (pointerX - leanX) * EASE;
       leanY += (pointerY - leanY) * EASE;
@@ -134,8 +136,8 @@ export function start(): () => void {
   function redraw(): void {
     window.cancelAnimationFrame(frame);
     frame = 0;
-    density = fitToWindow(canvas);
-    pen.strokeStyle = inkColour();
+    density = fit(canvas);
+    pen.strokeStyle = themeColour("--fg");
     if (stillQuery.matches) {
       draw(STILL_TURN, TILT);
     } else {
@@ -148,6 +150,6 @@ export function start(): () => void {
   return () => {
     window.cancelAnimationFrame(frame);
     window.removeEventListener("pointermove", onPointer);
-    layer.remove();
+    layer.stop();
   };
 }

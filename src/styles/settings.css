@@ -112,6 +112,7 @@
   width: 1rem;
   height: 1rem;
   background: var(--fg);
+  box-shadow: 0.3rem 0.3rem 0 var(--accent);
 }
 
 /* Auto shows Dark and Light side by side. */

@@ -5,6 +5,8 @@
 
   var AUTO = "auto";
   var MOTION_FAILSAFE_MS = 2500;
+  var LINE_PX = 40;
+  var SCREENFUL_SHARE = 0.9;
 
   // One entry per group of radio buttons in the panel: the radio name, where the choice is stored,
   // the attribute it sets on <html>, the allowed values and the default.
@@ -13,7 +15,7 @@
       name: "theme",
       key: "lipian-labs-theme",
       attribute: "data-theme",
-      values: ["dark", "light", "paper", "crimson", "phosphor", "ember", "pulse", AUTO],
+      values: ["dark", "light", "paper", "crimson", "phosphor", "ember", "pulse", "acid", "pink", "mint", "mono", AUTO],
       fallback: "dark",
     },
     {
@@ -22,6 +24,13 @@
       attribute: "data-fonts",
       values: ["pixel", "techno", "wide", "terminal", "orbital"],
       fallback: "pixel",
+    },
+    {
+      name: "layout",
+      key: "lipian-labs-layout",
+      attribute: "data-layout",
+      values: ["hud", "simple"],
+      fallback: "hud",
     },
     {
       name: "backdrop",
@@ -156,9 +165,39 @@
     toggle.hidden = false;
   }
 
+  // With the shell on, only the page under the top bar scrolls. Keys that scroll a document do
+  // nothing when nothing in that page has the focus, so they are passed on to it here.
+  function wireScrollKeys() {
+    var page = document.querySelector("[data-page]");
+    if (!page) {
+      return;
+    }
+    document.addEventListener("keydown", function (event) {
+      var isPlain = !event.ctrlKey && !event.metaKey && !event.altKey;
+      if (event.target !== document.body || event.defaultPrevented || !isPlain) {
+        return;
+      }
+      var screenful = page.clientHeight * SCREENFUL_SHARE;
+      var steps = {
+        ArrowDown: LINE_PX,
+        ArrowUp: -LINE_PX,
+        PageDown: screenful,
+        PageUp: -screenful,
+        " ": event.shiftKey ? -screenful : screenful,
+        Home: -page.scrollHeight,
+        End: page.scrollHeight,
+      };
+      if (Object.prototype.hasOwnProperty.call(steps, event.key)) {
+        page.scrollBy({ top: steps[event.key] });
+        event.preventDefault();
+      }
+    });
+  }
+
   for (var i = 0; i < SETTINGS.length; i += 1) {
     apply(SETTINGS[i], read(SETTINGS[i]));
   }
+  root.classList.add("shell");
 
   systemDark.addEventListener("change", function () {
     var theme = find("theme");
@@ -179,4 +218,5 @@
   }
 
   document.addEventListener("DOMContentLoaded", wirePanel);
+  document.addEventListener("DOMContentLoaded", wireScrollKeys);
 })();

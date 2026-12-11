@@ -1,5 +1,5 @@
 // The choices in the settings panel. The values must match SETTINGS in public/settings.js and
-// the [data-theme], [data-fonts], [data-backdrop] and [data-corners] blocks in the stylesheets.
+// the [data-theme], [data-fonts], [data-layout], [data-backdrop] and [data-corners] blocks in the stylesheets.
 export interface Choice {
   value: string;
   label: string;
@@ -14,6 +14,10 @@ export const themes: Choice[] = [
   { value: "phosphor", label: "Phosphor", note: "Trial: black and green" },
   { value: "ember", label: "Ember", note: "Trial: black and orange" },
   { value: "pulse", label: "Pulse", note: "Trial: black and magenta" },
+  { value: "acid", label: "Acid", note: "Trial: black, lime, cyan accent" },
+  { value: "pink", label: "Pink", note: "Trial: black, white, pink accent" },
+  { value: "mint", label: "Mint", note: "Trial: pale mint, ink, red accent" },
+  { value: "mono", label: "Mono", note: "Trial: black, white, lime accent" },
   { value: "auto", label: "Auto", note: "Dark or Light, as the system" },
 ];
 
@@ -25,12 +29,17 @@ export const fontSets: Choice[] = [
   { value: "orbital", label: "Orbital", note: "Orbitron + Rajdhani" },
 ];
 
+export const layouts: Choice[] = [
+  { value: "hud", label: "HUD", note: "Frames, captions and corner marks" },
+  { value: "simple", label: "Simple", note: "Wide margins, one rule, flat cards" },
+];
+
 export const backdrops: Choice[] = [
   { value: "grid", label: "Grid", note: "Grid lines and scan lines" },
   { value: "shimmer", label: "Shimmer", note: "Small squares that glow and fade" },
-  { value: "model", label: "3D blocks", note: "The LL in solid blocks, with three.js" },
-  { value: "wireframe", label: "3D wireframe", note: "The LL in outline, drawn by hand" },
-  { value: "image", label: "Image", note: "A still isometric yard of blocks" },
+  { value: "model", label: "3D blocks", note: "The LL in solid blocks, in the hero" },
+  { value: "wireframe", label: "3D wireframe", note: "The LL in outline, in the hero" },
+  { value: "image", label: "Image", note: "A still isometric drawing, in the hero" },
   { value: "off", label: "Off", note: "A plain page" },
 ];
 

@@ -1,7 +1,7 @@
 // The "Shimmer" background: a field of small squares in faint shades of the theme's ink, a few of
 // which glow and fade at random. The field is drawn once, after which only the squares that are
 // changing are redrawn, a few times a second. Under reduced motion the field stays and is still.
-import { addLayer, fitToWindow, inkColour, stillQuery } from "./canvas";
+import { addLayer, fit, stillQuery, themeColour } from "./canvas";
 
 const SQUARE_PX = 9;
 const GAP_PX = 3;
@@ -95,7 +95,7 @@ export function start(): () => void {
   function redraw(): void {
     window.cancelAnimationFrame(frame);
     frame = 0;
-    const density = fitToWindow(canvas);
+    const density = fit(canvas);
     const pitch = Math.max(2, Math.round((SQUARE_PX + GAP_PX) * density));
     field = {
       columns: Math.ceil(canvas.width / pitch),
@@ -105,7 +105,7 @@ export function start(): () => void {
     };
     glows = new Map();
     backlog = 0;
-    pen.fillStyle = inkColour();
+    pen.fillStyle = themeColour("--fg");
     for (let index = 0; index < field.columns * field.rows; index += 1) {
       paint(index, restAt(field, index));
     }
@@ -117,6 +117,6 @@ export function start(): () => void {
   redraw();
   return () => {
     window.cancelAnimationFrame(frame);
-    layer.remove();
+    layer.stop();
   };
 }
