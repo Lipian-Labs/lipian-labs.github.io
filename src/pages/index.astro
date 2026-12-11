@@ -61,11 +61,18 @@ const pad = (count: number) => String(count).padStart(2, "0");
                   <li>{tag}</li>
                 ))}
               </ul>
-              {project.sourceUrl && (
-                <p>
-                  <a class="button" href={project.sourceUrl}>
-                    Source<span class="visually-hidden"> of {project.name}</span> on GitHub
-                  </a>
+              {(project.sourceUrl || project.docsUrl) && (
+                <p class="project__links">
+                  {project.sourceUrl && (
+                    <a class="button" href={project.sourceUrl}>
+                      Source<span class="visually-hidden"> of {project.name}</span> on GitHub
+                    </a>
+                  )}
+                  {project.docsUrl && (
+                    <a class="button button--plain" href={project.docsUrl}>
+                      Docs<span class="visually-hidden"> of {project.name}</span>
+                    </a>
+                  )}
                 </p>
               )}
             </li>

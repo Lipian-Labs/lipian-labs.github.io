@@ -53,7 +53,14 @@
 
 /* Trial pairs for a light page that is not lime: a near-white ground with a faint tint, the ink
    for text, and the lime kept as the accent only. Each tint has a dark twin, the tint as the ink.
-   Chalk has no tint; its dark twin is Mono. */
+   Chalk has no tint; its dark twin is Mono. The lime hardly shows against a near-white ground,
+   so there the main button is outlined in the ink (--accent-rim). */
+[data-theme="frost"],
+[data-theme="blush"],
+[data-theme="chalk"] {
+  --accent-rim: var(--fg);
+}
+
 [data-theme="frost"] {
   --bg: #f1f7f1;
   --fg: #16210a;

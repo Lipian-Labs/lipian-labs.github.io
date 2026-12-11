@@ -147,7 +147,7 @@
 .button {
   --cut-size: var(--cut-small);
   --rim: var(--edge);
-  --rim-colour: var(--accent);
+  --rim-colour: var(--accent-rim, var(--accent));
   --fill: var(--accent);
   display: inline-block;
   padding: 0.6rem 1.1rem;

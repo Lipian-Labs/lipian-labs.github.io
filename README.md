@@ -237,13 +237,21 @@ Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled
 
 The wordmark is original pixel lettering on a 5 by 7 grid. `brand/make.py` draws the banner and icon files; `src/components/glyphs.ts` holds the same shapes for the page. The favicon is `brand/lipian-labs-icon-dark` copied to `public/`. See `brand/README.md`.
 
+## Deploy to GitHub Pages
+
+For now the site is published on GitHub Pages at https://lipian-labs.github.io/. The repository is named `lipian-labs.github.io`, which is what makes GitHub serve it at the root of that address; each project's own Pages site then sits under it, so the ERPCraft docs are at https://lipian-labs.github.io/erpcraft/. `.github/workflows/pages.yml` builds and publishes on every push to `main`.
+
+GitHub Pages ignores `public/_headers`, so the security headers in it are not sent there. The page still loads nothing from another origin.
+
 ## Deploy to Cloudflare
+
+Not in use yet; kept for when the site moves to its own domain.
 
 The site deploys as a Worker with static assets only. `wrangler.jsonc` points `assets.directory` at `dist/` and has no `main` entry because there is no worker code. No Astro adapter is needed for static output.
 
 ### From Git (Workers Builds)
 
-1. The source is the public repository `github.com/lipian-labs/website`.
+1. The source is the public repository `github.com/lipian-labs/lipian-labs.github.io`.
 2. In the Cloudflare dashboard go to Compute, Workers & Pages, Create application, Import a repository, and pick the repository.
 3. Set the build command to `npx astro build` and the deploy command to `npx wrangler deploy`. Leave the root directory at the repository root.
 4. After the first deploy, add the custom domain under the Worker's Settings, Domains & Routes.

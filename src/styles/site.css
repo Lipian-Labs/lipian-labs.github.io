@@ -419,6 +419,12 @@ html[data-fonts="ace"] .wordmark[data-set="ace"] {
   overflow-wrap: anywhere;
 }
 
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .project__summary {
   max-width: 60ch;
 }
