@@ -1,0 +1,113 @@
+/* The Background motion setting (data-ambient) and the Pointer setting (data-pointer). Both add
+   movement behind or to what is already on the page, and nothing in front of the text. Blocks
+   and Lines are drawn by src/scripts/ambient.ts; the pointer effects are run by pointer.ts. */
+
+/* "Drift": a field of faint dots that slides slowly down and to the right. The layer is one tile
+   larger than the window and moves by exactly one tile, so the loop has no seam and only a
+   transform changes. */
+html[data-ambient="drift"] body::before {
+  --tile: 2rem;
+  content: "";
+  position: fixed;
+  inset: calc(-1 * var(--tile)) 0 0 calc(-1 * var(--tile));
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fg) 30%, transparent) 1px, transparent 1.5px) 0 0 /
+    var(--tile) var(--tile);
+  animation: drift 9s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(var(--tile), var(--tile));
+  }
+}
+
+/* "Sweep": one soft band of light that crosses the page from top to bottom. */
+html[data-ambient="sweep"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 34vh;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--fg) 9%, transparent) 85%,
+    color-mix(in srgb, var(--fg) 30%, transparent) 99%,
+    transparent
+  );
+  transform: translateY(-34vh);
+  animation: sweep 10s linear infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* With any background motion on, cards and the footer let a little of it through, as with Shimmer. */
+html:is([data-ambient="drift"], [data-ambient="sweep"], [data-ambient="blocks"], [data-ambient="lines"]) {
+  --surface: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+/* Pointer "Spotlight": a soft glow behind the content. pointer.ts moves it with a transform. */
+.glow {
+  position: fixed;
+  top: -22rem;
+  left: -22rem;
+  z-index: -1;
+  width: 44rem;
+  height: 44rem;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fg) 14%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glow--on {
+  opacity: 1;
+}
+
+/* Pointer "Tilt": cards and buttons ease back when the pointer leaves, and a card's outline
+   lights up near the pointer (--px and --py are set by pointer.ts). */
+html:is([data-pointer="tilt"], [data-pointer="all"]) :is([data-lift], .button) {
+  transition:
+    transform 0.18s ease-out,
+    translate 0.18s ease-out;
+}
+
+html:is([data-pointer="tilt"], [data-pointer="all"]) .page .project:hover {
+  --rim: var(--edge);
+  --rim-colour: radial-gradient(circle 16rem at var(--px, 50%) var(--py, 50%), var(--accent), var(--line) 100%);
+}
+
+html:is([data-pointer="tilt"], [data-pointer="all"])[data-layout="simple"] .page .project:hover {
+  --rim-colour: radial-gradient(circle 16rem at var(--px, 50%) var(--py, 50%), var(--accent), transparent 100%);
+}
+
+/* Pointer "Parallax": the stage eases to its new place. */
+html:is([data-pointer="parallax"], [data-pointer="all"]) .stage {
+  transition: translate 0.25s ease-out;
+}
+
+/* Reduced motion: the dots stay and stand still, the sweep and the glow are not shown. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-ambient="drift"] body::before {
+    animation: none;
+  }
+
+  html[data-ambient="sweep"] body::before,
+  .glow {
+    display: none;
+  }
+}
+
+@media print, (forced-colors: active) {
+  html[data-ambient] body::before,
+  .glow {
+    display: none;
+  }
+}

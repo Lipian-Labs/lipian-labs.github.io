@@ -2,123 +2,123 @@
 <title>An isometric yard of blocks with the letters LL standing in the middle</title>
 <style>path{stroke:#6b8a26;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}.t{fill:#3b4a1c}.l{fill:#2a3318}.r{fill:#1f2416}.b{fill:#b8f135}</style>
 <rect x="-344" y="-68" width="808" height="472" fill="#141414" class="ground"/>
-<path class="l" d="M20 14L40 24L40 40L20 30Z"/><path class="r" d="M60 14L40 24L40 40L60 30Z"/><path class="t" d="M40 4L60 14L40 24L20 14Z"/>
-<path class="l" d="M0 24L20 34L20 50L0 40Z"/><path class="r" d="M40 24L20 34L20 50L40 40Z"/><path class="t" d="M20 14L40 24L20 34L0 24Z"/>
-<path class="l" d="M20 18L40 28L40 60L20 50Z"/><path class="r" d="M60 18L40 28L40 60L60 50Z"/><path class="t" d="M40 8L60 18L40 28L20 18Z"/>
-<path class="l" d="M-100 34L-80 44L-80 60L-100 50Z"/><path class="r" d="M-60 34L-80 44L-80 60L-60 50Z"/><path class="t" d="M-80 24L-60 34L-80 44L-100 34Z"/>
-<path class="l" d="M80 44L100 54L100 70L80 60Z"/><path class="r" d="M120 44L100 54L100 70L120 60Z"/><path class="t" d="M100 34L120 44L100 54L80 44Z"/>
-<path class="l" d="M0 28L20 38L20 70L0 60Z"/><path class="r" d="M40 28L20 38L20 70L40 60Z"/><path class="t" d="M20 18L40 28L20 38L0 28Z"/>
-<path class="l" d="M-40 28L-20 38L-20 70L-40 60Z"/><path class="r" d="M0 28L-20 38L-20 70L0 60Z"/><path class="t" d="M-20 18L0 28L-20 38L-40 28Z"/>
-<path class="l" d="M60 54L80 64L80 80L60 70Z"/><path class="r" d="M100 54L80 64L80 80L100 70Z"/><path class="t" d="M80 44L100 54L80 64L60 54Z"/>
-<path class="l" d="M20 54L40 64L40 80L20 70Z"/><path class="r" d="M60 54L40 64L40 80L60 70Z"/><path class="t" d="M40 44L60 54L40 64L20 54Z"/>
-<path class="l" d="M-100 54L-80 64L-80 80L-100 70Z"/><path class="r" d="M-60 54L-80 64L-80 80L-60 70Z"/><path class="t" d="M-80 44L-60 54L-80 64L-100 54Z"/>
-<path class="l" d="M-140 54L-120 64L-120 80L-140 70Z"/><path class="r" d="M-100 54L-120 64L-120 80L-100 70Z"/><path class="t" d="M-120 44L-100 54L-120 64L-140 54Z"/>
-<path class="l" d="M-120 64L-100 74L-100 90L-120 80Z"/><path class="r" d="M-80 64L-100 74L-100 90L-80 80Z"/><path class="t" d="M-100 54L-80 64L-100 74L-120 64Z"/>
-<path class="l" d="M100 74L120 84L120 100L100 90Z"/><path class="r" d="M140 74L120 84L120 100L140 90Z"/><path class="t" d="M120 64L140 74L120 84L100 74Z"/>
-<path class="l" d="M120 68L140 78L140 110L120 100Z"/><path class="r" d="M160 68L140 78L140 110L160 100Z"/><path class="t" d="M140 58L160 68L140 78L120 68Z"/>
-<path class="l" d="M40 84L60 94L60 110L40 100Z"/><path class="r" d="M80 84L60 94L60 110L80 100Z"/><path class="t" d="M60 74L80 84L60 94L40 84Z"/>
-<path class="l" d="M-200 84L-180 94L-180 110L-200 100Z"/><path class="r" d="M-160 84L-180 94L-180 110L-160 100Z"/><path class="t" d="M-180 74L-160 84L-180 94L-200 84Z"/>
-<path class="l" d="M180 78L200 88L200 120L180 110Z"/><path class="r" d="M220 78L200 88L200 120L220 110Z"/><path class="t" d="M200 68L220 78L200 88L180 78Z"/>
-<path class="l" d="M-60 78L-40 88L-40 120L-60 110Z"/><path class="r" d="M-20 78L-40 88L-40 120L-20 110Z"/><path class="t" d="M-40 68L-20 78L-40 88L-60 78Z"/>
-<path class="l" d="M-140 94L-120 104L-120 120L-140 110Z"/><path class="r" d="M-100 94L-120 104L-120 120L-100 110Z"/><path class="t" d="M-120 84L-100 94L-120 104L-140 94Z"/>
-<path class="l" d="M-220 78L-200 88L-200 120L-220 110Z"/><path class="r" d="M-180 78L-200 88L-200 120L-180 110Z"/><path class="t" d="M-200 68L-180 78L-200 88L-220 78Z"/>
-<path class="l" d="M0 56L20 66L20 130L0 120Z"/><path class="r" d="M40 56L20 66L20 130L40 120Z"/><path class="b" d="M20 46L40 56L20 66L0 56Z"/>
-<path class="l" d="M-200 104L-180 114L-180 130L-200 120Z"/><path class="r" d="M-160 104L-180 114L-180 130L-160 120Z"/><path class="t" d="M-180 94L-160 104L-180 114L-200 104Z"/>
-<path class="l" d="M-240 88L-220 98L-220 130L-240 120Z"/><path class="r" d="M-200 88L-220 98L-220 130L-200 120Z"/><path class="t" d="M-220 78L-200 88L-220 98L-240 88Z"/>
-<path class="l" d="M180 114L200 124L200 140L180 130Z"/><path class="r" d="M220 114L200 124L200 140L220 130Z"/><path class="t" d="M200 104L220 114L200 124L180 114Z"/>
-<path class="l" d="M140 114L160 124L160 140L140 130Z"/><path class="r" d="M180 114L160 124L160 140L180 130Z"/><path class="t" d="M160 104L180 114L160 124L140 114Z"/>
-<path class="l" d="M-20 66L0 76L0 140L-20 130Z"/><path class="r" d="M20 66L0 76L0 140L20 130Z"/><path class="b" d="M0 56L20 66L0 76L-20 66Z"/>
-<path class="l" d="M-140 98L-120 108L-120 140L-140 130Z"/><path class="r" d="M-100 98L-120 108L-120 140L-100 130Z"/><path class="t" d="M-120 88L-100 98L-120 108L-140 98Z"/>
-<path class="l" d="M-220 114L-200 124L-200 140L-220 130Z"/><path class="r" d="M-180 114L-200 124L-200 140L-180 130Z"/><path class="t" d="M-200 104L-180 114L-200 124L-220 114Z"/>
-<path class="l" d="M-260 114L-240 124L-240 140L-260 130Z"/><path class="r" d="M-220 114L-240 124L-240 140L-220 130Z"/><path class="t" d="M-240 104L-220 114L-240 124L-260 114Z"/>
-<path class="l" d="M200 124L220 134L220 150L200 140Z"/><path class="r" d="M240 124L220 134L220 150L240 140Z"/><path class="t" d="M220 114L240 124L220 134L200 124Z"/>
-<path class="l" d="M-40 76L-20 86L-20 150L-40 140Z"/><path class="r" d="M0 76L-20 86L-20 150L0 140Z"/><path class="b" d="M-20 66L0 76L-20 86L-40 76Z"/>
-<path class="l" d="M-240 124L-220 134L-220 150L-240 140Z"/><path class="r" d="M-200 124L-220 134L-220 150L-200 140Z"/><path class="t" d="M-220 114L-200 124L-220 134L-240 124Z"/>
-<path class="l" d="M-280 124L-260 134L-260 150L-280 140Z"/><path class="r" d="M-240 124L-260 134L-260 150L-240 140Z"/><path class="t" d="M-260 114L-240 124L-260 134L-280 124Z"/>
-<path class="l" d="M260 118L280 128L280 160L260 150Z"/><path class="r" d="M300 118L280 128L280 160L300 150Z"/><path class="t" d="M280 108L300 118L280 128L260 118Z"/>
-<path class="l" d="M220 134L240 144L240 160L220 150Z"/><path class="r" d="M260 134L240 144L240 160L260 150Z"/><path class="t" d="M240 124L260 134L240 144L220 134Z"/>
-<path class="l" d="M-60 86L-40 96L-40 160L-60 150Z"/><path class="r" d="M-20 86L-40 96L-40 160L-20 150Z"/><path class="b" d="M-40 76L-20 86L-40 96L-60 86Z"/>
-<path class="l" d="M-140 134L-120 144L-120 160L-140 150Z"/><path class="r" d="M-100 134L-120 144L-120 160L-100 150Z"/><path class="t" d="M-120 124L-100 134L-120 144L-140 134Z"/>
-<path class="l" d="M-180 118L-160 128L-160 160L-180 150Z"/><path class="r" d="M-140 118L-160 128L-160 160L-140 150Z"/><path class="t" d="M-160 108L-140 118L-160 128L-180 118Z"/>
-<path class="l" d="M240 144L260 154L260 170L240 160Z"/><path class="r" d="M280 144L260 154L260 170L280 160Z"/><path class="t" d="M260 134L280 144L260 154L240 144Z"/>
-<path class="l" d="M160 128L180 138L180 170L160 160Z"/><path class="r" d="M200 128L180 138L180 170L200 160Z"/><path class="t" d="M180 118L200 128L180 138L160 128Z"/>
-<path class="l" d="M-80 96L-60 106L-60 170L-80 160Z"/><path class="r" d="M-40 96L-60 106L-60 170L-40 160Z"/><path class="b" d="M-60 86L-40 96L-60 106L-80 96Z"/>
-<path class="l" d="M260 138L280 148L280 180L260 170Z"/><path class="r" d="M300 138L280 148L280 180L300 170Z"/><path class="t" d="M280 128L300 138L280 148L260 138Z"/>
-<path class="l" d="M220 154L240 164L240 180L220 170Z"/><path class="r" d="M260 154L240 164L240 180L260 170Z"/><path class="t" d="M240 144L260 154L240 164L220 154Z"/>
-<path class="l" d="M-100 106L-80 116L-80 180L-100 170Z"/><path class="r" d="M-60 106L-80 116L-80 180L-60 170Z"/><path class="b" d="M-80 96L-60 106L-80 116L-100 106Z"/>
-<path class="l" d="M-180 154L-160 164L-160 180L-180 170Z"/><path class="r" d="M-140 154L-160 164L-160 180L-140 170Z"/><path class="t" d="M-160 144L-140 154L-160 164L-180 154Z"/>
-<path class="l" d="M-260 154L-240 164L-240 180L-260 170Z"/><path class="r" d="M-220 154L-240 164L-240 180L-220 170Z"/><path class="t" d="M-240 144L-220 154L-240 164L-260 154Z"/>
-<path class="l" d="M280 164L300 174L300 190L280 180Z"/><path class="r" d="M320 164L300 174L300 190L320 180Z"/><path class="t" d="M300 154L320 164L300 174L280 164Z"/>
-<path class="l" d="M120 116L140 126L140 190L120 180Z"/><path class="r" d="M160 116L140 126L140 190L160 180Z"/><path class="b" d="M140 106L160 116L140 126L120 116Z"/>
-<path class="l" d="M-120 116L-100 126L-100 190L-120 180Z"/><path class="r" d="M-80 116L-100 126L-100 190L-80 180Z"/><path class="b" d="M-100 106L-80 116L-100 126L-120 116Z"/>
-<path class="l" d="M-280 148L-260 158L-260 190L-280 180Z"/><path class="r" d="M-240 148L-260 158L-260 190L-240 180Z"/><path class="t" d="M-260 138L-240 148L-260 158L-280 148Z"/>
-<path class="l" d="M260 174L280 184L280 200L260 190Z"/><path class="r" d="M300 174L280 184L280 200L300 190Z"/><path class="t" d="M280 164L300 174L280 184L260 174Z"/>
-<path class="l" d="M220 158L240 168L240 200L220 190Z"/><path class="r" d="M260 158L240 168L240 200L260 190Z"/><path class="t" d="M240 148L260 158L240 168L220 158Z"/>
-<path class="l" d="M100 126L120 136L120 200L100 190Z"/><path class="r" d="M140 126L120 136L120 200L140 190Z"/><path class="b" d="M120 116L140 126L120 136L100 126Z"/>
-<path class="l" d="M-100 126L-80 136L-80 200L-100 190Z"/><path class="r" d="M-60 126L-80 136L-80 200L-60 190Z"/><path class="b" d="M-80 116L-60 126L-80 136L-100 126Z"/>
-<path class="l" d="M-300 174L-280 184L-280 200L-300 190Z"/><path class="r" d="M-260 174L-280 184L-280 200L-260 190Z"/><path class="t" d="M-280 164L-260 174L-280 184L-300 174Z"/>
-<path class="l" d="M240 184L260 194L260 210L240 200Z"/><path class="r" d="M280 184L260 194L260 210L280 200Z"/><path class="t" d="M260 174L280 184L260 194L240 184Z"/>
-<path class="l" d="M80 136L100 146L100 210L80 200Z"/><path class="r" d="M120 136L100 146L100 210L120 200Z"/><path class="b" d="M100 126L120 136L100 146L80 136Z"/>
-<path class="l" d="M-80 136L-60 146L-60 210L-80 200Z"/><path class="r" d="M-40 136L-60 146L-60 210L-40 200Z"/><path class="b" d="M-60 126L-40 136L-60 146L-80 136Z"/>
-<path class="l" d="M380 194L400 204L400 220L380 210Z"/><path class="r" d="M420 194L400 204L400 220L420 210Z"/><path class="t" d="M400 184L420 194L400 204L380 194Z"/>
-<path class="l" d="M340 194L360 204L360 220L340 210Z"/><path class="r" d="M380 194L360 204L360 220L380 210Z"/><path class="t" d="M360 184L380 194L360 204L340 194Z"/>
-<path class="l" d="M60 146L80 156L80 220L60 210Z"/><path class="r" d="M100 146L80 156L80 220L100 210Z"/><path class="b" d="M80 136L100 146L80 156L60 146Z"/>
-<path class="l" d="M-60 146L-40 156L-40 220L-60 210Z"/><path class="r" d="M-20 146L-40 156L-40 220L-20 210Z"/><path class="b" d="M-40 136L-20 146L-40 156L-60 146Z"/>
-<path class="l" d="M-260 194L-240 204L-240 220L-260 210Z"/><path class="r" d="M-220 194L-240 204L-240 220L-220 210Z"/><path class="t" d="M-240 184L-220 194L-240 204L-260 194Z"/>
-<path class="l" d="M400 204L420 214L420 230L400 220Z"/><path class="r" d="M440 204L420 214L420 230L440 220Z"/><path class="t" d="M420 194L440 204L420 214L400 204Z"/>
-<path class="l" d="M320 204L340 214L340 230L320 220Z"/><path class="r" d="M360 204L340 214L340 230L360 220Z"/><path class="t" d="M340 194L360 204L340 214L320 204Z"/>
-<path class="l" d="M280 188L300 198L300 230L280 220Z"/><path class="r" d="M320 188L300 198L300 230L320 220Z"/><path class="t" d="M300 178L320 188L300 198L280 188Z"/>
-<path class="l" d="M40 156L60 166L60 230L40 220Z"/><path class="r" d="M80 156L60 166L60 230L80 220Z"/><path class="b" d="M60 146L80 156L60 166L40 156Z"/>
-<path class="l" d="M-40 156L-20 166L-20 230L-40 220Z"/><path class="r" d="M0 156L-20 166L-20 230L0 220Z"/><path class="b" d="M-20 146L0 156L-20 166L-40 156Z"/>
-<path class="l" d="M-120 188L-100 198L-100 230L-120 220Z"/><path class="r" d="M-80 188L-100 198L-100 230L-80 220Z"/><path class="t" d="M-100 178L-80 188L-100 198L-120 188Z"/>
-<path class="l" d="M-160 204L-140 214L-140 230L-160 220Z"/><path class="r" d="M-120 204L-140 214L-140 230L-120 220Z"/><path class="t" d="M-140 194L-120 204L-140 214L-160 204Z"/>
-<path class="l" d="M-240 204L-220 214L-220 230L-240 220Z"/><path class="r" d="M-200 204L-220 214L-220 230L-200 220Z"/><path class="t" d="M-220 194L-200 204L-220 214L-240 204Z"/>
-<path class="l" d="M420 214L440 224L440 240L420 230Z"/><path class="r" d="M460 214L440 224L440 240L460 230Z"/><path class="t" d="M440 204L460 214L440 224L420 214Z"/>
-<path class="l" d="M380 214L400 224L400 240L380 230Z"/><path class="r" d="M420 214L400 224L400 240L420 230Z"/><path class="t" d="M400 204L420 214L400 224L380 214Z"/>
-<path class="l" d="M300 214L320 224L320 240L300 230Z"/><path class="r" d="M340 214L320 224L320 240L340 230Z"/><path class="t" d="M320 204L340 214L320 224L300 214Z"/>
-<path class="l" d="M20 166L40 176L40 240L20 230Z"/><path class="r" d="M60 166L40 176L40 240L60 230Z"/><path class="b" d="M40 156L60 166L40 176L20 166Z"/>
-<path class="l" d="M320 208L340 218L340 250L320 240Z"/><path class="r" d="M360 208L340 218L340 250L360 240Z"/><path class="t" d="M340 198L360 208L340 218L320 208Z"/>
-<path class="l" d="M240 224L260 234L260 250L240 240Z"/><path class="r" d="M280 224L260 234L260 250L280 240Z"/><path class="t" d="M260 214L280 224L260 234L240 224Z"/>
-<path class="l" d="M0 176L20 186L20 250L0 240Z"/><path class="r" d="M40 176L20 186L20 250L40 240Z"/><path class="b" d="M20 166L40 176L20 186L0 176Z"/>
-<path class="l" d="M-80 224L-60 234L-60 250L-80 240Z"/><path class="r" d="M-40 224L-60 234L-60 250L-40 240Z"/><path class="t" d="M-60 214L-40 224L-60 234L-80 224Z"/>
-<path class="l" d="M-120 224L-100 234L-100 250L-120 240Z"/><path class="r" d="M-80 224L-100 234L-100 250L-80 240Z"/><path class="t" d="M-100 214L-80 224L-100 234L-120 224Z"/>
-<path class="l" d="M380 234L400 244L400 260L380 250Z"/><path class="r" d="M420 234L400 244L400 260L420 250Z"/><path class="t" d="M400 224L420 234L400 244L380 234Z"/>
-<path class="l" d="M340 218L360 228L360 260L340 250Z"/><path class="r" d="M380 218L360 228L360 260L380 250Z"/><path class="t" d="M360 208L380 218L360 228L340 218Z"/>
-<path class="l" d="M20 186L40 196L40 260L20 250Z"/><path class="r" d="M60 186L40 196L40 260L60 250Z"/><path class="b" d="M40 176L60 186L40 196L20 186Z"/>
-<path class="l" d="M320 244L340 254L340 270L320 260Z"/><path class="r" d="M360 244L340 254L340 270L360 260Z"/><path class="t" d="M340 234L360 244L340 254L320 244Z"/>
-<path class="l" d="M240 244L260 254L260 270L240 260Z"/><path class="r" d="M280 244L260 254L260 270L280 260Z"/><path class="t" d="M260 234L280 244L260 254L240 244Z"/>
-<path class="l" d="M40 196L60 206L60 270L40 260Z"/><path class="r" d="M80 196L60 206L60 270L80 260Z"/><path class="b" d="M60 186L80 196L60 206L40 196Z"/>
-<path class="l" d="M-40 228L-20 238L-20 270L-40 260Z"/><path class="r" d="M0 228L-20 238L-20 270L0 260Z"/><path class="t" d="M-20 218L0 228L-20 238L-40 228Z"/>
-<path class="l" d="M-80 244L-60 254L-60 270L-80 260Z"/><path class="r" d="M-40 244L-60 254L-60 270L-40 260Z"/><path class="t" d="M-60 234L-40 244L-60 254L-80 244Z"/>
-<path class="l" d="M-120 228L-100 238L-100 270L-120 260Z"/><path class="r" d="M-80 228L-100 238L-100 270L-80 260Z"/><path class="t" d="M-100 218L-80 228L-100 238L-120 228Z"/>
-<path class="l" d="M260 254L280 264L280 280L260 270Z"/><path class="r" d="M300 254L280 264L280 280L300 270Z"/><path class="t" d="M280 244L300 254L280 264L260 254Z"/>
-<path class="l" d="M180 254L200 264L200 280L180 270Z"/><path class="r" d="M220 254L200 264L200 280L220 270Z"/><path class="t" d="M200 244L220 254L200 264L180 254Z"/>
-<path class="l" d="M60 206L80 216L80 280L60 270Z"/><path class="r" d="M100 206L80 216L80 280L100 270Z"/><path class="b" d="M80 196L100 206L80 216L60 206Z"/>
-<path class="l" d="M-100 254L-80 264L-80 280L-100 270Z"/><path class="r" d="M-60 254L-80 264L-80 280L-60 270Z"/><path class="t" d="M-80 244L-60 254L-80 264L-100 254Z"/>
-<path class="l" d="M280 264L300 274L300 290L280 280Z"/><path class="r" d="M320 264L300 274L300 290L320 280Z"/><path class="t" d="M300 254L320 264L300 274L280 264Z"/>
-<path class="l" d="M200 264L220 274L220 290L200 280Z"/><path class="r" d="M240 264L220 274L220 290L240 280Z"/><path class="t" d="M220 254L240 264L220 274L200 264Z"/>
-<path class="l" d="M80 216L100 226L100 290L80 280Z"/><path class="r" d="M120 216L100 226L100 290L120 280Z"/><path class="b" d="M100 206L120 216L100 226L80 216Z"/>
-<path class="l" d="M0 264L20 274L20 290L0 280Z"/><path class="r" d="M40 264L20 274L20 290L40 280Z"/><path class="t" d="M20 254L40 264L20 274L0 264Z"/>
-<path class="l" d="M260 274L280 284L280 300L260 290Z"/><path class="r" d="M300 274L280 284L280 300L300 290Z"/><path class="t" d="M280 264L300 274L280 284L260 274Z"/>
-<path class="l" d="M220 274L240 284L240 300L220 290Z"/><path class="r" d="M260 274L240 284L240 300L260 290Z"/><path class="t" d="M240 264L260 274L240 284L220 274Z"/>
-<path class="l" d="M180 274L200 284L200 300L180 290Z"/><path class="r" d="M220 274L200 284L200 300L220 290Z"/><path class="t" d="M200 264L220 274L200 284L180 274Z"/>
-<path class="l" d="M140 274L160 284L160 300L140 290Z"/><path class="r" d="M180 274L160 284L160 300L180 290Z"/><path class="t" d="M160 264L180 274L160 284L140 274Z"/>
-<path class="l" d="M280 284L300 294L300 310L280 300Z"/><path class="r" d="M320 284L300 294L300 310L320 300Z"/><path class="t" d="M300 274L320 284L300 294L280 284Z"/>
-<path class="l" d="M200 284L220 294L220 310L200 300Z"/><path class="r" d="M240 284L220 294L220 310L240 300Z"/><path class="t" d="M220 274L240 284L220 294L200 284Z"/>
-<path class="l" d="M160 284L180 294L180 310L160 300Z"/><path class="r" d="M200 284L180 294L180 310L200 300Z"/><path class="t" d="M180 274L200 284L180 294L160 284Z"/>
-<path class="l" d="M0 268L20 278L20 310L0 300Z"/><path class="r" d="M40 268L20 278L20 310L40 300Z"/><path class="t" d="M20 258L40 268L20 278L0 268Z"/>
-<path class="l" d="M260 294L280 304L280 320L260 310Z"/><path class="r" d="M300 294L280 304L280 320L300 310Z"/><path class="t" d="M280 284L300 294L280 304L260 294Z"/>
-<path class="l" d="M240 304L260 314L260 330L240 320Z"/><path class="r" d="M280 304L260 314L260 330L280 320Z"/><path class="t" d="M260 294L280 304L260 314L240 304Z"/>
-<path class="l" d="M160 288L180 298L180 330L160 320Z"/><path class="r" d="M200 288L180 298L180 330L200 320Z"/><path class="t" d="M180 278L200 288L180 298L160 288Z"/>
-<path class="l" d="M120 288L140 298L140 330L120 320Z"/><path class="r" d="M160 288L140 298L140 330L160 320Z"/><path class="t" d="M140 278L160 288L140 298L120 288Z"/>
-<path class="l" d="M0 288L20 298L20 330L0 320Z"/><path class="r" d="M40 288L20 298L20 330L40 320Z"/><path class="t" d="M20 278L40 288L20 298L0 288Z"/>
-<path class="l" d="M180 314L200 324L200 340L180 330Z"/><path class="r" d="M220 314L200 324L200 340L220 330Z"/><path class="t" d="M200 304L220 314L200 324L180 314Z"/>
-<path class="l" d="M60 314L80 324L80 340L60 330Z"/><path class="r" d="M100 314L80 324L80 340L100 330Z"/><path class="t" d="M80 304L100 314L80 324L60 314Z"/>
-<path class="l" d="M120 308L140 318L140 350L120 340Z"/><path class="r" d="M160 308L140 318L140 350L160 340Z"/><path class="t" d="M140 298L160 308L140 318L120 308Z"/>
-<path class="l" d="M40 308L60 318L60 350L40 340Z"/><path class="r" d="M80 308L60 318L60 350L80 340Z"/><path class="t" d="M60 298L80 308L60 318L40 308Z"/>
-<path class="l" d="M140 334L160 344L160 360L140 350Z"/><path class="r" d="M180 334L160 344L160 360L180 350Z"/><path class="t" d="M160 324L180 334L160 344L140 334Z"/>
-<path class="l" d="M60 334L80 344L80 360L60 350Z"/><path class="r" d="M100 334L80 344L80 360L100 350Z"/><path class="t" d="M80 324L100 334L80 344L60 334Z"/>
-<path class="l" d="M20 318L40 328L40 360L20 350Z"/><path class="r" d="M60 318L40 328L40 360L60 350Z"/><path class="t" d="M40 308L60 318L40 328L20 318Z"/>
-<path class="l" d="M80 344L100 354L100 370L80 360Z"/><path class="r" d="M120 344L100 354L100 370L120 360Z"/><path class="t" d="M100 334L120 344L100 354L80 344Z"/>
-<path class="l" d="M120 364L140 374L140 390L120 380Z"/><path class="r" d="M160 364L140 374L140 390L160 380Z"/><path class="t" d="M140 354L160 364L140 374L120 364Z"/>
+<g><path class="l" d="M20 14L40 24L40 40L20 30Z"/><path class="r" d="M60 14L40 24L40 40L60 30Z"/><path class="t" d="M40 4L60 14L40 24L20 14Z"/></g>
+<g><path class="l" d="M0 24L20 34L20 50L0 40Z"/><path class="r" d="M40 24L20 34L20 50L40 40Z"/><path class="t" d="M20 14L40 24L20 34L0 24Z"/></g>
+<g><path class="l" d="M20 18L40 28L40 60L20 50Z"/><path class="r" d="M60 18L40 28L40 60L60 50Z"/><path class="t" d="M40 8L60 18L40 28L20 18Z"/></g>
+<g><path class="l" d="M-100 34L-80 44L-80 60L-100 50Z"/><path class="r" d="M-60 34L-80 44L-80 60L-60 50Z"/><path class="t" d="M-80 24L-60 34L-80 44L-100 34Z"/></g>
+<g><path class="l" d="M80 44L100 54L100 70L80 60Z"/><path class="r" d="M120 44L100 54L100 70L120 60Z"/><path class="t" d="M100 34L120 44L100 54L80 44Z"/></g>
+<g><path class="l" d="M0 28L20 38L20 70L0 60Z"/><path class="r" d="M40 28L20 38L20 70L40 60Z"/><path class="t" d="M20 18L40 28L20 38L0 28Z"/></g>
+<g><path class="l" d="M-40 28L-20 38L-20 70L-40 60Z"/><path class="r" d="M0 28L-20 38L-20 70L0 60Z"/><path class="t" d="M-20 18L0 28L-20 38L-40 28Z"/></g>
+<g><path class="l" d="M60 54L80 64L80 80L60 70Z"/><path class="r" d="M100 54L80 64L80 80L100 70Z"/><path class="t" d="M80 44L100 54L80 64L60 54Z"/></g>
+<g><path class="l" d="M20 54L40 64L40 80L20 70Z"/><path class="r" d="M60 54L40 64L40 80L60 70Z"/><path class="t" d="M40 44L60 54L40 64L20 54Z"/></g>
+<g><path class="l" d="M-100 54L-80 64L-80 80L-100 70Z"/><path class="r" d="M-60 54L-80 64L-80 80L-60 70Z"/><path class="t" d="M-80 44L-60 54L-80 64L-100 54Z"/></g>
+<g><path class="l" d="M-140 54L-120 64L-120 80L-140 70Z"/><path class="r" d="M-100 54L-120 64L-120 80L-100 70Z"/><path class="t" d="M-120 44L-100 54L-120 64L-140 54Z"/></g>
+<g><path class="l" d="M-120 64L-100 74L-100 90L-120 80Z"/><path class="r" d="M-80 64L-100 74L-100 90L-80 80Z"/><path class="t" d="M-100 54L-80 64L-100 74L-120 64Z"/></g>
+<g><path class="l" d="M100 74L120 84L120 100L100 90Z"/><path class="r" d="M140 74L120 84L120 100L140 90Z"/><path class="t" d="M120 64L140 74L120 84L100 74Z"/></g>
+<g><path class="l" d="M120 68L140 78L140 110L120 100Z"/><path class="r" d="M160 68L140 78L140 110L160 100Z"/><path class="t" d="M140 58L160 68L140 78L120 68Z"/></g>
+<g><path class="l" d="M40 84L60 94L60 110L40 100Z"/><path class="r" d="M80 84L60 94L60 110L80 100Z"/><path class="t" d="M60 74L80 84L60 94L40 84Z"/></g>
+<g><path class="l" d="M-200 84L-180 94L-180 110L-200 100Z"/><path class="r" d="M-160 84L-180 94L-180 110L-160 100Z"/><path class="t" d="M-180 74L-160 84L-180 94L-200 84Z"/></g>
+<g><path class="l" d="M180 78L200 88L200 120L180 110Z"/><path class="r" d="M220 78L200 88L200 120L220 110Z"/><path class="t" d="M200 68L220 78L200 88L180 78Z"/></g>
+<g><path class="l" d="M-60 78L-40 88L-40 120L-60 110Z"/><path class="r" d="M-20 78L-40 88L-40 120L-20 110Z"/><path class="t" d="M-40 68L-20 78L-40 88L-60 78Z"/></g>
+<g><path class="l" d="M-140 94L-120 104L-120 120L-140 110Z"/><path class="r" d="M-100 94L-120 104L-120 120L-100 110Z"/><path class="t" d="M-120 84L-100 94L-120 104L-140 94Z"/></g>
+<g><path class="l" d="M-220 78L-200 88L-200 120L-220 110Z"/><path class="r" d="M-180 78L-200 88L-200 120L-180 110Z"/><path class="t" d="M-200 68L-180 78L-200 88L-220 78Z"/></g>
+<g class="k"><path class="l" d="M0 56L20 66L20 130L0 120Z"/><path class="r" d="M40 56L20 66L20 130L40 120Z"/><path class="b" d="M20 46L40 56L20 66L0 56Z"/></g>
+<g><path class="l" d="M-200 104L-180 114L-180 130L-200 120Z"/><path class="r" d="M-160 104L-180 114L-180 130L-160 120Z"/><path class="t" d="M-180 94L-160 104L-180 114L-200 104Z"/></g>
+<g><path class="l" d="M-240 88L-220 98L-220 130L-240 120Z"/><path class="r" d="M-200 88L-220 98L-220 130L-200 120Z"/><path class="t" d="M-220 78L-200 88L-220 98L-240 88Z"/></g>
+<g><path class="l" d="M180 114L200 124L200 140L180 130Z"/><path class="r" d="M220 114L200 124L200 140L220 130Z"/><path class="t" d="M200 104L220 114L200 124L180 114Z"/></g>
+<g><path class="l" d="M140 114L160 124L160 140L140 130Z"/><path class="r" d="M180 114L160 124L160 140L180 130Z"/><path class="t" d="M160 104L180 114L160 124L140 114Z"/></g>
+<g class="k"><path class="l" d="M-20 66L0 76L0 140L-20 130Z"/><path class="r" d="M20 66L0 76L0 140L20 130Z"/><path class="b" d="M0 56L20 66L0 76L-20 66Z"/></g>
+<g><path class="l" d="M-140 98L-120 108L-120 140L-140 130Z"/><path class="r" d="M-100 98L-120 108L-120 140L-100 130Z"/><path class="t" d="M-120 88L-100 98L-120 108L-140 98Z"/></g>
+<g><path class="l" d="M-220 114L-200 124L-200 140L-220 130Z"/><path class="r" d="M-180 114L-200 124L-200 140L-180 130Z"/><path class="t" d="M-200 104L-180 114L-200 124L-220 114Z"/></g>
+<g><path class="l" d="M-260 114L-240 124L-240 140L-260 130Z"/><path class="r" d="M-220 114L-240 124L-240 140L-220 130Z"/><path class="t" d="M-240 104L-220 114L-240 124L-260 114Z"/></g>
+<g><path class="l" d="M200 124L220 134L220 150L200 140Z"/><path class="r" d="M240 124L220 134L220 150L240 140Z"/><path class="t" d="M220 114L240 124L220 134L200 124Z"/></g>
+<g class="k"><path class="l" d="M-40 76L-20 86L-20 150L-40 140Z"/><path class="r" d="M0 76L-20 86L-20 150L0 140Z"/><path class="b" d="M-20 66L0 76L-20 86L-40 76Z"/></g>
+<g><path class="l" d="M-240 124L-220 134L-220 150L-240 140Z"/><path class="r" d="M-200 124L-220 134L-220 150L-200 140Z"/><path class="t" d="M-220 114L-200 124L-220 134L-240 124Z"/></g>
+<g><path class="l" d="M-280 124L-260 134L-260 150L-280 140Z"/><path class="r" d="M-240 124L-260 134L-260 150L-240 140Z"/><path class="t" d="M-260 114L-240 124L-260 134L-280 124Z"/></g>
+<g><path class="l" d="M260 118L280 128L280 160L260 150Z"/><path class="r" d="M300 118L280 128L280 160L300 150Z"/><path class="t" d="M280 108L300 118L280 128L260 118Z"/></g>
+<g><path class="l" d="M220 134L240 144L240 160L220 150Z"/><path class="r" d="M260 134L240 144L240 160L260 150Z"/><path class="t" d="M240 124L260 134L240 144L220 134Z"/></g>
+<g class="k"><path class="l" d="M-60 86L-40 96L-40 160L-60 150Z"/><path class="r" d="M-20 86L-40 96L-40 160L-20 150Z"/><path class="b" d="M-40 76L-20 86L-40 96L-60 86Z"/></g>
+<g><path class="l" d="M-140 134L-120 144L-120 160L-140 150Z"/><path class="r" d="M-100 134L-120 144L-120 160L-100 150Z"/><path class="t" d="M-120 124L-100 134L-120 144L-140 134Z"/></g>
+<g><path class="l" d="M-180 118L-160 128L-160 160L-180 150Z"/><path class="r" d="M-140 118L-160 128L-160 160L-140 150Z"/><path class="t" d="M-160 108L-140 118L-160 128L-180 118Z"/></g>
+<g><path class="l" d="M240 144L260 154L260 170L240 160Z"/><path class="r" d="M280 144L260 154L260 170L280 160Z"/><path class="t" d="M260 134L280 144L260 154L240 144Z"/></g>
+<g><path class="l" d="M160 128L180 138L180 170L160 160Z"/><path class="r" d="M200 128L180 138L180 170L200 160Z"/><path class="t" d="M180 118L200 128L180 138L160 128Z"/></g>
+<g class="k"><path class="l" d="M-80 96L-60 106L-60 170L-80 160Z"/><path class="r" d="M-40 96L-60 106L-60 170L-40 160Z"/><path class="b" d="M-60 86L-40 96L-60 106L-80 96Z"/></g>
+<g><path class="l" d="M260 138L280 148L280 180L260 170Z"/><path class="r" d="M300 138L280 148L280 180L300 170Z"/><path class="t" d="M280 128L300 138L280 148L260 138Z"/></g>
+<g><path class="l" d="M220 154L240 164L240 180L220 170Z"/><path class="r" d="M260 154L240 164L240 180L260 170Z"/><path class="t" d="M240 144L260 154L240 164L220 154Z"/></g>
+<g class="k"><path class="l" d="M-100 106L-80 116L-80 180L-100 170Z"/><path class="r" d="M-60 106L-80 116L-80 180L-60 170Z"/><path class="b" d="M-80 96L-60 106L-80 116L-100 106Z"/></g>
+<g><path class="l" d="M-180 154L-160 164L-160 180L-180 170Z"/><path class="r" d="M-140 154L-160 164L-160 180L-140 170Z"/><path class="t" d="M-160 144L-140 154L-160 164L-180 154Z"/></g>
+<g><path class="l" d="M-260 154L-240 164L-240 180L-260 170Z"/><path class="r" d="M-220 154L-240 164L-240 180L-220 170Z"/><path class="t" d="M-240 144L-220 154L-240 164L-260 154Z"/></g>
+<g><path class="l" d="M280 164L300 174L300 190L280 180Z"/><path class="r" d="M320 164L300 174L300 190L320 180Z"/><path class="t" d="M300 154L320 164L300 174L280 164Z"/></g>
+<g class="k"><path class="l" d="M120 116L140 126L140 190L120 180Z"/><path class="r" d="M160 116L140 126L140 190L160 180Z"/><path class="b" d="M140 106L160 116L140 126L120 116Z"/></g>
+<g class="k"><path class="l" d="M-120 116L-100 126L-100 190L-120 180Z"/><path class="r" d="M-80 116L-100 126L-100 190L-80 180Z"/><path class="b" d="M-100 106L-80 116L-100 126L-120 116Z"/></g>
+<g><path class="l" d="M-280 148L-260 158L-260 190L-280 180Z"/><path class="r" d="M-240 148L-260 158L-260 190L-240 180Z"/><path class="t" d="M-260 138L-240 148L-260 158L-280 148Z"/></g>
+<g><path class="l" d="M260 174L280 184L280 200L260 190Z"/><path class="r" d="M300 174L280 184L280 200L300 190Z"/><path class="t" d="M280 164L300 174L280 184L260 174Z"/></g>
+<g><path class="l" d="M220 158L240 168L240 200L220 190Z"/><path class="r" d="M260 158L240 168L240 200L260 190Z"/><path class="t" d="M240 148L260 158L240 168L220 158Z"/></g>
+<g class="k"><path class="l" d="M100 126L120 136L120 200L100 190Z"/><path class="r" d="M140 126L120 136L120 200L140 190Z"/><path class="b" d="M120 116L140 126L120 136L100 126Z"/></g>
+<g class="k"><path class="l" d="M-100 126L-80 136L-80 200L-100 190Z"/><path class="r" d="M-60 126L-80 136L-80 200L-60 190Z"/><path class="b" d="M-80 116L-60 126L-80 136L-100 126Z"/></g>
+<g><path class="l" d="M-300 174L-280 184L-280 200L-300 190Z"/><path class="r" d="M-260 174L-280 184L-280 200L-260 190Z"/><path class="t" d="M-280 164L-260 174L-280 184L-300 174Z"/></g>
+<g><path class="l" d="M240 184L260 194L260 210L240 200Z"/><path class="r" d="M280 184L260 194L260 210L280 200Z"/><path class="t" d="M260 174L280 184L260 194L240 184Z"/></g>
+<g class="k"><path class="l" d="M80 136L100 146L100 210L80 200Z"/><path class="r" d="M120 136L100 146L100 210L120 200Z"/><path class="b" d="M100 126L120 136L100 146L80 136Z"/></g>
+<g class="k"><path class="l" d="M-80 136L-60 146L-60 210L-80 200Z"/><path class="r" d="M-40 136L-60 146L-60 210L-40 200Z"/><path class="b" d="M-60 126L-40 136L-60 146L-80 136Z"/></g>
+<g><path class="l" d="M380 194L400 204L400 220L380 210Z"/><path class="r" d="M420 194L400 204L400 220L420 210Z"/><path class="t" d="M400 184L420 194L400 204L380 194Z"/></g>
+<g><path class="l" d="M340 194L360 204L360 220L340 210Z"/><path class="r" d="M380 194L360 204L360 220L380 210Z"/><path class="t" d="M360 184L380 194L360 204L340 194Z"/></g>
+<g class="k"><path class="l" d="M60 146L80 156L80 220L60 210Z"/><path class="r" d="M100 146L80 156L80 220L100 210Z"/><path class="b" d="M80 136L100 146L80 156L60 146Z"/></g>
+<g class="k"><path class="l" d="M-60 146L-40 156L-40 220L-60 210Z"/><path class="r" d="M-20 146L-40 156L-40 220L-20 210Z"/><path class="b" d="M-40 136L-20 146L-40 156L-60 146Z"/></g>
+<g><path class="l" d="M-260 194L-240 204L-240 220L-260 210Z"/><path class="r" d="M-220 194L-240 204L-240 220L-220 210Z"/><path class="t" d="M-240 184L-220 194L-240 204L-260 194Z"/></g>
+<g><path class="l" d="M400 204L420 214L420 230L400 220Z"/><path class="r" d="M440 204L420 214L420 230L440 220Z"/><path class="t" d="M420 194L440 204L420 214L400 204Z"/></g>
+<g><path class="l" d="M320 204L340 214L340 230L320 220Z"/><path class="r" d="M360 204L340 214L340 230L360 220Z"/><path class="t" d="M340 194L360 204L340 214L320 204Z"/></g>
+<g><path class="l" d="M280 188L300 198L300 230L280 220Z"/><path class="r" d="M320 188L300 198L300 230L320 220Z"/><path class="t" d="M300 178L320 188L300 198L280 188Z"/></g>
+<g class="k"><path class="l" d="M40 156L60 166L60 230L40 220Z"/><path class="r" d="M80 156L60 166L60 230L80 220Z"/><path class="b" d="M60 146L80 156L60 166L40 156Z"/></g>
+<g class="k"><path class="l" d="M-40 156L-20 166L-20 230L-40 220Z"/><path class="r" d="M0 156L-20 166L-20 230L0 220Z"/><path class="b" d="M-20 146L0 156L-20 166L-40 156Z"/></g>
+<g><path class="l" d="M-120 188L-100 198L-100 230L-120 220Z"/><path class="r" d="M-80 188L-100 198L-100 230L-80 220Z"/><path class="t" d="M-100 178L-80 188L-100 198L-120 188Z"/></g>
+<g><path class="l" d="M-160 204L-140 214L-140 230L-160 220Z"/><path class="r" d="M-120 204L-140 214L-140 230L-120 220Z"/><path class="t" d="M-140 194L-120 204L-140 214L-160 204Z"/></g>
+<g><path class="l" d="M-240 204L-220 214L-220 230L-240 220Z"/><path class="r" d="M-200 204L-220 214L-220 230L-200 220Z"/><path class="t" d="M-220 194L-200 204L-220 214L-240 204Z"/></g>
+<g><path class="l" d="M420 214L440 224L440 240L420 230Z"/><path class="r" d="M460 214L440 224L440 240L460 230Z"/><path class="t" d="M440 204L460 214L440 224L420 214Z"/></g>
+<g><path class="l" d="M380 214L400 224L400 240L380 230Z"/><path class="r" d="M420 214L400 224L400 240L420 230Z"/><path class="t" d="M400 204L420 214L400 224L380 214Z"/></g>
+<g><path class="l" d="M300 214L320 224L320 240L300 230Z"/><path class="r" d="M340 214L320 224L320 240L340 230Z"/><path class="t" d="M320 204L340 214L320 224L300 214Z"/></g>
+<g class="k"><path class="l" d="M20 166L40 176L40 240L20 230Z"/><path class="r" d="M60 166L40 176L40 240L60 230Z"/><path class="b" d="M40 156L60 166L40 176L20 166Z"/></g>
+<g><path class="l" d="M320 208L340 218L340 250L320 240Z"/><path class="r" d="M360 208L340 218L340 250L360 240Z"/><path class="t" d="M340 198L360 208L340 218L320 208Z"/></g>
+<g><path class="l" d="M240 224L260 234L260 250L240 240Z"/><path class="r" d="M280 224L260 234L260 250L280 240Z"/><path class="t" d="M260 214L280 224L260 234L240 224Z"/></g>
+<g class="k"><path class="l" d="M0 176L20 186L20 250L0 240Z"/><path class="r" d="M40 176L20 186L20 250L40 240Z"/><path class="b" d="M20 166L40 176L20 186L0 176Z"/></g>
+<g><path class="l" d="M-80 224L-60 234L-60 250L-80 240Z"/><path class="r" d="M-40 224L-60 234L-60 250L-40 240Z"/><path class="t" d="M-60 214L-40 224L-60 234L-80 224Z"/></g>
+<g><path class="l" d="M-120 224L-100 234L-100 250L-120 240Z"/><path class="r" d="M-80 224L-100 234L-100 250L-80 240Z"/><path class="t" d="M-100 214L-80 224L-100 234L-120 224Z"/></g>
+<g><path class="l" d="M380 234L400 244L400 260L380 250Z"/><path class="r" d="M420 234L400 244L400 260L420 250Z"/><path class="t" d="M400 224L420 234L400 244L380 234Z"/></g>
+<g><path class="l" d="M340 218L360 228L360 260L340 250Z"/><path class="r" d="M380 218L360 228L360 260L380 250Z"/><path class="t" d="M360 208L380 218L360 228L340 218Z"/></g>
+<g class="k"><path class="l" d="M20 186L40 196L40 260L20 250Z"/><path class="r" d="M60 186L40 196L40 260L60 250Z"/><path class="b" d="M40 176L60 186L40 196L20 186Z"/></g>
+<g><path class="l" d="M320 244L340 254L340 270L320 260Z"/><path class="r" d="M360 244L340 254L340 270L360 260Z"/><path class="t" d="M340 234L360 244L340 254L320 244Z"/></g>
+<g><path class="l" d="M240 244L260 254L260 270L240 260Z"/><path class="r" d="M280 244L260 254L260 270L280 260Z"/><path class="t" d="M260 234L280 244L260 254L240 244Z"/></g>
+<g class="k"><path class="l" d="M40 196L60 206L60 270L40 260Z"/><path class="r" d="M80 196L60 206L60 270L80 260Z"/><path class="b" d="M60 186L80 196L60 206L40 196Z"/></g>
+<g><path class="l" d="M-40 228L-20 238L-20 270L-40 260Z"/><path class="r" d="M0 228L-20 238L-20 270L0 260Z"/><path class="t" d="M-20 218L0 228L-20 238L-40 228Z"/></g>
+<g><path class="l" d="M-80 244L-60 254L-60 270L-80 260Z"/><path class="r" d="M-40 244L-60 254L-60 270L-40 260Z"/><path class="t" d="M-60 234L-40 244L-60 254L-80 244Z"/></g>
+<g><path class="l" d="M-120 228L-100 238L-100 270L-120 260Z"/><path class="r" d="M-80 228L-100 238L-100 270L-80 260Z"/><path class="t" d="M-100 218L-80 228L-100 238L-120 228Z"/></g>
+<g><path class="l" d="M260 254L280 264L280 280L260 270Z"/><path class="r" d="M300 254L280 264L280 280L300 270Z"/><path class="t" d="M280 244L300 254L280 264L260 254Z"/></g>
+<g><path class="l" d="M180 254L200 264L200 280L180 270Z"/><path class="r" d="M220 254L200 264L200 280L220 270Z"/><path class="t" d="M200 244L220 254L200 264L180 254Z"/></g>
+<g class="k"><path class="l" d="M60 206L80 216L80 280L60 270Z"/><path class="r" d="M100 206L80 216L80 280L100 270Z"/><path class="b" d="M80 196L100 206L80 216L60 206Z"/></g>
+<g><path class="l" d="M-100 254L-80 264L-80 280L-100 270Z"/><path class="r" d="M-60 254L-80 264L-80 280L-60 270Z"/><path class="t" d="M-80 244L-60 254L-80 264L-100 254Z"/></g>
+<g><path class="l" d="M280 264L300 274L300 290L280 280Z"/><path class="r" d="M320 264L300 274L300 290L320 280Z"/><path class="t" d="M300 254L320 264L300 274L280 264Z"/></g>
+<g><path class="l" d="M200 264L220 274L220 290L200 280Z"/><path class="r" d="M240 264L220 274L220 290L240 280Z"/><path class="t" d="M220 254L240 264L220 274L200 264Z"/></g>
+<g class="k"><path class="l" d="M80 216L100 226L100 290L80 280Z"/><path class="r" d="M120 216L100 226L100 290L120 280Z"/><path class="b" d="M100 206L120 216L100 226L80 216Z"/></g>
+<g><path class="l" d="M0 264L20 274L20 290L0 280Z"/><path class="r" d="M40 264L20 274L20 290L40 280Z"/><path class="t" d="M20 254L40 264L20 274L0 264Z"/></g>
+<g><path class="l" d="M260 274L280 284L280 300L260 290Z"/><path class="r" d="M300 274L280 284L280 300L300 290Z"/><path class="t" d="M280 264L300 274L280 284L260 274Z"/></g>
+<g><path class="l" d="M220 274L240 284L240 300L220 290Z"/><path class="r" d="M260 274L240 284L240 300L260 290Z"/><path class="t" d="M240 264L260 274L240 284L220 274Z"/></g>
+<g><path class="l" d="M180 274L200 284L200 300L180 290Z"/><path class="r" d="M220 274L200 284L200 300L220 290Z"/><path class="t" d="M200 264L220 274L200 284L180 274Z"/></g>
+<g><path class="l" d="M140 274L160 284L160 300L140 290Z"/><path class="r" d="M180 274L160 284L160 300L180 290Z"/><path class="t" d="M160 264L180 274L160 284L140 274Z"/></g>
+<g><path class="l" d="M280 284L300 294L300 310L280 300Z"/><path class="r" d="M320 284L300 294L300 310L320 300Z"/><path class="t" d="M300 274L320 284L300 294L280 284Z"/></g>
+<g><path class="l" d="M200 284L220 294L220 310L200 300Z"/><path class="r" d="M240 284L220 294L220 310L240 300Z"/><path class="t" d="M220 274L240 284L220 294L200 284Z"/></g>
+<g><path class="l" d="M160 284L180 294L180 310L160 300Z"/><path class="r" d="M200 284L180 294L180 310L200 300Z"/><path class="t" d="M180 274L200 284L180 294L160 284Z"/></g>
+<g><path class="l" d="M0 268L20 278L20 310L0 300Z"/><path class="r" d="M40 268L20 278L20 310L40 300Z"/><path class="t" d="M20 258L40 268L20 278L0 268Z"/></g>
+<g><path class="l" d="M260 294L280 304L280 320L260 310Z"/><path class="r" d="M300 294L280 304L280 320L300 310Z"/><path class="t" d="M280 284L300 294L280 304L260 294Z"/></g>
+<g><path class="l" d="M240 304L260 314L260 330L240 320Z"/><path class="r" d="M280 304L260 314L260 330L280 320Z"/><path class="t" d="M260 294L280 304L260 314L240 304Z"/></g>
+<g><path class="l" d="M160 288L180 298L180 330L160 320Z"/><path class="r" d="M200 288L180 298L180 330L200 320Z"/><path class="t" d="M180 278L200 288L180 298L160 288Z"/></g>
+<g><path class="l" d="M120 288L140 298L140 330L120 320Z"/><path class="r" d="M160 288L140 298L140 330L160 320Z"/><path class="t" d="M140 278L160 288L140 298L120 288Z"/></g>
+<g><path class="l" d="M0 288L20 298L20 330L0 320Z"/><path class="r" d="M40 288L20 298L20 330L40 320Z"/><path class="t" d="M20 278L40 288L20 298L0 288Z"/></g>
+<g><path class="l" d="M180 314L200 324L200 340L180 330Z"/><path class="r" d="M220 314L200 324L200 340L220 330Z"/><path class="t" d="M200 304L220 314L200 324L180 314Z"/></g>
+<g><path class="l" d="M60 314L80 324L80 340L60 330Z"/><path class="r" d="M100 314L80 324L80 340L100 330Z"/><path class="t" d="M80 304L100 314L80 324L60 314Z"/></g>
+<g><path class="l" d="M120 308L140 318L140 350L120 340Z"/><path class="r" d="M160 308L140 318L140 350L160 340Z"/><path class="t" d="M140 298L160 308L140 318L120 308Z"/></g>
+<g><path class="l" d="M40 308L60 318L60 350L40 340Z"/><path class="r" d="M80 308L60 318L60 350L80 340Z"/><path class="t" d="M60 298L80 308L60 318L40 308Z"/></g>
+<g><path class="l" d="M140 334L160 344L160 360L140 350Z"/><path class="r" d="M180 334L160 344L160 360L180 350Z"/><path class="t" d="M160 324L180 334L160 344L140 334Z"/></g>
+<g><path class="l" d="M60 334L80 344L80 360L60 350Z"/><path class="r" d="M100 334L80 344L80 360L100 350Z"/><path class="t" d="M80 324L100 334L80 344L60 334Z"/></g>
+<g><path class="l" d="M20 318L40 328L40 360L20 350Z"/><path class="r" d="M60 318L40 328L40 360L60 350Z"/><path class="t" d="M40 308L60 318L40 328L20 318Z"/></g>
+<g><path class="l" d="M80 344L100 354L100 370L80 360Z"/><path class="r" d="M120 344L100 354L100 370L120 360Z"/><path class="t" d="M100 334L120 344L100 354L80 344Z"/></g>
+<g><path class="l" d="M120 364L140 374L140 390L120 380Z"/><path class="r" d="M160 364L140 374L140 390L160 380Z"/><path class="t" d="M140 354L160 364L140 374L120 364Z"/></g>
 </svg>

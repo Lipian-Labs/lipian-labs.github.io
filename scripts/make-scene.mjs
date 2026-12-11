@@ -67,7 +67,8 @@ function block(x, y, height, isLetter) {
   const top = [onPage(x, y, height), onPage(x + 1, y, height), onPage(x + 1, y + 1, height), onPage(x, y + 1, height)];
   const left = [onPage(x, y + 1, height), onPage(x + 1, y + 1, height), onPage(x + 1, y + 1, 0), onPage(x, y + 1, 0)];
   const right = [onPage(x + 1, y, height), onPage(x + 1, y + 1, height), onPage(x + 1, y + 1, 0), onPage(x + 1, y, 0)];
-  return face("l", left) + face("r", right) + face(isLetter ? "b" : "t", top);
+  // One group per block, so the page can move a block as a whole.
+  return `<g${isLetter ? ' class="k"' : ""}>${face("l", left)}${face("r", right)}${face(isLetter ? "b" : "t", top)}</g>`;
 }
 
 // Blocks further back are drawn first, so nearer ones cover them.

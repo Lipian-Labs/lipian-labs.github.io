@@ -16,6 +16,7 @@ const EASE_OUT: Bezier = [0.22, 1, 0.36, 1];
 const RISE = ["translateY(1.25rem)", "translateY(0)"];
 const SHIFT_CLASS = "shifting";
 const SHIFT_MS = 400;
+const TILT_CHOICES = ["tilt", "all"];
 
 const root = document.documentElement;
 const wantsMotion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -63,6 +64,10 @@ function revealOnScroll(): void {
 
 function addFeedback(): void {
   hover("[data-lift]", (card) => {
+    // With the Pointer setting on Tilt or All the card leans instead (pointer.ts).
+    if (TILT_CHOICES.includes(root.dataset.pointer ?? "")) {
+      return;
+    }
     animate(card, { transform: "translateY(-0.4rem)" }, { duration: 0.2, ease: EASE_OUT });
     return () => {
       animate(card, { transform: "translateY(0)" }, { duration: 0.25, ease: EASE_OUT });

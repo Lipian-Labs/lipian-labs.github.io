@@ -47,6 +47,20 @@
       fallback: "grid",
     },
     {
+      name: "ambient",
+      key: "lipian-labs-ambient",
+      attribute: "data-ambient",
+      values: ["off", "drift", "sweep", "blocks", "lines"],
+      fallback: "off",
+    },
+    {
+      name: "pointer",
+      key: "lipian-labs-pointer",
+      attribute: "data-pointer",
+      values: ["off", "spotlight", "tilt", "parallax", "all"],
+      fallback: "off",
+    },
+    {
       name: "corners",
       key: "lipian-labs-corners",
       attribute: "data-corners",

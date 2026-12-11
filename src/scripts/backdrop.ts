@@ -1,64 +1,77 @@
-// Runs the Background setting (data-backdrop on <html>). Grid and Off are CSS only. Shimmer, the
-// two 3D models and the image each live in their own module, which is downloaded only when chosen.
-// A backdrop module exports start(), which draws the backdrop and returns a function that removes it.
+// Runs the settings whose choices need a script: Background (data-backdrop), Background motion
+// (data-ambient) and Pointer (data-pointer), each an attribute on <html>. A choice that is CSS
+// only has no entry here. Every other choice lives in its own module, which is downloaded only
+// when chosen. A module exports start(choice), which begins the effect and returns a function
+// that removes it.
 
 type Stop = () => void;
-type Backdrop = { start: () => Stop | Promise<Stop> };
+type Effect = { start: (choice: string) => Stop | Promise<Stop> };
+type Loaders = Record<string, () => Promise<Effect>>;
 
-const BACKDROP_ATTR = "data-backdrop";
 const OFF = "off";
+const root = document.documentElement;
 
-const loaders: Record<string, () => Promise<Backdrop>> = {
+/** Keeps one setting's effect in step with its attribute. */
+function follow(name: string, loaders: Loaders): void {
+  const attribute = `data-${name}`;
+  let shown = "";
+  let stopShown: Stop | null = null;
+  let request = 0;
+
+  async function sync(): Promise<void> {
+    const choice = root.getAttribute(attribute) ?? "";
+    if (choice === shown) {
+      return;
+    }
+    shown = choice;
+    request += 1;
+    const mine = request;
+    stopShown?.();
+    stopShown = null;
+    const load = loaders[choice];
+    if (!load) {
+      return;
+    }
+    try {
+      const effect = await load();
+      const started = await effect.start(choice);
+      // The setting may have changed again while this one was loading.
+      if (mine === request) {
+        stopShown = started;
+      } else {
+        started();
+      }
+    } catch (cause) {
+      // The page is complete without the effect (WebGL may be missing, or a file did not arrive):
+      // report the failure, turn the setting off for this visit and mark Off in the panel. The
+      // saved choice is left as it is.
+      console.warn(`The "${choice}" ${name} could not be shown.`, cause);
+      if (mine === request) {
+        shown = OFF;
+        root.setAttribute(attribute, OFF);
+        const off = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${OFF}"]`);
+        if (off) {
+          off.checked = true;
+        }
+      }
+    }
+  }
+
+  document.addEventListener("lipian:change", () => void sync());
+  void sync();
+}
+
+const ambient = () => import("./ambient");
+const pointer = () => import("./pointer");
+
+follow("backdrop", {
   shimmer: () => import("./shimmer"),
   model: () => import("./model"),
   wireframe: () => import("./wireframe"),
   image: () => import("./scene"),
-};
-
-const root = document.documentElement;
-let shown = "";
-let stopShown: Stop | null = null;
-let request = 0;
-
-async function sync(): Promise<void> {
-  const choice = root.getAttribute(BACKDROP_ATTR) ?? "";
-  if (choice === shown) {
-    return;
-  }
-  shown = choice;
-  request += 1;
-  const mine = request;
-  stopShown?.();
-  stopShown = null;
-  const load = loaders[choice];
-  if (!load) {
-    return;
-  }
-  try {
-    const backdrop = await load();
-    const started = await backdrop.start();
-    // The setting may have changed again while this one was loading.
-    if (mine === request) {
-      stopShown = started;
-    } else {
-      started();
-    }
-  } catch (cause) {
-    // The page is complete without its backdrop (WebGL may be missing, or a file did not arrive):
-    // report the failure, show the plain page and mark Off in the panel. The saved choice is left as it is.
-    console.warn(`The "${choice}" background could not be shown.`, cause);
-    if (mine === request) {
-      shown = OFF;
-      root.setAttribute(BACKDROP_ATTR, OFF);
-      const off = document.querySelector<HTMLInputElement>(`input[name="backdrop"][value="${OFF}"]`);
-      if (off) {
-        off.checked = true;
-      }
-    }
-  }
-}
-
-document.addEventListener("lipian:change", () => void sync());
-void sync();
+});
+// Drift and Sweep are CSS only (src/styles/ambient.css).
+follow("ambient", { blocks: ambient, lines: ambient });
+follow("pointer", { spotlight: pointer, tilt: pointer, parallax: pointer, all: pointer });
 
 export {};

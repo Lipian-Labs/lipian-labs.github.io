@@ -48,7 +48,7 @@ npm run preview
 
 ## Settings
 
-The Settings button in the top bar opens a panel with six independent choices: colour theme, font set, layout, width, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
+The Settings button in the top bar opens a panel with eight independent choices: colour theme, font set, layout, width, background, background motion, pointer and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
@@ -57,6 +57,8 @@ The Settings button in the top bar opens a panel with six independent choices: c
 | Layout | `lipian-labs-layout` | `data-layout` | HUD |
 | Width | `lipian-labs-width` | `data-width` | Wide |
 | Background | `lipian-labs-backdrop` | `data-backdrop` | Grid |
+| Background motion | `lipian-labs-ambient` | `data-ambient` | Off |
+| Pointer | `lipian-labs-pointer` | `data-pointer` | Off |
 | Corners | `lipian-labs-corners` | `data-corners` | Cut |
 
 With JavaScript off the Settings button stays hidden and the page shows the defaults.
@@ -92,6 +94,34 @@ Text on the accent is at least 5.3:1 in each (calculated from the colour values)
 | Simple | The same page with almost nothing on it: no frames, corner marks, captions, grid or scan lines; wide margins; one rule between sections; flat cards with room around the text. |
 
 Simple is `src/styles/simple.css`, a set of overrides under `[data-layout="simple"]`: the markup is the same. It works with every theme, font set, background and corner choice. The Grid background shows as a plain page in Simple.
+
+### Background motion and Pointer
+
+Two settings add movement without adding anything to the layout, so the Simple layout stays plain. Both are off by default, both work with every background, layout and theme, and all their choices are trials.
+
+Background motion is a second layer behind the whole page, drawn faintly in the theme's ink:
+
+| Choice | What moves | Made with | Size (gzip) |
+|---|---|---|---|
+| Drift | A field of faint dots slides slowly. | CSS only, one transform | none |
+| Sweep | One soft band of light crosses the page every ten seconds. | CSS only, one transform | none |
+| Blocks | Squares on a coarse grid fade in and out, a few at a time. | `ambient` module, a canvas redrawn about 12 times a second, only the squares that change | 2.5 KB (1.2 KB) |
+| Lines | Thin right-angled lines draw themselves, rest and fade. | `ambient` module, a canvas redrawn about 30 times a second | the same module |
+
+With any of them on and the Image background chosen, about a third of the picture's blocks slowly rise and settle (the letters stay put). Each block in `scene.svg` is one group, moved with the Web Animations API.
+
+Pointer makes the page answer the mouse:
+
+| Choice | What happens |
+|---|---|
+| Spotlight | A soft glow behind the content follows the pointer. |
+| Tilt | A project card leans towards the pointer and its outline lights up near it; buttons are pulled a little towards it. |
+| Parallax | The hero's picture or 3D model shifts slightly against the pointer. |
+| All | The three together. |
+
+The `pointer` module is 2.1 KB (1 KB gzip), loaded only when chosen. It changes transforms only, at most once a frame, and only while the pointer moves. It does nothing on a touch device (`hover: hover` and `pointer: fine` are required), and nothing takes clicks, focus or text selection: the glow ignores the pointer and sits behind the content.
+
+Under `prefers-reduced-motion` the dots stand still, the sweep and the glow are not shown, Blocks and Lines draw one still frame, the picture's blocks stay put and the pointer effects are off. Canvas drawing stops while the tab is hidden. A saved value that is not in the list falls back to Off.
 
 ### Width
 

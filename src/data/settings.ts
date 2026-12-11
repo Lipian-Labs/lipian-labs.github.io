@@ -1,5 +1,5 @@
 // The choices in the settings panel. The values must match SETTINGS in public/settings.js and
-// the [data-theme], [data-fonts], [data-layout], [data-width], [data-backdrop] and [data-corners] blocks in the stylesheets.
+// the [data-theme], [data-fonts], [data-layout], [data-width], [data-backdrop], [data-ambient], [data-pointer] and [data-corners] blocks in the stylesheets.
 export interface Choice {
   value: string;
   label: string;
@@ -43,6 +43,22 @@ export const backdrops: Choice[] = [
   { value: "wireframe", label: "3D wireframe", note: "The LL in outline, in the hero" },
   { value: "image", label: "Image", note: "A still isometric drawing, in the hero" },
   { value: "off", label: "Off", note: "A plain page" },
+];
+
+export const ambients: Choice[] = [
+  { value: "off", label: "Off", note: "Nothing moves behind the page" },
+  { value: "drift", label: "Drift", note: "Trial: a field of faint dots, sliding" },
+  { value: "sweep", label: "Sweep", note: "Trial: a band of light crossing the page" },
+  { value: "blocks", label: "Blocks", note: "Trial: squares that fade in and out" },
+  { value: "lines", label: "Lines", note: "Trial: thin lines that draw themselves" },
+];
+
+export const pointers: Choice[] = [
+  { value: "off", label: "Off", note: "The page does not follow the pointer" },
+  { value: "spotlight", label: "Spotlight", note: "Trial: a soft glow under the pointer" },
+  { value: "tilt", label: "Tilt", note: "Trial: cards lean, buttons pull" },
+  { value: "parallax", label: "Parallax", note: "Trial: the hero picture shifts" },
+  { value: "all", label: "All", note: "Trial: the three together" },
 ];
 
 export const corners: Choice[] = [
