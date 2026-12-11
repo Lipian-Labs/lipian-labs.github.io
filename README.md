@@ -30,6 +30,7 @@ npm run preview
 |---|---|
 | `src/pages/index.astro` | The page. |
 | `src/pages/404.astro` | The not-found page. |
+| `src/pages/licences.txt.ts` | `/licences.txt`: the site's licence, Motion's and every font's, read at build time (the font files are build assets, so their `OFL.txt` files are not copied with them). |
 | `src/data/projects.ts` | The projects list: add a project here. |
 | `src/data/settings.ts` | The settings: every choice, where it is stored, the attribute it sets and its default, for the panel, `<html>` and `settings.js` alike. `shellSettings()` narrows them for another site. |
 | `src/data/base.ts` | `withBase()`: an address under the base path of the site using the shell. |
@@ -214,7 +215,7 @@ The cut is drawn in `src/styles/hud.css` with two layers behind each element: an
 
 ## Fonts and licences
 
-Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `src/fonts/` holds the font's own licence as `OFL.txt`. None of these licences declares a Reserved Font Name.
+Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `src/fonts/` holds the font's own licence as `OFL.txt`; the built site carries them all in `/licences.txt`. None of these licences declares a Reserved Font Name.
 
 | Font | Copyright holder | Source | Licence | Files |
 |---|---|---|---|---|
