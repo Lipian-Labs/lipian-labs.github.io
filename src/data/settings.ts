@@ -21,14 +21,10 @@ export const themes: Choice[] = [
   { value: "auto", label: "Auto", note: "Dark or Light, as the system" },
 ];
 
-export const fontSets: Choice[] = [
-  { value: "pixel", label: "Pixel", note: "Silkscreen + Space Mono" },
-  { value: "techno", label: "Techno", note: "Tektur + Chakra Petch" },
-  { value: "wide", label: "Wide", note: "Michroma + Oxanium" },
-  { value: "orbital", label: "Orbital", note: "Orbitron + Rajdhani" },
-  { value: "zen", label: "Zen", note: "Trial: Zen Dots + Chakra Petch" },
-  { value: "ace", label: "Ace", note: "Trial: Bruno Ace + Oxanium" },
-];
+// Ace is the only set on offer. The other sets (pixel, techno, wide, orbital, zen) are hidden,
+// not removed: their blocks are still in fonts.css. To offer one again, list it here and in
+// SETTINGS in public/settings.js; the panel shows the group once there are two.
+export const fontSets: Choice[] = [{ value: "ace", label: "Ace", note: "Bruno Ace + Oxanium" }];
 
 export const layouts: Choice[] = [
   { value: "hud", label: "HUD", note: "Frames, captions and corner marks" },

@@ -1,6 +1,6 @@
 /* Colour themes: a background and an ink, and in some a third colour, the accent, for the main
    button, caption blocks and the tops of the 3D model. Lines and grids are mixed from the pair.
-   Dark is the brand and the default. The selectors are not tied to :root so a swatch can show its own theme. */
+   Frost is the default; Dark is the brand's own pair. The selectors are not tied to :root so a swatch can show its own theme. */
 
 /* A theme without a third colour uses its ink as the accent. */
 :root,
@@ -9,7 +9,6 @@
   --on-accent: var(--bg);
 }
 
-:root,
 [data-theme="dark"] {
   --bg: #141414;
   --fg: #b8f135;
@@ -61,6 +60,7 @@
   --accent-rim: var(--fg);
 }
 
+:root,
 [data-theme="frost"] {
   --bg: #f1f7f1;
   --fg: #16210a;
