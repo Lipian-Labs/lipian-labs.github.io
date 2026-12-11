@@ -146,7 +146,8 @@
 
 /* Ace is the default, and for now the only set the settings panel offers; the sets above are
    kept so they can be offered again. */
-:root,
+/* Not a bare :root, which would override every set above it once one is offered again. */
+:root:not([data-fonts]),
 [data-fonts="ace"] {
   --display: "Bruno Ace", ui-sans-serif, system-ui, sans-serif;
   --display-weight: 400;

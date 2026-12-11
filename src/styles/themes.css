@@ -9,6 +9,18 @@
   --on-accent: var(--bg);
 }
 
+/* Frost is also the page without a data-theme (scripts off). That selector must not be a bare
+   :root: it weighs the same as a [data-theme] selector, so it would override every theme set
+   before it in this file. */
+:root:not([data-theme]),
+[data-theme="frost"] {
+  --bg: #f1f7f1;
+  --fg: #16210a;
+  --accent: #b8f135;
+  --on-accent: #16210a;
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
   --bg: #141414;
   --fg: #b8f135;
@@ -54,19 +66,11 @@
    for text, and the lime kept as the accent only. Each tint has a dark twin, the tint as the ink.
    Chalk has no tint; its dark twin is Mono. The lime hardly shows against a near-white ground,
    so there the main button is outlined in the ink (--accent-rim). */
+:root:not([data-theme]),
 [data-theme="frost"],
 [data-theme="blush"],
 [data-theme="chalk"] {
   --accent-rim: var(--fg);
-}
-
-:root,
-[data-theme="frost"] {
-  --bg: #f1f7f1;
-  --fg: #16210a;
-  --accent: #b8f135;
-  --on-accent: #16210a;
-  color-scheme: light;
 }
 
 [data-theme="frost-dark"] {
