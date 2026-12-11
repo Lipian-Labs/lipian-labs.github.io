@@ -31,11 +31,12 @@ npm run preview
 | `src/pages/index.astro` | The page. |
 | `src/pages/404.astro` | The not-found page. |
 | `src/data/projects.ts` | The projects list: add a project here. |
-| `src/data/settings.ts` | The colour themes and font sets offered in the settings panel. |
+| `src/data/settings.ts` | The choices offered in the settings panel. |
 | `src/components/glyphs.ts`, `PixelText.astro` | The pixel lettering, drawn as an inline SVG in the current text colour. |
 | `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
-| `src/styles/` | `site.css` (layout), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (frames, captions, buttons), `settings.css` (the panel). |
+| `src/styles/` | `site.css` (layout and backgrounds), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
+| `src/scripts/shimmer.ts` | The Shimmer background, drawn on one canvas. |
 | `public/settings.js` | Applies and remembers the settings, and opens and closes the panel. |
 | `public/fonts/` | The font files, each folder with its licence. |
 | `public/_headers` | Security headers that Cloudflare adds to every response. |
@@ -44,9 +45,16 @@ npm run preview
 
 ## Settings
 
-The Settings button in the top bar opens a panel with two independent choices: a colour theme and a font set. Both are radio groups, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` (`lipian-labs-theme` and `lipian-labs-fonts`) and applied by `public/settings.js` before the first paint, as `data-theme` and `data-fonts` on the `<html>` element.
+The Settings button in the top bar opens a panel with four independent choices: colour theme, font set, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
 
-With JavaScript off the Settings button stays hidden and the page shows the Dark theme and the Pixel font set.
+| Setting | Stored as | Attribute | Default |
+|---|---|---|---|
+| Colour theme | `lipian-labs-theme` | `data-theme` | Dark |
+| Font set | `lipian-labs-fonts` | `data-fonts` | Pixel |
+| Background | `lipian-labs-backdrop` | `data-backdrop` | Grid |
+| Corners | `lipian-labs-corners` | `data-corners` | Cut |
+
+With JavaScript off the Settings button stays hidden and the page shows the defaults.
 
 ### Colour themes
 
@@ -79,6 +87,25 @@ A font set is a display face for headings and a text face for everything else, s
 
 To remove a set, delete its block in `fonts.css`, its name in `FONT_SETS` in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
 
+### Background
+
+| Choice | What it shows |
+|---|---|
+| Grid (default) | Grid lines behind the page and scan lines over it, in CSS only. |
+| Shimmer | A field of small squares in faint shades of the theme's ink, a few of which glow and fade at random. |
+| Off | A plain page. |
+
+Shimmer is drawn by `src/scripts/shimmer.ts` on one `<canvas>` fixed behind the page. The field is drawn once, and after that only the squares that are changing are redrawn, about eleven times a second, and not at all while the tab is hidden. It takes its colour from the theme's `--fg`, so it works in every theme, and it is redrawn when the theme or the window's size changes. Under `prefers-reduced-motion` the field stays and stops moving. With Shimmer on, the hero, the cards and the footer get a veil of the page colour (84% opaque), so a square glowing behind text is dimmed to a sixth of its strength.
+
+### Corners
+
+| Choice | What it shows |
+|---|---|
+| Cut (default) | The top-left and bottom-right corners of cards, panels, buttons, tags and setting rows are cut off at 45 degrees. |
+| Square | Plain rectangles, with a mark in all four corners of a frame. |
+
+The cut is drawn in `src/styles/hud.css` with two layers behind each element: an outline that is a ring following the cut, and the surface inside it. The element itself is not clipped, so focus rings show in full. The sizes are the variables `--cut-card`, `--cut-small` and `--cut-tiny`. With cut corners a frame keeps its corner marks only in the two corners that are not cut.
+
 ## Fonts and licences
 
 Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `public/fonts/` holds the font's own licence as `OFL.txt`. None of these licences declares a Reserved Font Name.
@@ -104,7 +131,7 @@ Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled
 
 - The module does nothing when the visitor asks for reduced motion (`prefers-reduced-motion`).
 - The page does not depend on it. Elements that animate in are hidden only after `public/settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
-- Client JavaScript: the animation module is about 17 KB (7 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). Nothing else is loaded.
+- Client JavaScript: the bundled module (animation and the Shimmer background) is about 19 KB (7.5 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). Nothing else is loaded.
 
 ## Brand
 

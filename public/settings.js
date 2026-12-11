@@ -1,77 +1,99 @@
-// Applies the saved colour theme and font set before the page paints, and runs the settings panel.
+// Applies the saved settings before the page paints, and runs the settings panel.
 // It has no dependencies: the animations live in a separate module, and everything here works without it.
 (function () {
   "use strict";
 
-  var THEME_KEY = "lipian-labs-theme";
-  var FONTS_KEY = "lipian-labs-fonts";
   var AUTO = "auto";
-  var DEFAULT_THEME = "dark";
-  var DEFAULT_FONT_SET = "pixel";
-  var THEMES = ["dark", "light", "paper", "crimson", "phosphor", "ember", "pulse", AUTO];
-  var FONT_SETS = ["pixel", "techno", "wide", "terminal", "orbital"];
   var MOTION_FAILSAFE_MS = 2500;
+
+  // One entry per group of radio buttons in the panel: the radio name, where the choice is stored,
+  // the attribute it sets on <html>, the allowed values and the default.
+  var SETTINGS = [
+    {
+      name: "theme",
+      key: "lipian-labs-theme",
+      attribute: "data-theme",
+      values: ["dark", "light", "paper", "crimson", "phosphor", "ember", "pulse", AUTO],
+      fallback: "dark",
+    },
+    {
+      name: "fonts",
+      key: "lipian-labs-fonts",
+      attribute: "data-fonts",
+      values: ["pixel", "techno", "wide", "terminal", "orbital"],
+      fallback: "pixel",
+    },
+    {
+      name: "backdrop",
+      key: "lipian-labs-backdrop",
+      attribute: "data-backdrop",
+      values: ["grid", "shimmer", "off"],
+      fallback: "grid",
+    },
+    {
+      name: "corners",
+      key: "lipian-labs-corners",
+      attribute: "data-corners",
+      values: ["cut", "square"],
+      fallback: "cut",
+    },
+  ];
 
   var root = document.documentElement;
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function read(key, allowed, fallback) {
+  function read(setting) {
     try {
-      var value = window.localStorage.getItem(key);
-      return allowed.indexOf(value) !== -1 ? value : fallback;
+      var value = window.localStorage.getItem(setting.key);
+      return setting.values.indexOf(value) !== -1 ? value : setting.fallback;
     } catch (err) {
       // Storage is blocked (private mode or a browser setting): use the default.
-      return fallback;
+      return setting.fallback;
     }
   }
 
-  function save(key, value) {
+  function save(setting, value) {
     try {
-      window.localStorage.setItem(key, value);
+      window.localStorage.setItem(setting.key, value);
     } catch (err) {
       // Storage is blocked: the choice still applies, but only until the page is closed.
     }
   }
 
-  function applyTheme(choice) {
-    var theme = choice;
+  function apply(setting, choice) {
+    var value = choice;
     if (choice === AUTO) {
-      theme = systemDark.matches ? "dark" : "light";
+      value = systemDark.matches ? "dark" : "light";
     }
-    root.setAttribute("data-theme", theme);
+    root.setAttribute(setting.attribute, value);
   }
 
-  function applyFonts(choice) {
-    root.setAttribute("data-fonts", choice);
-  }
-
-  function announce(kind) {
-    document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: kind } }));
+  function find(name) {
+    for (var i = 0; i < SETTINGS.length; i += 1) {
+      if (SETTINGS[i].name === name) {
+        return SETTINGS[i];
+      }
+    }
+    return null;
   }
 
   function checkSaved(panel) {
-    var saved = {
-      theme: read(THEME_KEY, THEMES, DEFAULT_THEME),
-      fonts: read(FONTS_KEY, FONT_SETS, DEFAULT_FONT_SET),
-    };
     var inputs = panel.querySelectorAll("input[type='radio']");
     for (var i = 0; i < inputs.length; i += 1) {
-      inputs[i].checked = inputs[i].value === saved[inputs[i].name];
+      var setting = find(inputs[i].name);
+      inputs[i].checked = Boolean(setting) && inputs[i].value === read(setting);
     }
   }
 
   function onChoice(event) {
-    var input = event.target;
-    if (input.name === "theme") {
-      applyTheme(input.value);
-      save(THEME_KEY, input.value);
-      announce("theme");
-    } else if (input.name === "fonts") {
-      applyFonts(input.value);
-      save(FONTS_KEY, input.value);
-      announce("fonts");
+    var setting = find(event.target.name);
+    if (!setting || setting.values.indexOf(event.target.value) === -1) {
+      return;
     }
+    apply(setting, event.target.value);
+    save(setting, event.target.value);
+    document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: setting.name } }));
   }
 
   function wirePanel() {
@@ -134,12 +156,15 @@
     toggle.hidden = false;
   }
 
-  applyTheme(read(THEME_KEY, THEMES, DEFAULT_THEME));
-  applyFonts(read(FONTS_KEY, FONT_SETS, DEFAULT_FONT_SET));
+  for (var i = 0; i < SETTINGS.length; i += 1) {
+    apply(SETTINGS[i], read(SETTINGS[i]));
+  }
 
   systemDark.addEventListener("change", function () {
-    if (read(THEME_KEY, THEMES, DEFAULT_THEME) === AUTO) {
-      applyTheme(AUTO);
+    var theme = find("theme");
+    if (read(theme) === AUTO) {
+      apply(theme, AUTO);
+      document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: "theme" } }));
     }
   });
 

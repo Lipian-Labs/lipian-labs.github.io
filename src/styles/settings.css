@@ -1,22 +1,22 @@
-/* The settings panel: two groups of radio buttons drawn as rows. */
+/* The settings panel: groups of radio buttons drawn as rows. */
 .settings {
+  --fill: var(--bg);
   position: fixed;
   top: 4.25rem;
   right: var(--gutter);
   z-index: 15;
   width: min(23rem, calc(100vw - 2 * var(--gutter)));
-  background: var(--bg);
-}
-
-/* The scrolling is on an inner box so the frame's corner marks stay put. */
-.settings__scroll {
-  max-height: calc(100vh - 5.25rem);
-  overflow-y: auto;
-  padding: 1rem;
 }
 
 .settings[hidden] {
   display: none;
+}
+
+/* The scrolling is on an inner box so the frame's outline stays put. */
+.settings__scroll {
+  max-height: calc(100vh - 5.25rem);
+  overflow-y: auto;
+  padding: 1rem;
 }
 
 .settings__head {
@@ -50,18 +50,23 @@
 }
 
 .choice {
-  position: relative;
+  --cut-size: var(--cut-small);
+  --rim-colour: var(--line);
+  --fill: var(--bg);
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0 0.75rem;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
   cursor: pointer;
 }
 
+.choice--plain {
+  grid-template-columns: 1fr;
+}
+
 .choice:hover {
-  border-color: var(--fg);
+  --rim-colour: var(--fg);
 }
 
 .choice input {
@@ -75,8 +80,8 @@
 }
 
 .choice:has(input:checked) {
-  border-color: var(--fg);
-  background: var(--fg);
+  --rim-colour: var(--fg);
+  --fill: var(--fg);
   color: var(--bg);
 }
 

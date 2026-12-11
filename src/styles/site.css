@@ -19,6 +19,10 @@ html {
   /* Decorative lines only: text always uses the full ink colour. */
   --line: color-mix(in srgb, var(--fg) 34%, var(--bg));
   --faint: color-mix(in srgb, var(--fg) 9%, var(--bg));
+  /* What text blocks sit on: cards are solid, and the hero lets the page show through. */
+  --surface: var(--bg);
+  --veil: transparent;
+  background-color: var(--bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -29,21 +33,32 @@ html {
   }
 }
 
+/* Background "Shimmer": text blocks get a veil of the page colour, so a glowing square behind
+   them is dimmed to a fraction and never comes near the text's contrast. */
+html[data-backdrop="shimmer"] {
+  --surface: color-mix(in srgb, var(--bg) 84%, transparent);
+  --veil: var(--surface);
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px);
-  background-size: var(--grid) var(--grid);
   color: var(--fg);
   font-family: var(--text);
   font-size: calc(1rem * var(--text-scale));
   line-height: 1.6;
 }
 
-/* Scan lines over the whole page. */
-body::after {
+/* Background "Grid", the default: grid lines behind the page and scan lines over it. */
+html:not([data-backdrop]) body,
+html[data-backdrop="grid"] body {
+  background-image:
+    linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+}
+
+html:not([data-backdrop]) body::after,
+html[data-backdrop="grid"] body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -54,6 +69,22 @@ body::after {
     transparent 0 3px,
     color-mix(in srgb, var(--fg) 5%, transparent) 3px 4px
   );
+}
+
+/* The shimmer's canvas: fixed to the window, behind everything, out of the pointer's way. */
+.shimmer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media print, (forced-colors: active) {
+  .shimmer {
+    display: none;
+  }
 }
 
 /* While a theme changes, colours ease instead of snapping. */
@@ -172,6 +203,7 @@ button {
 
 /* Hero */
 .hero {
+  --fill: var(--veil);
   margin: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0;
   padding: clamp(1rem, 3vw, 2rem);
 }
@@ -247,8 +279,8 @@ button {
   display: grid;
   gap: 1rem;
   align-content: start;
+  --fill: var(--surface);
   padding: 1.25rem;
-  background: var(--bg);
 }
 
 .project__name {
@@ -267,8 +299,7 @@ button {
 }
 
 .tags li {
-  padding: 0.1rem 0.5rem;
-  border: 1px solid var(--fg);
+  padding: 0.1rem 0.55rem;
   font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -283,4 +314,5 @@ button {
   gap: 0.5rem 2rem;
   padding: 1.25rem var(--gutter);
   border-top: 1px solid var(--line);
+  background: var(--surface);
 }

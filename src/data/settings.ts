@@ -1,5 +1,5 @@
-// The choices in the settings panel. The values must match THEMES and FONT_SETS in
-// public/settings.js and the [data-theme] and [data-fonts] blocks in the stylesheets.
+// The choices in the settings panel. The values must match SETTINGS in public/settings.js and
+// the [data-theme], [data-fonts], [data-backdrop] and [data-corners] blocks in the stylesheets.
 export interface Choice {
   value: string;
   label: string;
@@ -23,4 +23,15 @@ export const fontSets: Choice[] = [
   { value: "wide", label: "Wide", note: "Michroma + Oxanium" },
   { value: "terminal", label: "Terminal", note: "VT323 + IBM Plex Mono" },
   { value: "orbital", label: "Orbital", note: "Orbitron + Rajdhani" },
+];
+
+export const backdrops: Choice[] = [
+  { value: "grid", label: "Grid", note: "Grid lines and scan lines" },
+  { value: "shimmer", label: "Shimmer", note: "Small squares that glow and fade" },
+  { value: "off", label: "Off", note: "A plain page" },
+];
+
+export const corners: Choice[] = [
+  { value: "cut", label: "Cut", note: "Two opposite corners cut off" },
+  { value: "square", label: "Square", note: "Plain rectangles" },
 ];
