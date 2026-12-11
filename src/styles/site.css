@@ -225,6 +225,14 @@ html.shell .projects {
   text-transform: uppercase;
 }
 
+/* The name beside the logo follows the font set; the logo square stays the pixel "LL". */
+.bar__brand span {
+  font-family: var(--display);
+  font-size: calc(1.15em * var(--display-scale));
+  font-synthesis: none;
+  font-weight: var(--display-weight);
+}
+
 .bar__mark {
   width: 2.5rem;
   height: 2.5rem;
@@ -269,6 +277,50 @@ html.shell .projects {
 @container (max-width: 40rem) {
   .hero__title {
     --cell: calc(100cqw / 35);
+  }
+}
+
+/* In every font set but Pixel the wordmark is text in that set's display face (Wordmark.astro).
+   Each drawing is an SVG whose box comes from the face's measurements, so it fills the hero's
+   width exactly, keeps its height while the font file loads, and cannot overflow or wrap. */
+.wordmark {
+  display: none;
+}
+
+html[data-fonts]:not([data-fonts="pixel"]) .hero__word {
+  display: none;
+}
+
+html[data-fonts="techno"] .wordmark[data-set="techno"],
+html[data-fonts="wide"] .wordmark[data-set="wide"],
+html[data-fonts="terminal"] .wordmark[data-set="terminal"],
+html[data-fonts="orbital"] .wordmark[data-set="orbital"] {
+  display: contents;
+}
+
+.wordmark svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+  font-family: var(--display);
+  font-size: 100px;
+  font-synthesis: none;
+  font-weight: var(--display-weight);
+}
+
+/* Both words on one line where there is room, one above the other where there is not. */
+.wordmark__stack {
+  display: none;
+}
+
+@container (max-width: 40rem) {
+  .wordmark__row {
+    display: none;
+  }
+
+  .wordmark__stack {
+    display: block;
   }
 }
 

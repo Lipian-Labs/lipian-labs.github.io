@@ -33,6 +33,7 @@ npm run preview
 | `src/data/projects.ts` | The projects list: add a project here. |
 | `src/data/settings.ts` | The choices offered in the settings panel. |
 | `src/components/glyphs.ts`, `PixelText.astro` | The pixel lettering, drawn as an inline SVG in the current text colour. |
+| `src/components/Wordmark.astro`, `src/data/wordmarks.ts` | The hero's wordmark in every font set, and each display face's measurements. |
 | `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
 | `src/styles/` | `site.css` (layout, the scrolling shell and scroll bars), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `backdrops.css` (backgrounds and the stage), `simple.css` (the Simple layout), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
@@ -102,7 +103,13 @@ When scripts run, `public/settings.js` adds the class `shell` to `<html>`: the t
 
 ### Font sets
 
-A font set is a display face for headings and a text face for everything else, set as `--display` and `--text` in `src/styles/fonts.css`. The pixel wordmark is drawn from `glyphs.ts` and does not change with the font set. A browser downloads a font file only when the chosen set uses it.
+A font set is a display face for headings and a text face for everything else, set as `--display` and `--text` in `src/styles/fonts.css`. A browser downloads a font file only when the chosen set uses it.
+
+The hero's wordmark follows the font set. In Pixel it is the hand-drawn lettering from `glyphs.ts`. In every other set it is the words LIPIAN LABS as text in that set's display face, in the ink colour. `src/components/Wordmark.astro` draws each as an SVG whose box is worked out from the face's own measurements in `src/data/wordmarks.ts` (the advance width of each word and the height of a capital, at a font size of 100). So the wordmark fills the hero's width exactly at every window width, on one line where there is room and on two below 40rem, and it cannot overflow or wrap. The box has its final height before the font file arrives, and each word has a fixed length (`textLength`), so a fallback font is fitted to the same space and nothing moves when the real font loads. Whichever drawing shows, the heading is one `h1` whose text is "Lipian Labs"; the drawings are hidden from screen readers.
+
+To add a font set with its own wordmark, add its measurements to `wordmarks.ts` (measure with canvas `measureText` in a browser once the font has loaded) and its name to the wordmark selectors in `site.css`.
+
+In the top bar the square "LL" is always the pixel logo, and the name beside it uses the set's display face. The 3D and Image backgrounds keep the block "LL" in every set.
 
 | Set | Display | Text |
 |---|---|---|
