@@ -1,0 +1,21 @@
+---
+import { GLYPH_HEIGHT, letter } from "./glyphs";
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const { path, width } = letter(text);
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${width} ${GLYPH_HEIGHT}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={path} fill="currentColor"></path>
+</svg>

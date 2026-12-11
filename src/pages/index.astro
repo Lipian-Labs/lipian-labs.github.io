@@ -1,0 +1,73 @@
+---
+import PixelText from "../components/PixelText.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import { projects } from "../data/projects";
+import Base from "../layouts/Base.astro";
+
+const GITHUB_URL = "https://github.com/lipian-labs";
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<Base
+  title="Lipian Labs: open-source software"
+  description="Lipian Labs is a home for open-source software. Its first project is ERPCraft, an open-source ERP suite written in Rust."
+>
+  <header class="bar">
+    <a class="bar__brand" href="/" aria-label="Lipian Labs, home">
+      <PixelText text="LL" class="bar__mark" />
+      <span>Lipian Labs</span>
+    </a>
+    <ThemeSwitcher />
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero__title">
+        <span class="visually-hidden">Lipian Labs</span>
+        <PixelText text="LIPIAN" class="hero__word hero__word--lipian" />
+        <PixelText text="LABS" class="hero__word hero__word--labs" />
+      </h1>
+      <p class="hero__lead">A home for open-source software.</p>
+      <p class="hero__links">
+        <a class="button" href="#projects">Projects</a>
+        <a class="button button--plain" href={GITHUB_URL}>GitHub</a>
+      </p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="label">Projects</h2>
+      <ol class="projects__list">
+        {
+          projects.map((project, index) => (
+            <li class="project">
+              <p class="project__number" aria-hidden="true">
+                {number(index)}
+              </p>
+              <div class="project__body">
+                <h3 class="project__name">{project.name}</h3>
+                <p class="project__summary">{project.summary}</p>
+                <ul class="tags" aria-label="Tags">
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+                {project.sourceUrl && (
+                  <p>
+                    <a class="button" href={project.sourceUrl}>
+                      Source<span class="visually-hidden"> of {project.name}</span> on GitHub
+                    </a>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Lipian Labs</p>
+    <p><a href={GITHUB_URL}>github.com/lipian-labs</a></p>
+  </footer>
+</Base>

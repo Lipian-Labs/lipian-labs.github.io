@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lipian-labs-website",
+  "compatibility_date": "2026-12-11",
+  // Static assets only: there is no "main" because there is no worker code yet.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

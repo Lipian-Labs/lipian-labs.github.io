@@ -1,0 +1,22 @@
+---
+const choices = [
+  { value: "system", label: "Auto" },
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "paper", label: "Paper" },
+  { value: "crimson", label: "Crimson" },
+];
+---
+
+<!-- Hidden until theme.js runs: with JavaScript off the page follows the system setting. -->
+<fieldset class="themes" data-theme-switcher hidden>
+  <legend>Theme</legend>
+  {
+    choices.map(({ value, label }) => (
+      <label class="themes__choice">
+        <input type="radio" name="theme" value={value} checked={value === "system"} />
+        <span>{label}</span>
+      </label>
+    ))
+  }
+</fieldset>
