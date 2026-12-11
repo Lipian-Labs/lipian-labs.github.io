@@ -2,6 +2,7 @@
   "name": "lipian-labs-website",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "The Lipian Labs marketing site: one static page built with Astro.",
   "engines": {

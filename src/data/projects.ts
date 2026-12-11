@@ -18,7 +18,7 @@ export const projects: Project[] = [
     name: "This website",
     summary:
       "The page you are reading. One static page built with Astro, with four themes, no trackers and no third-party scripts.",
-    tags: ["Astro", "Static"],
-    sourceUrl: null,
+    tags: ["Astro", "Static", "MIT"],
+    sourceUrl: "https://github.com/lipian-labs/website",
   },
 ];

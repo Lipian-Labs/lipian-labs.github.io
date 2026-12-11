@@ -64,7 +64,7 @@ The site deploys as a Worker with static assets only. `wrangler.jsonc` points `a
 
 ### From Git (Workers Builds)
 
-1. Create the repository `lipian-labs/website` on GitHub and push this repository to it. It can be private.
+1. The source is the public repository `github.com/lipian-labs/website`.
 2. In the Cloudflare dashboard go to Compute, Workers & Pages, Create application, Import a repository, and pick the repository.
 3. Set the build command to `npx astro build` and the deploy command to `npx wrangler deploy`. Leave the root directory at the repository root.
 4. After the first deploy, add the custom domain under the Worker's Settings, Domains & Routes.
@@ -101,4 +101,7 @@ If whole pages need to render on the server, add the `@astrojs/cloudflare` adapt
 ## Notes
 
 - The content security policy in `public/_headers` allows only same-origin scripts, styles and images. That is why the theme script is a file and `astro.config.mjs` turns off inlined stylesheets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
-- No licence has been chosen for this repository yet.
+
+## Licence
+
+MIT. See `LICENSE`. Copyright (c) 2026 Lipian Labs.
