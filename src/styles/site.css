@@ -8,7 +8,25 @@
 :root {
   --edge: 2px;
   --gutter: clamp(1rem, 4vw, 3rem);
+  /* The Width setting: the widest the content column gets. The space at each side of the page
+     is the gutter, or whatever it takes to centre a column of that width. The percentage is of
+     the page's width, so --side is for the margins and padding of full-width blocks only. */
+  --content: 86rem;
+  --side: max(var(--gutter), calc((100% - var(--content)) / 2));
+  /* The top bar is as wide as the window, and the page under it is narrower by its scroll bar
+     (settings.js measures it into --scroll-bar). These keep the bar's contents on the column. */
+  --scroll-bar: 0px;
+  --bar-left: max(var(--gutter), calc((100% - var(--scroll-bar) - var(--content)) / 2));
+  --bar-right: calc(var(--bar-left) + var(--scroll-bar));
   --grid: 3rem;
+}
+
+[data-width="narrow"] {
+  --content: 60rem;
+}
+
+[data-width="full"] {
+  --content: 100%;
 }
 
 *,
@@ -210,7 +228,7 @@ html.shell .projects {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem var(--gutter);
+  padding: 0.75rem var(--bar-right) 0.75rem var(--bar-left);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
@@ -244,7 +262,7 @@ html.shell .projects {
 /* Hero */
 .hero {
   --fill: var(--veil);
-  margin: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0;
+  margin: clamp(1rem, 3vw, 2.5rem) var(--side) 0;
   padding: clamp(1rem, 3vw, 2rem);
 }
 
@@ -294,7 +312,9 @@ html[data-fonts]:not([data-fonts="pixel"]) .hero__word {
 html[data-fonts="techno"] .wordmark[data-set="techno"],
 html[data-fonts="wide"] .wordmark[data-set="wide"],
 html[data-fonts="terminal"] .wordmark[data-set="terminal"],
-html[data-fonts="orbital"] .wordmark[data-set="orbital"] {
+html[data-fonts="orbital"] .wordmark[data-set="orbital"],
+html[data-fonts="zen"] .wordmark[data-set="zen"],
+html[data-fonts="ace"] .wordmark[data-set="ace"] {
   display: contents;
 }
 
@@ -351,7 +371,7 @@ html[data-fonts="orbital"] .wordmark[data-set="orbital"] {
 
 /* Projects */
 .projects {
-  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter);
+  padding: clamp(2.5rem, 7vw, 5rem) var(--side);
   scroll-margin-top: 4rem;
 }
 
@@ -404,7 +424,7 @@ html[data-fonts="orbital"] .wordmark[data-set="orbital"] {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.25rem var(--gutter);
+  padding: 1.25rem var(--side);
   border-top: 1px solid var(--line);
   background: var(--surface);
 }

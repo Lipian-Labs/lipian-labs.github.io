@@ -105,6 +105,20 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Zen Dots";
+  src: url("/fonts/zen-dots/zen-dots-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bruno Ace";
+  src: url("/fonts/bruno-ace/bruno-ace-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Font sets: a display face for headings and a text face for everything else.
    The scales even out how large each face looks at the same font size.
    The selectors are not tied to :root so a settings label can preview its own set. */
@@ -148,4 +162,21 @@
   --display-scale: 0.86;
   --text: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
   --text-scale: 1.16;
+}
+
+/* Trial sets: two wide display faces with rounded-square letters. */
+[data-fonts="zen"] {
+  --display: "Zen Dots", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-scale: 0.74;
+  --text: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
+}
+
+[data-fonts="ace"] {
+  --display: "Bruno Ace", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-scale: 0.76;
+  --text: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
 }

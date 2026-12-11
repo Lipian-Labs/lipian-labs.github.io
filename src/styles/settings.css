@@ -3,7 +3,7 @@
   --fill: var(--bg);
   position: fixed;
   top: 4.25rem;
-  right: var(--gutter);
+  right: var(--bar-right);
   z-index: 15;
   width: min(23rem, calc(100vw - 2 * var(--gutter)));
 }

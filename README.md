@@ -48,13 +48,14 @@ npm run preview
 
 ## Settings
 
-The Settings button in the top bar opens a panel with five independent choices: colour theme, font set, layout, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
+The Settings button in the top bar opens a panel with six independent choices: colour theme, font set, layout, width, background and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
 | Colour theme | `lipian-labs-theme` | `data-theme` | Dark |
 | Font set | `lipian-labs-fonts` | `data-fonts` | Pixel |
 | Layout | `lipian-labs-layout` | `data-layout` | HUD |
+| Width | `lipian-labs-width` | `data-width` | Wide |
 | Background | `lipian-labs-backdrop` | `data-backdrop` | Grid |
 | Corners | `lipian-labs-corners` | `data-corners` | Cut |
 
@@ -97,6 +98,16 @@ Text on the accent is at least 5.3:1 in each (calculated from the colour values)
 
 Simple is `src/styles/simple.css`, a set of overrides under `[data-layout="simple"]`: the markup is the same. It works with every theme, font set, background and corner choice. The Grid background shows as a plain page in Simple.
 
+### Width
+
+| Choice | The content column |
+|---|---|
+| Narrow | At most 60rem (960 px): a reading column. |
+| Wide (default) | At most 86rem (1376 px). |
+| Full | The whole window, less the side padding. |
+
+The column's widest size is one CSS variable, `--content`, in `src/styles/site.css`. The space at each side, `--side`, is the usual gutter or whatever it takes to centre a column of that width, and the hero, the projects, the footer and the top bar all use it, so the top bar's logo and Settings button line up with the column's edges. `public/settings.js` measures the page's scroll bar into `--scroll-bar` so that the bar, which has no scroll bar beside it, stays on the same column. On a window narrower than the column, and so on every phone, the three choices look the same.
+
 ### Scrolling
 
 When scripts run, `public/settings.js` adds the class `shell` to `<html>`: the top bar then stays put and only the page under it (`.page`) scrolls, so the scroll bar starts below the bar. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
@@ -118,6 +129,8 @@ In the top bar the square "LL" is always the pixel logo, and the name beside it 
 | Wide | Michroma | Oxanium |
 | Terminal | VT323 | IBM Plex Mono |
 | Orbital | Orbitron | Rajdhani |
+| Zen (trial) | Zen Dots | Chakra Petch |
+| Ace (trial) | Bruno Ace | Oxanium |
 
 To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` table in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
 
@@ -177,6 +190,8 @@ Every font is under the SIL Open Font License 1.1, which allows commercial use a
 | VT323 | The VT323 Project Authors | npm package `@fontsource/vt323` | OFL-1.1 | 400 |
 | IBM Plex Mono | IBM Corp. | npm package `@fontsource/ibm-plex-mono` | OFL-1.1 | 400, 700 |
 | Orbitron | The Orbitron Project Authors | github.com/theleagueof/orbitron | OFL-1.1 | variable 400 to 900 |
+| Zen Dots | The Dots Project Authors | github.com/googlefonts/zen-dots | OFL-1.1 | 400 |
+| Bruno Ace | The Bruno Ace Project Authors | github.com/googlefonts/Bruno-ace | OFL-1.1 | 400 |
 | Rajdhani | Indian Type Foundry | npm package `@fontsource/rajdhani` | OFL-1.1 | 500, 700 |
 
 A font is added only if its own licence text allows commercial use and redistribution of the font file: SIL OFL, Apache-2.0, or public domain or CC0. A listing's "free" tag is not enough.

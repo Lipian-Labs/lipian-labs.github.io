@@ -22,7 +22,7 @@
       name: "fonts",
       key: "lipian-labs-fonts",
       attribute: "data-fonts",
-      values: ["pixel", "techno", "wide", "terminal", "orbital"],
+      values: ["pixel", "techno", "wide", "terminal", "orbital", "zen", "ace"],
       fallback: "pixel",
     },
     {
@@ -31,6 +31,13 @@
       attribute: "data-layout",
       values: ["hud", "simple"],
       fallback: "hud",
+    },
+    {
+      name: "width",
+      key: "lipian-labs-width",
+      attribute: "data-width",
+      values: ["narrow", "wide", "full"],
+      fallback: "wide",
     },
     {
       name: "backdrop",
@@ -172,6 +179,12 @@
     if (!page) {
       return;
     }
+    // The page's scroll bar makes it narrower than the top bar: tell the stylesheet by how much.
+    function measureScrollBar() {
+      root.style.setProperty("--scroll-bar", page.offsetWidth - page.clientWidth + "px");
+    }
+    measureScrollBar();
+    window.addEventListener("resize", measureScrollBar);
     document.addEventListener("keydown", function (event) {
       var isPlain = !event.ctrlKey && !event.metaKey && !event.altKey;
       if (event.target !== document.body || event.defaultPrevented || !isPlain) {

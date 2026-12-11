@@ -1,5 +1,5 @@
 // The choices in the settings panel. The values must match SETTINGS in public/settings.js and
-// the [data-theme], [data-fonts], [data-layout], [data-backdrop] and [data-corners] blocks in the stylesheets.
+// the [data-theme], [data-fonts], [data-layout], [data-width], [data-backdrop] and [data-corners] blocks in the stylesheets.
 export interface Choice {
   value: string;
   label: string;
@@ -27,11 +27,19 @@ export const fontSets: Choice[] = [
   { value: "wide", label: "Wide", note: "Michroma + Oxanium" },
   { value: "terminal", label: "Terminal", note: "VT323 + IBM Plex Mono" },
   { value: "orbital", label: "Orbital", note: "Orbitron + Rajdhani" },
+  { value: "zen", label: "Zen", note: "Trial: Zen Dots + Chakra Petch" },
+  { value: "ace", label: "Ace", note: "Trial: Bruno Ace + Oxanium" },
 ];
 
 export const layouts: Choice[] = [
   { value: "hud", label: "HUD", note: "Frames, captions and corner marks" },
   { value: "simple", label: "Simple", note: "Wide margins, one rule, flat cards" },
+];
+
+export const widths: Choice[] = [
+  { value: "narrow", label: "Narrow", note: "A reading column, about 960 px" },
+  { value: "wide", label: "Wide", note: "Up to about 1376 px" },
+  { value: "full", label: "Full", note: "The whole window" },
 ];
 
 export const backdrops: Choice[] = [

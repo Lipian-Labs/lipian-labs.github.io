@@ -22,4 +22,6 @@ export const wordmarks: Wordmark[] = [
   { set: "wide", capHeight: 75, inkStart: 9, lipian: 454.3, labs: 395.2 },
   { set: "terminal", capHeight: 56, inkStart: 7, lipian: 240, labs: 160 },
   { set: "orbital", capHeight: 72, inkStart: 5, lipian: 366.6, labs: 327.4 },
+  { set: "zen", capHeight: 72, inkStart: 6, lipian: 419.5, labs: 356.3 },
+  { set: "ace", capHeight: 70, inkStart: 8, lipian: 412.2, labs: 355.3 },
 ];

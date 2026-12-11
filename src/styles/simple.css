@@ -25,7 +25,7 @@
 }
 
 [data-layout="simple"] .hero {
-  margin: 0 var(--gutter);
+  margin: 0 var(--side);
   padding: var(--space) 0;
 }
 
@@ -39,7 +39,7 @@
 
 /* One rule in the ink colour is all that separates a section from the one before. */
 [data-layout="simple"] .projects {
-  margin: 0 var(--gutter);
+  margin: 0 var(--side);
   padding: var(--space) 0;
   border-top: var(--edge) solid var(--fg);
 }
@@ -61,7 +61,7 @@
 }
 
 [data-layout="simple"] .foot {
-  margin: 0 var(--gutter);
+  margin: 0 var(--side);
   padding: 2rem 0;
   border-top: var(--edge) solid var(--fg);
 }
