@@ -39,23 +39,26 @@ const plainGroups = [
       </div>
     </fieldset>
 
-    <fieldset class="settings__group">
-      <legend class="caption">Font set</legend>
-      <div class="settings__choices">
-        {
-          fontSets.map(({ value, label, note }) => (
-            <label class="choice" data-panel-item>
-              <input type="radio" name="fonts" value={value} />
-              <span class="choice__sample" data-fonts={value} aria-hidden="true">
-                Aa
-              </span>
-              <span class="choice__label">{label}</span>
-              <span class="choice__note">{note}</span>
-            </label>
-          ))
-        }
-      </div>
-    </fieldset>
+    {
+      // A group with one choice is no choice: it is shown once a second font set is on offer.
+      fontSets.length > 1 && (
+        <fieldset class="settings__group">
+          <legend class="caption">Font set</legend>
+          <div class="settings__choices">
+            {fontSets.map(({ value, label, note }) => (
+              <label class="choice" data-panel-item>
+                <input type="radio" name="fonts" value={value} />
+                <span class="choice__sample" data-fonts={value} aria-hidden="true">
+                  Aa
+                </span>
+                <span class="choice__label">{label}</span>
+                <span class="choice__note">{note}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )
+    }
 
     {
       plainGroups.map(({ legend, name, choices }) => (

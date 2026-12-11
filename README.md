@@ -52,13 +52,13 @@ The Settings button in the top bar opens a panel with eight independent choices:
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
-| Colour theme | `lipian-labs-theme` | `data-theme` | Dark |
-| Font set | `lipian-labs-fonts` | `data-fonts` | Pixel |
-| Layout | `lipian-labs-layout` | `data-layout` | HUD |
+| Colour theme | `lipian-labs-theme` | `data-theme` | Frost |
+| Font set | `lipian-labs-fonts` | `data-fonts` | Ace |
+| Layout | `lipian-labs-layout` | `data-layout` | Simple |
 | Width | `lipian-labs-width` | `data-width` | Wide |
-| Background | `lipian-labs-backdrop` | `data-backdrop` | Grid |
-| Background motion | `lipian-labs-ambient` | `data-ambient` | Off |
-| Pointer | `lipian-labs-pointer` | `data-pointer` | Off |
+| Background | `lipian-labs-backdrop` | `data-backdrop` | Image |
+| Background motion | `lipian-labs-ambient` | `data-ambient` | Drift |
+| Pointer | `lipian-labs-pointer` | `data-pointer` | All |
 | Corners | `lipian-labs-corners` | `data-corners` | Cut |
 
 With JavaScript off the Settings button stays hidden and the page shows the defaults.
@@ -69,7 +69,7 @@ Each theme is two colours, a background and an ink, set as the CSS variables `--
 
 | Theme | Background | Ink | Note |
 |---|---|---|---|
-| Dark | `#141414` | `#B8F135` | The brand and the default. |
+| Dark | `#141414` | `#B8F135` | The brand's own pair. |
 | Light | `#B8F135` | `#16210A` | |
 | Paper | `#F4F1DE` | `#141414` | |
 | Crimson | `#C1121F` | `#FDF0D5` | |
@@ -83,7 +83,7 @@ Two trial themes are plainer, in the spirit of a flat poster: one ground, one in
 |---|---|---|---|---|---|
 | Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | Trial |
 | Mono | `#0c0c0c` | `#f2f2ee` | `#b8f135` | 17.4:1 | Trial |
-| Frost | `#f1f7f1` | `#16210a` | `#b8f135` | 15.4:1 | Trial: mint white |
+| Frost | `#f1f7f1` | `#16210a` | `#b8f135` | 15.4:1 | The default: mint white |
 | Frost dark | `#121614` | `#e6f2e8` | `#b8f135` | 15.8:1 | Trial |
 | Blush | `#fbf1f1` | `#1f1416` | `#b8f135` | 16.2:1 | Trial: pink white |
 | Blush dark | `#181214` | `#f6e6e8` | `#b8f135` | 15.3:1 | Trial |
@@ -97,14 +97,14 @@ Frost, Blush and Chalk are trials of a light page that is not lime: a near-white
 
 | Choice | What it shows |
 |---|---|
-| HUD (default) | Frames with corner marks, captions, grid and scan lines. |
-| Simple | The same page with almost nothing on it: no frames, corner marks, captions, grid or scan lines; wide margins; one rule between sections; flat cards with room around the text. |
+| HUD | Frames with corner marks, captions, grid and scan lines. |
+| Simple (default) | The same page with almost nothing on it: no frames, corner marks, captions, grid or scan lines; wide margins; one rule between sections; flat cards with room around the text. |
 
 Simple is `src/styles/simple.css`, a set of overrides under `[data-layout="simple"]`: the markup is the same. It works with every theme, font set, background and corner choice. The Grid background shows as a plain page in Simple.
 
 ### Background motion and Pointer
 
-Two settings add movement without adding anything to the layout, so the Simple layout stays plain. Both are off by default, both work with every background, layout and theme, and all their choices are trials.
+Two settings add movement without adding anything to the layout, so the Simple layout stays plain. By default Background motion is Drift and Pointer is All; both work with every background, layout and theme, and all their choices are trials.
 
 Background motion is a second layer behind the whole page, drawn faintly in the theme's ink:
 
@@ -156,12 +156,14 @@ In the top bar the square "LL" is always the pixel logo, and the name beside it 
 
 | Set | Display | Text |
 |---|---|---|
-| Pixel (default) | Silkscreen | Space Mono |
-| Techno | Tektur | Chakra Petch |
-| Wide | Michroma | Oxanium |
-| Orbital | Orbitron | Rajdhani |
-| Zen (trial) | Zen Dots | Chakra Petch |
-| Ace (trial) | Bruno Ace | Oxanium |
+| Ace (default, the only one on offer) | Bruno Ace | Oxanium |
+| Pixel (hidden) | Silkscreen | Space Mono |
+| Techno (hidden) | Tektur | Chakra Petch |
+| Wide (hidden) | Michroma | Oxanium |
+| Orbital (hidden) | Orbitron | Rajdhani |
+| Zen (hidden) | Zen Dots | Chakra Petch |
+
+The hidden sets are still in `fonts.css` and `public/fonts/`, but not in the settings panel or in the `SETTINGS` table, so a stored choice of one falls back to Ace. To offer one again, add its name to `SETTINGS` in `public/settings.js` and its entry to `fontSets` in `src/data/settings.ts`; the panel shows the Font set group once there are two.
 
 To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` table in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
 
@@ -169,11 +171,11 @@ To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` tab
 
 | Choice | What it shows |
 |---|---|
-| Grid (default) | Grid lines behind the page and scan lines over it, in CSS only. |
+| Grid | Grid lines behind the page and scan lines over it, in CSS only. |
 | Shimmer | A field of small squares in faint shades of the theme's ink, a few of which glow and fade at random. |
 | 3D blocks | The pixel "LL" of the logo built from solid blocks, swaying slowly and leaning a little towards the pointer. Drawn with [three.js](https://threejs.org) (MIT). |
 | 3D wireframe | The same "LL" as an outline, with the same movement. Drawn by hand on a canvas, with no library. |
-| Image | A still isometric drawing of a yard of blocks with the "LL" standing in the middle, shown in the hero. |
+| Image (default) | A still isometric drawing of a yard of blocks with the "LL" standing in the middle, shown in the hero. |
 | Off | A plain page in the theme's background colour: nothing is drawn and nothing moves. |
 
 Shimmer is drawn by `src/scripts/shimmer.ts` on one `<canvas>` fixed behind the page. The field is drawn once, and after that only the squares that are changing are redrawn, about eleven times a second, and not at all while the tab is hidden. It takes its colour from the theme's `--fg`, so it works in every theme, and it is redrawn when the theme or the window's size changes. Under `prefers-reduced-motion` the field stays and stops moving. With Shimmer on, the hero, the cards and the footer get a veil of the page colour (84% opaque), so a square glowing behind text is dimmed to a sixth of its strength.
