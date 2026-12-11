@@ -7,6 +7,8 @@
   var MOTION_FAILSAFE_MS = 2500;
   var LINE_PX = 40;
   var SCREENFUL_SHARE = 0.9;
+  // How far the page must move in one direction before the top bar hides or comes back.
+  var BAR_TRAVEL_PX = 12;
 
   // One entry per group of radio buttons in the panel: the radio name, where the choice is stored,
   // the attribute it sets on <html>, the allowed values and the default. The table is
@@ -195,6 +197,50 @@
     });
   }
 
+  // The top bar lies over the top of the page: it slides away when the page is scrolled down and
+  // comes back when it is scrolled up, or when the settings panel opens.
+  function wireBar() {
+    var page = document.querySelector("[data-page]");
+    var bar = document.querySelector(".bar");
+    if (!page || !bar) {
+      return;
+    }
+    var toggle = bar.querySelector("[data-settings-toggle]");
+    // Where the page was when the bar last changed, or last moved the way that keeps it as it is.
+    var anchor = page.scrollTop;
+
+    function measureBar() {
+      root.style.setProperty("--bar-height", bar.offsetHeight + "px");
+    }
+
+    function isPanelOpen() {
+      return Boolean(toggle) && toggle.getAttribute("aria-expanded") === "true";
+    }
+
+    function onScroll() {
+      var top = page.scrollTop;
+      var isAway = root.classList.contains("bar-away");
+      if (isPanelOpen() || top <= bar.offsetHeight) {
+        root.classList.remove("bar-away");
+        anchor = top;
+      } else if (isAway ? top < anchor - BAR_TRAVEL_PX : top > anchor + BAR_TRAVEL_PX) {
+        root.classList.toggle("bar-away", !isAway);
+        anchor = top;
+      } else if (isAway ? top > anchor : top < anchor) {
+        anchor = top;
+      }
+    }
+
+    measureBar();
+    window.addEventListener("resize", measureBar);
+    page.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("lipian:panel", function () {
+      root.classList.remove("bar-away");
+    });
+    // A font set or a width can change how tall the bar is.
+    document.addEventListener("lipian:change", measureBar);
+  }
+
   for (var i = 0; i < SETTINGS.length; i += 1) {
     active[SETTINGS[i].name] = read(SETTINGS[i]);
     apply(SETTINGS[i], active[SETTINGS[i].name]);
@@ -221,4 +267,5 @@
 
   document.addEventListener("DOMContentLoaded", wirePanel);
   document.addEventListener("DOMContentLoaded", wireScrollKeys);
+  document.addEventListener("DOMContentLoaded", wireBar);
 })();

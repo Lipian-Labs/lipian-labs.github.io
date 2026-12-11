@@ -1,7 +1,7 @@
 // The settings: one table that the settings panel (SettingsPanel.astro), the defaults on <html>
 // (Base.astro) and the script that applies them (src/scripts/settings.js, which reads the table
 // from a meta tag Base.astro writes) all use. The values must match the [data-theme],
-// [data-fonts], [data-layout], [data-width], [data-backdrop], [data-ambient], [data-pointer] and
+// [data-fonts], [data-layout], [data-width], [data-backdrop], [data-ambient], [data-glitch], [data-pointer] and
 // [data-corners] blocks in the stylesheets. Another site using the shell picks its own choices
 // and defaults, and adds settings of its own, with shellSettings() below.
 export interface Choice {
@@ -31,17 +31,10 @@ export interface Setting {
 }
 
 const themes: Choice[] = [
-  { value: "dark", label: "Dark", note: "Ink and lime" },
-  { value: "light", label: "Light", note: "Lime and dark green" },
-  { value: "paper", label: "Paper", note: "Paper and ink" },
+  { value: "light", label: "Light", note: "Mint white, ink, lime accent" },
+  { value: "dark", label: "Dark", note: "Ink, mint white, lime accent" },
   { value: "crimson", label: "Crimson", note: "Crimson and cream" },
-  { value: "mint", label: "Mint", note: "Trial: pale mint, ink, red accent" },
-  { value: "mono", label: "Mono", note: "Trial: black, white, lime accent" },
-  { value: "frost", label: "Frost", note: "Trial: mint white, ink, lime accent" },
-  { value: "frost-dark", label: "Frost dark", note: "Trial: ink, mint white, lime accent" },
-  { value: "blush", label: "Blush", note: "Trial: pink white, ink, lime accent" },
-  { value: "blush-dark", label: "Blush dark", note: "Trial: ink, pink white, lime accent" },
-  { value: "chalk", label: "Chalk", note: "Trial: off-white, ink, lime accent" },
+  { value: "mint", label: "Mint", note: "Pale mint, ink, red accent" },
   { value: "auto", label: "Auto", note: "Dark or Light, as the system" },
 ];
 
@@ -76,6 +69,12 @@ const ambients: Choice[] = [
   { value: "sweep", label: "Sweep", note: "Trial: a band of light crossing the page" },
   { value: "blocks", label: "Blocks", note: "Trial: squares that fade in and out" },
   { value: "lines", label: "Lines", note: "Trial: thin lines that draw themselves" },
+];
+
+const glitches: Choice[] = [
+  { value: "off", label: "Off", note: "Nothing stutters" },
+  { value: "soft", label: "Soft", note: "A small stutter every nine seconds" },
+  { value: "hard", label: "Hard", note: "A bigger stutter every four seconds" },
 ];
 
 const pointers: Choice[] = [
@@ -114,12 +113,13 @@ function shared(name: string, legend: string, choices: Choice[], options: Settin
 
 /** The website's settings, in the panel's order. */
 export const settings: Setting[] = [
-  shared("theme", "Colour theme", themes, { fallback: "frost", sample: "swatch" }),
+  shared("theme", "Colour theme", themes, { fallback: "light", sample: "swatch" }),
   shared("fonts", "Font set", fontSets, { fallback: "ace", sample: "font" }),
   shared("layout", "Layout", layouts, { fallback: "simple" }),
   shared("width", "Width", widths, { fallback: "wide" }),
   shared("backdrop", "Background", backdrops, { fallback: "image", withoutScripts: false }),
   shared("ambient", "Background motion", ambients, { fallback: "drift" }),
+  shared("glitch", "Glitch", glitches, { fallback: "soft" }),
   shared("pointer", "Pointer", pointers, { fallback: "all", withoutScripts: false }),
   shared("corners", "Corners", corners, { fallback: "cut" }),
 ];

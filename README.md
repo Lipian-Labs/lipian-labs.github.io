@@ -39,7 +39,7 @@ npm run preview
 | `src/components/Wordmark.astro`, `src/data/wordmarks.ts` | The hero's wordmark in every font set, and each display face's measurements. |
 | `src/components/Header.astro`, `SettingsPanel.astro` | The top bar (with a site's own links, if it passes any) and the settings panel. |
 | `src/components/Effects.astro` | Loads the animation and the background effects; each page includes it. |
-| `src/styles/` | `site.css` (layout, the scrolling shell and scroll bars), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `backdrops.css` (backgrounds and the stage), `simple.css` (the Simple layout), `settings.css` (the panel). |
+| `src/styles/` | `site.css` (layout, the scrolling shell and scroll bars), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `backdrops.css` (backgrounds and the stage), `ambient.css` (background motion), `glitch.css` (the glitch), `simple.css` (the Simple layout), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
 | `src/scripts/follow.ts`, `backdrop.ts` | Run the Background, Background motion and Pointer settings: `follow.ts` downloads the chosen choice's module and starts or stops it, `backdrop.ts` lists the website's modules. |
 | `src/scripts/shimmer.ts`, `model.ts`, `wireframe.ts`, `scene.ts` | The Shimmer, 3D blocks, 3D wireframe and Image backgrounds. `canvas.ts` and `letters.ts` are what they share. |
@@ -53,16 +53,17 @@ npm run preview
 
 ## Settings
 
-The Settings button in the top bar opens a panel with eight independent choices: colour theme, font set, layout, width, background, background motion, pointer and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `src/scripts/settings.js` before the first paint, as an attribute on the `<html>` element. The script reads the table of settings from a `<meta name="lipian-settings">` tag that `Base.astro` writes from `src/data/settings.ts`, so the table is in one place.
+The Settings button in the top bar opens a panel with nine independent choices: colour theme, font set, layout, width, background, background motion, glitch, pointer and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `src/scripts/settings.js` before the first paint, as an attribute on the `<html>` element. The script reads the table of settings from a `<meta name="lipian-settings">` tag that `Base.astro` writes from `src/data/settings.ts`, so the table is in one place.
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
-| Colour theme | `lipian-labs-theme` | `data-theme` | Frost |
+| Colour theme | `lipian-labs-theme` | `data-theme` | Light |
 | Font set | `lipian-labs-fonts` | `data-fonts` | Ace |
 | Layout | `lipian-labs-layout` | `data-layout` | Simple |
 | Width | `lipian-labs-width` | `data-width` | Wide |
 | Background | `lipian-labs-backdrop` | `data-backdrop` | Image |
 | Background motion | `lipian-labs-ambient` | `data-ambient` | Drift |
+| Glitch | `lipian-labs-glitch` | `data-glitch` | Soft |
 | Pointer | `lipian-labs-pointer` | `data-pointer` | All |
 | Corners | `lipian-labs-corners` | `data-corners` | Cut |
 
@@ -70,33 +71,19 @@ With JavaScript off the Settings button stays hidden and the page shows the defa
 
 ### Colour themes
 
-Each theme is two colours, a background and an ink, set as the CSS variables `--bg` and `--fg` in `src/styles/themes.css`. Grid lines and frame lines are mixed from the pair, and text always uses the full ink colour.
-
-| Theme | Background | Ink | Note |
-|---|---|---|---|
-| Dark | `#141414` | `#B8F135` | The brand's own pair. |
-| Light | `#B8F135` | `#16210A` | |
-| Paper | `#F4F1DE` | `#141414` | |
-| Crimson | `#C1121F` | `#FDF0D5` | |
-| Auto | | | Dark or Light, following the system setting. |
-
-To remove a theme, delete its block in `themes.css` and its entry in `src/data/settings.ts`. Adding one is the same two places.
-
-Two trial themes are plainer, in the spirit of a flat poster: one ground, one ink and one accent. The accent (`--accent`, with `--on-accent` for text on it) colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model. A theme without a third colour uses its ink as the accent.
+Each theme is a background and an ink, set as the CSS variables `--bg` and `--fg` in `src/styles/themes.css`, and in some a third colour, the accent (`--accent`, with `--on-accent` for text on it). The accent colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model; a theme without one uses its ink. Grid lines and frame lines are mixed from the background and the ink, and text always uses the full ink colour.
 
 | Theme | Background | Ink | Accent | Text contrast | Note |
 |---|---|---|---|---|---|
-| Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | Trial |
-| Mono | `#0c0c0c` | `#f2f2ee` | `#b8f135` | 17.4:1 | Trial |
-| Frost | `#f1f7f1` | `#16210a` | `#b8f135` | 15.4:1 | The default: mint white |
-| Frost dark | `#121614` | `#e6f2e8` | `#b8f135` | 15.8:1 | Trial |
-| Blush | `#fbf1f1` | `#1f1416` | `#b8f135` | 16.2:1 | Trial: pink white |
-| Blush dark | `#181214` | `#f6e6e8` | `#b8f135` | 15.3:1 | Trial |
-| Chalk | `#f6f6f2` | `#141414` | `#b8f135` | 17.0:1 | Trial: off-white; its dark twin is Mono |
+| Light | `#f1f7f1` | `#16210a` | `#b8f135` | 15.4:1 | The default: mint white. |
+| Dark | `#121614` | `#e6f2e8` | `#b8f135` | 15.8:1 | Light's twin. |
+| Crimson | `#c1121f` | `#fdf0d5` | | | |
+| Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | |
+| Auto | | | | | Dark or Light, following the system setting. |
 
-Text on the accent is at least 5.3:1 in each (calculated from the colour values).
+Text on the accent is at least 5.3:1 in each (calculated from the colour values). In Light the lime is only 1.2:1 against the ground, so there it is a fill behind ink text, never text or a line on its own, and the main button is outlined in the ink.
 
-Frost, Blush and Chalk are trials of a light page that is not lime: a near-white ground, with the lime kept as the accent. The lime is only 1.2:1 against those grounds, so there it is a fill behind ink text, never text or a line on its own.
+To remove a theme, delete its block in `themes.css` and its entry in `src/data/settings.ts`. Adding one is the same two places. A saved choice that is no longer offered falls back to the default.
 
 ### Layout
 
@@ -121,6 +108,8 @@ Background motion is a second layer behind the whole page, drawn faintly in the 
 | Lines | Thin right-angled lines draw themselves, rest and fade. | `ambient` module, a canvas redrawn about 30 times a second | the same module |
 
 With any of them on and the Image background chosen, about a third of the picture's blocks slowly rise and settle (the letters stay put). Each block in `scene.svg` is one group, moved with the Web Animations API.
+
+Glitch makes the whole page stutter for a moment every few seconds (`src/styles/glitch.css`, CSS only): the titles and the brand jump sideways in slices with a red and a cyan ghost, the hero's picture splits into the same two ghosts, and a few bands tear across the window. Soft is a small stutter every nine seconds, Hard a bigger one every four, and Off is none. Nothing stutters under `prefers-reduced-motion`.
 
 Pointer makes the page answer the mouse:
 
@@ -147,7 +136,7 @@ The column's widest size is one CSS variable, `--content`, in `src/styles/site.c
 
 ### Scrolling
 
-When scripts run, `settings.js` adds the class `shell` to `<html>`: the top bar then stays put and only the page under it (`.page`) scrolls, so the scroll bar starts below the bar. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
+When scripts run, `settings.js` adds the class `shell` to `<html>`: only the page (`.page`) scrolls, and the top bar lies over its top edge. Scrolling down slides the bar away and scrolling up brings it back; it stays while the settings panel is open or the focus is in it, and it does not slide under `prefers-reduced-motion`, it just goes. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
 
 ### Font sets
 
@@ -190,7 +179,7 @@ The two 3D choices and the Image are not spread behind the page: each is drawn i
 - **3D blocks** (`src/scripts/model.ts`) uses three.js, pinned to an exact version in `package.json` and bundled into the site. The camera backs off until the whole model fits the stage. The tops of the blocks take the theme's accent. If WebGL is not available the background falls back to Off for that visit, the panel shows Off, and the saved choice is kept. If frames take too long to draw, it stops moving and stays as a still.
 - **3D wireframe** (`src/scripts/wireframe.ts`) projects the outline's lines by hand on a 2D canvas.
 
-The Image is `src/assets/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the stage as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
+The Image is `src/assets/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the stage as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the brand's ink and lime) for when it is opened alone.
 
 Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports each one's module on demand. With JavaScript off the page shows Grid.
 
