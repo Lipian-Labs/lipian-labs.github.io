@@ -1,0 +1,102 @@
+/* Colour themes: a background and an ink, and in some a third colour, the accent, for the main
+   button, caption blocks and the tops of the 3D model. Lines and grids are mixed from the pair.
+   Dark is the brand and the default. The selectors are not tied to :root so a swatch can show its own theme. */
+
+/* A theme without a third colour uses its ink as the accent. */
+:root,
+[data-theme] {
+  --accent: var(--fg);
+  --on-accent: var(--bg);
+}
+
+:root,
+[data-theme="dark"] {
+  --bg: #141414;
+  --fg: #b8f135;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #b8f135;
+  --fg: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="paper"] {
+  --bg: #f4f1de;
+  --fg: #141414;
+  color-scheme: light;
+}
+
+[data-theme="crimson"] {
+  --bg: #c1121f;
+  --fg: #fdf0d5;
+  color-scheme: dark;
+}
+
+/* Trial themes in a plainer, poster-like spirit: one flat ground, one ink, one accent. */
+[data-theme="mint"] {
+  --bg: #dfe9e2;
+  --fg: #17211d;
+  --accent: #c8321a;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="mono"] {
+  --bg: #0c0c0c;
+  --fg: #f2f2ee;
+  --accent: #b8f135;
+  --on-accent: #0c0c0c;
+  color-scheme: dark;
+}
+
+/* Trial pairs for a light page that is not lime: a near-white ground with a faint tint, the ink
+   for text, and the lime kept as the accent only. Each tint has a dark twin, the tint as the ink.
+   Chalk has no tint; its dark twin is Mono. The lime hardly shows against a near-white ground,
+   so there the main button is outlined in the ink (--accent-rim). */
+[data-theme="frost"],
+[data-theme="blush"],
+[data-theme="chalk"] {
+  --accent-rim: var(--fg);
+}
+
+[data-theme="frost"] {
+  --bg: #f1f7f1;
+  --fg: #16210a;
+  --accent: #b8f135;
+  --on-accent: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="frost-dark"] {
+  --bg: #121614;
+  --fg: #e6f2e8;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: dark;
+}
+
+[data-theme="blush"] {
+  --bg: #fbf1f1;
+  --fg: #1f1416;
+  --accent: #b8f135;
+  --on-accent: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="blush-dark"] {
+  --bg: #181214;
+  --fg: #f6e6e8;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: dark;
+}
+
+[data-theme="chalk"] {
+  --bg: #f6f6f2;
+  --fg: #141414;
+  --accent: #b8f135;
+  --on-accent: #141414;
+  color-scheme: light;
+}

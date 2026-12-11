@@ -1,0 +1,153 @@
+/* Self-hosted fonts, all under the SIL Open Font License 1.1 (see public/fonts/<name>/OFL.txt).
+   A browser downloads a file only when the chosen font set uses it. */
+@font-face {
+  font-family: "Silkscreen";
+  src: url("/fonts/silkscreen/silkscreen-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Silkscreen";
+  src: url("/fonts/silkscreen/silkscreen-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono/space-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono/space-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tektur";
+  src: url("/fonts/tektur/tektur-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch/chakra-petch-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Michroma";
+  src: url("/fonts/michroma/michroma-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oxanium";
+  src: url("/fonts/oxanium/oxanium-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("/fonts/orbitron/orbitron-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("/fonts/rajdhani/rajdhani-latin-500-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  src: url("/fonts/rajdhani/rajdhani-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zen Dots";
+  src: url("/fonts/zen-dots/zen-dots-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bruno Ace";
+  src: url("/fonts/bruno-ace/bruno-ace-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Font sets: a display face for headings and a text face for everything else.
+   The scales even out how large each face looks at the same font size.
+   The selectors are not tied to :root so a settings label can preview its own set. */
+:root,
+[data-fonts="pixel"] {
+  --fallback: ui-monospace, "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --display: "Silkscreen", var(--fallback);
+  --display-weight: 400;
+  --display-scale: 0.82;
+  --text: "Space Mono", var(--fallback);
+  --text-scale: 0.95;
+}
+
+[data-fonts="techno"] {
+  --display: "Tektur", var(--fallback);
+  --display-weight: 700;
+  --display-scale: 1;
+  --text: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
+}
+
+[data-fonts="wide"] {
+  --display: "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-scale: 0.74;
+  --text: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
+}
+
+[data-fonts="orbital"] {
+  --display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-scale: 0.86;
+  --text: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.16;
+}
+
+/* Trial sets: two wide display faces with rounded-square letters. */
+[data-fonts="zen"] {
+  --display: "Zen Dots", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-scale: 0.74;
+  --text: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
+}
+
+[data-fonts="ace"] {
+  --display: "Bruno Ace", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 400;
+  --display-scale: 0.76;
+  --text: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --text-scale: 1.05;
+}

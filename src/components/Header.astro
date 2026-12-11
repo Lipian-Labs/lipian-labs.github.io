@@ -1,0 +1,31 @@
+---
+import PixelText from "./PixelText.astro";
+
+interface Props {
+  hasSettings?: boolean;
+}
+
+const { hasSettings = false } = Astro.props;
+---
+
+<header class="bar">
+  <a class="bar__brand" href="/" aria-label="Lipian Labs, home">
+    <PixelText text="LL" class="bar__mark" />
+    <span>Lipian Labs</span>
+  </a>
+  <!-- The button stays hidden until settings.js runs: with JavaScript off the page keeps the default theme and fonts. -->
+  {
+    hasSettings && (
+      <button
+        class="button button--plain"
+        type="button"
+        aria-expanded="false"
+        aria-controls="settings"
+        data-settings-toggle
+        hidden
+      >
+        Settings
+      </button>
+    )
+  }
+</header>

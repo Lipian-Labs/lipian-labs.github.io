@@ -1,44 +1,33 @@
-/* Four themes, two colours each: a background and an ink. Everything else is built from the pair. */
+@import "./themes.css";
+@import "./fonts.css";
+@import "./hud.css";
+@import "./backdrops.css";
+@import "./ambient.css";
+@import "./settings.css";
+@import "./simple.css";
+
 :root {
-  --bg: #b8f135;
-  --fg: #16210a;
-  color-scheme: light;
-
-  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
-  --edge: 3px;
+  --edge: 2px;
   --gutter: clamp(1rem, 4vw, 3rem);
+  /* The Width setting: the widest the content column gets. The space at each side of the page
+     is the gutter, or whatever it takes to centre a column of that width. The percentage is of
+     the page's width, so --side is for the margins and padding of full-width blocks only. */
+  --content: 86rem;
+  --side: max(var(--gutter), calc((100% - var(--content)) / 2));
+  /* The top bar is as wide as the window, and the page under it is narrower by its scroll bar
+     (settings.js measures it into --scroll-bar). These keep the bar's contents on the column. */
+  --scroll-bar: 0px;
+  --bar-left: max(var(--gutter), calc((100% - var(--scroll-bar) - var(--content)) / 2));
+  --bar-right: calc(var(--bar-left) + var(--scroll-bar));
+  --grid: 3rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #141414;
-    --fg: #b8f135;
-    color-scheme: dark;
-  }
+[data-width="narrow"] {
+  --content: 60rem;
 }
 
-:root[data-theme="dark"] {
-  --bg: #141414;
-  --fg: #b8f135;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #b8f135;
-  --fg: #16210a;
-  color-scheme: light;
-}
-
-:root[data-theme="paper"] {
-  --bg: #f4f1de;
-  --fg: #141414;
-  color-scheme: light;
-}
-
-:root[data-theme="crimson"] {
-  --bg: #c1121f;
-  --fg: #fdf0d5;
-  color-scheme: dark;
+[data-width="full"] {
+  --content: 100%;
 }
 
 *,
@@ -48,6 +37,13 @@
 }
 
 html {
+  /* Decorative lines only: text always uses the full ink colour. */
+  --line: color-mix(in srgb, var(--fg) 34%, var(--bg));
+  --faint: color-mix(in srgb, var(--fg) 9%, var(--bg));
+  /* What text blocks sit on: cards are solid, and the hero lets the page show through. */
+  --surface: var(--bg);
+  --veil: transparent;
+  background-color: var(--bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -60,11 +56,22 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  min-height: 100vh;
   color: var(--fg);
-  font-family: var(--mono);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-family: var(--text);
+  font-size: calc(1rem * var(--text-scale));
+  line-height: 1.6;
+}
+
+/* While a theme changes, colours ease instead of snapping. */
+.shifting,
+.shifting *,
+.shifting *::before,
+.shifting *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease !important;
 }
 
 h1,
@@ -83,14 +90,28 @@ ul {
   list-style: none;
 }
 
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
 a {
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
 :focus-visible {
-  outline: var(--edge) solid var(--fg);
+  outline: 3px solid var(--fg);
   outline-offset: 3px;
 }
 
@@ -107,6 +128,7 @@ a {
   position: absolute;
   left: var(--gutter);
   top: -10rem;
+  z-index: 20;
   padding: 0.5rem 0.75rem;
   background: var(--fg);
   color: var(--bg);
@@ -116,54 +138,119 @@ a {
 
 .skip:focus {
   top: 0.5rem;
-  z-index: 1;
 }
 
-/* Small uppercase label on an inked block. */
-.label {
-  display: inline-block;
-  padding: 0.3rem 0.7rem;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* Elements that animate in start hidden, but only once settings.js has confirmed scripts run. */
+.motion [data-reveal] {
+  opacity: 0;
 }
 
-.button {
-  display: inline-block;
-  padding: 0.65rem 1rem;
-  border: var(--edge) solid var(--fg);
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
+/* The shell. settings.js adds "shell" to <html> when scripts run: the top bar then stays put and
+   only the page under it scrolls, so the scroll bar starts below the bar. Without scripts the
+   document scrolls as usual and the bar is sticky. */
+html.shell,
+html.shell body {
+  height: 100%;
+  overflow: hidden;
 }
 
-.button--plain,
-.button:hover {
+html.shell body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+html.shell .bar {
+  position: static;
+  flex: none;
+}
+
+html.shell .page {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+html.shell .projects {
+  scroll-margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.shell .page {
+    scroll-behavior: auto;
+  }
+}
+
+/* On paper the document flows again: a page capped at the screen's height would print only its
+   first screenful. Anything still waiting to animate in is printed too. */
+@media print {
+  html.shell,
+  html.shell body {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  html.shell .page {
+    overflow: visible;
+  }
+
+  .motion [data-reveal] {
+    opacity: 1 !important;
+  }
+}
+
+/* Scroll bars: thin and square, the track in the page colour and the thumb in the ink at reduced
+   strength, stronger under the pointer. Browsers without the WebKit parts get the standard
+   properties, which have no hover state. */
+::-webkit-scrollbar {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
   background: var(--bg);
-  color: var(--fg);
 }
 
-.button--plain:hover {
+::-webkit-scrollbar-thumb {
+  border: 0.15rem solid var(--bg);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--fg) 45%, var(--bg));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--fg) 75%, var(--bg));
+}
+
+::-webkit-scrollbar-thumb:active {
   background: var(--fg);
-  color: var(--bg);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .page,
+  .settings__scroll {
+    scrollbar-color: color-mix(in srgb, var(--fg) 45%, var(--bg)) var(--bg);
+    scrollbar-width: thin;
+  }
 }
 
 /* Top bar */
 .bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem var(--gutter);
-  border-bottom: var(--edge) solid var(--fg);
+  padding: 0.75rem var(--bar-right) 0.75rem var(--bar-left);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .bar__brand {
@@ -171,86 +258,37 @@ a {
   align-items: center;
   gap: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-decoration: none;
   text-transform: uppercase;
 }
 
+/* The name beside the logo follows the font set; the logo square stays the pixel "LL". */
+.bar__brand span {
+  font-family: var(--display);
+  font-size: calc(1.15em * var(--display-scale));
+  font-synthesis: none;
+  font-weight: var(--display-weight);
+}
+
 .bar__mark {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0.6rem 0.45rem;
-  background: var(--fg);
-  color: var(--bg);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.55rem 0.4rem;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-/* Theme switcher: radio buttons drawn as hard-edged tabs. */
-.themes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  border: 0;
-}
-
-.themes[hidden] {
-  display: none;
-}
-
-.themes legend {
-  float: left;
-  margin-right: 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.themes__choice {
-  position: relative;
-  margin-left: calc(-1 * var(--edge));
-  cursor: pointer;
-}
-
-.themes__choice:first-of-type {
-  margin-left: 0;
-}
-
-.themes__choice input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.themes__choice span {
-  display: block;
-  padding: 0.45rem 0.6rem;
-  border: var(--edge) solid var(--fg);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.themes__choice input:checked + span {
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.themes__choice input:focus-visible + span {
-  outline: var(--edge) solid var(--fg);
-  outline-offset: 3px;
-  position: relative;
-  z-index: 1;
-}
-
-/* Hero: the wordmark fills the width; each cell is one --cell square. */
+/* Hero */
 .hero {
-  padding: clamp(2.5rem, 8vw, 6rem) var(--gutter);
+  --fill: var(--veil);
+  margin: clamp(1rem, 3vw, 2.5rem) var(--side) 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.hero__mark {
   container-type: inline-size;
+  margin: clamp(1.5rem, 5vw, 4rem) 0;
 }
 
 .hero__title {
@@ -280,12 +318,66 @@ a {
   }
 }
 
+/* In every font set but Pixel the wordmark is text in that set's display face (Wordmark.astro).
+   Each drawing is an SVG whose box comes from the face's measurements, so it fills the hero's
+   width exactly, keeps its height while the font file loads, and cannot overflow or wrap. */
+.wordmark {
+  display: none;
+}
+
+html[data-fonts]:not([data-fonts="pixel"]) .hero__word {
+  display: none;
+}
+
+html[data-fonts="techno"] .wordmark[data-set="techno"],
+html[data-fonts="wide"] .wordmark[data-set="wide"],
+html[data-fonts="orbital"] .wordmark[data-set="orbital"],
+html[data-fonts="zen"] .wordmark[data-set="zen"],
+html[data-fonts="ace"] .wordmark[data-set="ace"] {
+  display: contents;
+}
+
+.wordmark svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+  font-family: var(--display);
+  font-size: 100px;
+  font-synthesis: none;
+  font-weight: var(--display-weight);
+}
+
+/* Both words on one line where there is room, one above the other where there is not. */
+.wordmark__stack {
+  display: none;
+}
+
+@container (max-width: 40rem) {
+  .wordmark__row {
+    display: none;
+  }
+
+  .wordmark__stack {
+    display: block;
+  }
+}
+
+/* The text, and beside or under it the stage for a 3D model or the image (backdrops.css). */
+.hero__body {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
 .hero__lead {
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  max-width: 40ch;
-  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.3;
+  max-width: 34ch;
+  font-family: var(--display);
+  font-size: calc(clamp(1.2rem, 2.6vw, 2rem) * var(--display-scale));
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  line-height: 1.25;
   text-transform: uppercase;
 }
 
@@ -293,51 +385,44 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0;
 }
 
 /* Projects */
 .projects {
-  padding: clamp(2rem, 6vw, 4rem) var(--gutter);
-  border-top: var(--edge) solid var(--fg);
-  scroll-margin-top: 1rem;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--side);
+  scroll-margin-top: 4rem;
+}
+
+.projects__title {
+  margin-top: 0.5rem;
+  font-size: calc(clamp(2rem, 6vw, 4rem) * var(--display-scale));
 }
 
 .projects__list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
 
 .project {
   display: grid;
-  grid-template-columns: auto 1fr;
-  border: var(--edge) solid var(--fg);
-}
-
-.project__number {
-  padding: 1rem 0.85rem;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.project__body {
-  display: grid;
   gap: 1rem;
   align-content: start;
-  padding: 1rem 1.25rem 1.25rem;
+  --fill: var(--surface);
+  padding: 1.25rem;
 }
 
 .project__name {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: calc(clamp(1.5rem, 3.2vw, 2.4rem) * var(--display-scale));
   overflow-wrap: anywhere;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .project__summary {
@@ -351,11 +436,10 @@ a {
 }
 
 .tags li {
-  padding: 0.15rem 0.5rem;
-  border: 2px solid var(--fg);
-  font-size: 0.8rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8em;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -365,10 +449,7 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.5rem var(--gutter);
-  border-top: var(--edge) solid var(--fg);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 1.25rem var(--side);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }

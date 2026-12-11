@@ -1,0 +1,212 @@
+/* The heads-up-display pieces: cut-corner shapes, frames, captions and buttons. */
+
+/* Corners. "Cut" takes the top-left and bottom-right corners off at 45 degrees; "Square" leaves
+   plain rectangles. Cards and panels use --cut-card, small things use --cut-small. */
+:root {
+  --cut-card: 1.1rem;
+  --cut-small: 0.5rem;
+  --cut-tiny: 0.3rem;
+}
+
+[data-corners="square"] {
+  --cut-card: 0px;
+  --cut-small: 0px;
+  --cut-tiny: 0px;
+}
+
+/* A cut shape is two layers behind the content: ::before is the outline, a ring that follows the
+   cut, and ::after is the surface inside it. The element itself is not clipped, so its focus ring
+   and anything that hangs outside it still show. Each shape sets:
+   --cut-size (how much corner comes off), --rim (outline width), --rim-colour and --fill. */
+.frame,
+.button,
+.choice,
+.tags li {
+  --rim: 1px;
+  --rim-colour: var(--line);
+  --fill: transparent;
+  /* The outline is --rim thick on the diagonals too: the inner corner sits this far along the edge. */
+  --cut-inner: calc(var(--cut-size) + 0.414 * var(--rim));
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+}
+
+.frame::before,
+.button::before,
+.choice::before,
+.tags li::before,
+.frame::after,
+.button::after,
+.choice::after,
+.tags li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame::before,
+.button::before,
+.choice::before,
+.tags li::before {
+  z-index: -2;
+  background: var(--rim-colour);
+  /* The outer shape, then the inner shape: with evenodd only the band between them is kept. */
+  clip-path: polygon(
+    evenodd,
+    var(--cut-size) 0,
+    100% 0,
+    100% calc(100% - var(--cut-size)),
+    calc(100% - var(--cut-size)) 100%,
+    0 100%,
+    0 var(--cut-size),
+    var(--cut-size) 0,
+    var(--cut-inner) var(--rim),
+    var(--rim) var(--cut-inner),
+    var(--rim) calc(100% - var(--rim)),
+    calc(100% - var(--cut-inner)) calc(100% - var(--rim)),
+    calc(100% - var(--rim)) calc(100% - var(--cut-inner)),
+    calc(100% - var(--rim)) var(--rim),
+    var(--cut-inner) var(--rim)
+  );
+}
+
+.frame::after,
+.button::after,
+.choice::after,
+.tags li::after {
+  z-index: -1;
+  background: var(--fill);
+  clip-path: polygon(
+    var(--cut-inner) var(--rim),
+    calc(100% - var(--rim)) var(--rim),
+    calc(100% - var(--rim)) calc(100% - var(--cut-inner)),
+    calc(100% - var(--cut-inner)) calc(100% - var(--rim)),
+    var(--rim) calc(100% - var(--rim)),
+    var(--rim) var(--cut-inner)
+  );
+}
+
+[data-corners="square"] :is(.frame, .button, .choice, .tags li) {
+  --cut-inner: var(--rim);
+}
+
+/* A frame: a thin outline, with a heavier mark in the two corners that are not cut. */
+.frame {
+  --cut-size: var(--cut-card);
+  --mark: 0.9rem;
+}
+
+.frame::after {
+  background:
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) right var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) right var(--rim) / var(--edge) var(--mark) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) left var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) left var(--rim) / var(--edge) var(--mark) no-repeat,
+    var(--fill);
+}
+
+/* With square corners every corner gets its mark. */
+[data-corners="square"] .frame::after {
+  background:
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) left var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) left var(--rim) / var(--edge) var(--mark) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) right var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) top var(--rim) right var(--rim) / var(--edge) var(--mark) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) left var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) left var(--rim) / var(--edge) var(--mark) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) right var(--rim) / var(--mark) var(--edge) no-repeat,
+    linear-gradient(var(--fg), var(--fg)) bottom var(--rim) right var(--rim) / var(--edge) var(--mark) no-repeat,
+    var(--fill);
+}
+
+/* Small uppercase caption. */
+.caption {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.caption--block {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.button {
+  --cut-size: var(--cut-small);
+  --rim: var(--edge);
+  --rim-colour: var(--accent-rim, var(--accent));
+  --fill: var(--accent);
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  color: var(--on-accent);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button--plain,
+.button:hover {
+  --rim-colour: var(--fg);
+  --fill: var(--bg);
+  color: var(--fg);
+}
+
+.button--plain:hover {
+  --fill: var(--fg);
+  color: var(--bg);
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.tags li {
+  --cut-size: var(--cut-tiny);
+  --rim-colour: var(--fg);
+}
+
+/* The line that crosses the page when the theme changes. */
+.sweep {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 22vh;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--fg) 45%, transparent) 92%, var(--fg));
+}
+
+/* Forced colours (Windows contrast themes) paint over backgrounds, and the outlines above are
+   backgrounds: give each shape a real border there, and mark the chosen setting with it. */
+@media (forced-colors: active) {
+  .frame,
+  .button,
+  .choice,
+  .tags li {
+    border: 1px solid CanvasText;
+  }
+
+  .button,
+  .choice {
+    border-color: ButtonBorder;
+  }
+
+  .choice:has(input:checked) {
+    border: 3px solid Highlight;
+  }
+}

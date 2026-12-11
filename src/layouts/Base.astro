@@ -23,11 +23,15 @@ const { title, description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <!-- Runs before the first paint so a saved theme never flashes. -->
-    <script is:inline src="/theme.js"></script>
+    <!-- Runs before the first paint so saved settings never flash. -->
+    <script is:inline src="/settings.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <script>
+      import "../scripts/motion";
+      import "../scripts/backdrop";
+    </script>
   </body>
 </html>

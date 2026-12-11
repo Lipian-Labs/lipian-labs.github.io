@@ -1,0 +1,59 @@
+---
+import { wordmarks } from "../data/wordmarks";
+import PixelText from "./PixelText.astro";
+
+// A little room above the capitals for round letters that rise past them.
+const OVERSHOOT = 2;
+// The space between the two words on one line, and between the two lines, as shares of a capital's height.
+const WORD_GAP = 0.55;
+const LINE_GAP = 0.32;
+
+const drawings = wordmarks.map(({ set, capHeight, inkStart, lipian, labs }) => {
+  const lipianInk = lipian - 2 * inkStart;
+  const labsInk = labs - 2 * inkStart;
+  const baseline = capHeight + OVERSHOOT;
+  const secondLine = baseline + capHeight * (1 + LINE_GAP);
+  return {
+    set,
+    lipian,
+    labs,
+    start: -inkStart,
+    baseline,
+    secondLine,
+    // On one line, LABS starts where LIPIAN's ink ends plus the gap.
+    labsStart: lipianInk + capHeight * WORD_GAP - inkStart,
+    rowBox: `0 0 ${lipianInk + capHeight * WORD_GAP + labsInk} ${baseline}`,
+    stackBox: `0 0 ${lipianInk} ${secondLine}`,
+  };
+});
+---
+
+<!-- One heading, drawn in the chosen font set. The drawings are hidden from screen readers:
+     the heading's text is the visually hidden "Lipian Labs". site.css shows the one that matches. -->
+<h1 id="hero-title" class="hero__title" data-wordmark>
+  <span class="visually-hidden">Lipian Labs</span>
+  <PixelText text="LIPIAN" class="hero__word hero__word--lipian" />
+  <PixelText text="LABS" class="hero__word hero__word--labs" />
+  {
+    drawings.map((drawing) => (
+      <span class="wordmark" data-set={drawing.set} aria-hidden="true">
+        <svg class="wordmark__row" viewBox={drawing.rowBox} focusable="false">
+          <text x={drawing.start} y={drawing.baseline} textLength={drawing.lipian} lengthAdjust="spacingAndGlyphs">
+            LIPIAN
+          </text>
+          <text x={drawing.labsStart} y={drawing.baseline} textLength={drawing.labs} lengthAdjust="spacingAndGlyphs">
+            LABS
+          </text>
+        </svg>
+        <svg class="wordmark__stack" viewBox={drawing.stackBox} focusable="false">
+          <text x={drawing.start} y={drawing.baseline} textLength={drawing.lipian} lengthAdjust="spacingAndGlyphs">
+            LIPIAN
+          </text>
+          <text x={drawing.start} y={drawing.secondLine} textLength={drawing.labs} lengthAdjust="spacingAndGlyphs">
+            LABS
+          </text>
+        </svg>
+      </span>
+    ))
+  }
+</h1>

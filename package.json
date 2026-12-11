@@ -13,13 +13,17 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "scene": "node scripts/make-scene.mjs",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "astro": "7.5.0"
+    "astro": "7.5.0",
+    "motion": "15.0.2",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/three": "0.187.0",
     "typescript": "6.0.3",
     "wrangler": "4.173.1"
   }

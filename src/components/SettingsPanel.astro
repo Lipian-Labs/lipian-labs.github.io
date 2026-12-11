@@ -1,0 +1,77 @@
+---
+import { ambients, backdrops, corners, fontSets, layouts, pointers, themes, widths } from "../data/settings";
+
+// The groups that need no sample beside each choice.
+const plainGroups = [
+  { legend: "Layout", name: "layout", choices: layouts },
+  { legend: "Width", name: "width", choices: widths },
+  { legend: "Background", name: "backdrop", choices: backdrops },
+  { legend: "Background motion", name: "ambient", choices: ambients },
+  { legend: "Pointer", name: "pointer", choices: pointers },
+  { legend: "Corners", name: "corners", choices: corners },
+];
+---
+
+<aside class="settings frame" id="settings" aria-labelledby="settings-title" data-settings-panel hidden>
+  <div class="settings__scroll">
+    <div class="settings__head">
+      <h2 class="settings__title" id="settings-title">Settings</h2>
+      <button class="button button--plain settings__close" type="button" data-settings-close>Close</button>
+    </div>
+
+    <fieldset class="settings__group">
+      <legend class="caption">Colour theme</legend>
+      <div class="settings__choices">
+        {
+          themes.map(({ value, label, note }) => (
+            <label class="choice" data-panel-item>
+              <input type="radio" name="theme" value={value} />
+              <span
+                class:list={["choice__sample", "choice__sample--swatch", { "choice__sample--auto": value === "auto" }]}
+                data-theme={value === "auto" ? undefined : value}
+                aria-hidden="true"
+              />
+              <span class="choice__label">{label}</span>
+              <span class="choice__note">{note}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="settings__group">
+      <legend class="caption">Font set</legend>
+      <div class="settings__choices">
+        {
+          fontSets.map(({ value, label, note }) => (
+            <label class="choice" data-panel-item>
+              <input type="radio" name="fonts" value={value} />
+              <span class="choice__sample" data-fonts={value} aria-hidden="true">
+                Aa
+              </span>
+              <span class="choice__label">{label}</span>
+              <span class="choice__note">{note}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    {
+      plainGroups.map(({ legend, name, choices }) => (
+        <fieldset class="settings__group">
+          <legend class="caption">{legend}</legend>
+          <div class="settings__choices">
+            {choices.map(({ value, label, note }) => (
+              <label class="choice choice--plain" data-panel-item>
+                <input type="radio" name={name} value={value} />
+                <span class="choice__label">{label}</span>
+                <span class="choice__note">{note}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </div>
+</aside>

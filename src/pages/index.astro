@@ -1,64 +1,80 @@
 ---
-import PixelText from "../components/PixelText.astro";
-import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import Header from "../components/Header.astro";
+import SettingsPanel from "../components/SettingsPanel.astro";
+import Wordmark from "../components/Wordmark.astro";
 import { projects } from "../data/projects";
 import Base from "../layouts/Base.astro";
 
 const GITHUB_URL = "https://github.com/lipian-labs";
-const number = (index: number) => String(index + 1).padStart(2, "0");
+const pad = (count: number) => String(count).padStart(2, "0");
 ---
 
 <Base
   title="Lipian Labs: open-source software"
   description="Lipian Labs is a home for open-source software. Its first project is ERPCraft, an open-source ERP suite written in Rust."
 >
-  <header class="bar">
-    <a class="bar__brand" href="/" aria-label="Lipian Labs, home">
-      <PixelText text="LL" class="bar__mark" />
-      <span>Lipian Labs</span>
-    </a>
-    <ThemeSwitcher />
-  </header>
+  <Header hasSettings />
+  <SettingsPanel />
 
+  <div class="page" data-page>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="hero__title">
-        <span class="visually-hidden">Lipian Labs</span>
-        <PixelText text="LIPIAN" class="hero__word hero__word--lipian" />
-        <PixelText text="LABS" class="hero__word hero__word--labs" />
-      </h1>
-      <p class="hero__lead">A home for open-source software.</p>
-      <p class="hero__links">
-        <a class="button" href="#projects">Projects</a>
-        <a class="button button--plain" href={GITHUB_URL}>GitHub</a>
+    <section class="hero frame" aria-labelledby="hero-title">
+      <p class="caption-row caption" data-reveal="hero">
+        <span>00 / Index</span>
+        <span>Open source</span>
+      </p>
+      <div class="hero__mark">
+        <Wordmark />
+      </div>
+      <div class="hero__body">
+        <div>
+          <p class="hero__lead" data-reveal="hero">A home for open-source software.</p>
+          <p class="hero__links" data-reveal="hero">
+            <a class="button" href="#projects">Projects</a>
+            <a class="button button--plain" href={GITHUB_URL}>GitHub</a>
+          </p>
+        </div>
+        <!-- Empty unless a 3D model or the image is chosen as the background: they are drawn in here. -->
+        <div class="stage" data-stage aria-hidden="true" data-reveal="hero"></div>
+      </div>
+      <p class="caption-row caption" data-reveal="hero">
+        <span>Projects: {pad(projects.length)}</span>
+        <span>Scroll</span>
       </p>
     </section>
 
     <section class="projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="label">Projects</h2>
+      <p class="caption caption--block" data-reveal>01 / Projects</p>
+      <h2 id="projects-title" class="projects__title" data-reveal>Projects</h2>
       <ol class="projects__list">
         {
           projects.map((project, index) => (
-            <li class="project">
-              <p class="project__number" aria-hidden="true">
-                {number(index)}
+            <li class="project frame" data-reveal data-lift>
+              <p class="caption-row caption">
+                <span class="caption--block">{pad(index + 1)}</span>
+                <span>Open source</span>
               </p>
-              <div class="project__body">
-                <h3 class="project__name">{project.name}</h3>
-                <p class="project__summary">{project.summary}</p>
-                <ul class="tags" aria-label="Tags">
-                  {project.tags.map((tag) => (
-                    <li>{tag}</li>
-                  ))}
-                </ul>
-                {project.sourceUrl && (
-                  <p>
+              <h3 class="project__name">{project.name}</h3>
+              <p class="project__summary">{project.summary}</p>
+              <ul class="tags" aria-label="Tags">
+                {project.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              {(project.sourceUrl || project.docsUrl) && (
+                <p class="project__links">
+                  {project.sourceUrl && (
                     <a class="button" href={project.sourceUrl}>
                       Source<span class="visually-hidden"> of {project.name}</span> on GitHub
                     </a>
-                  </p>
-                )}
-              </div>
+                  )}
+                  {project.docsUrl && (
+                    <a class="button button--plain" href={project.docsUrl}>
+                      Docs<span class="visually-hidden"> of {project.name}</span>
+                    </a>
+                  )}
+                </p>
+              )}
             </li>
           ))
         }
@@ -66,8 +82,9 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="foot caption">
     <p>Lipian Labs</p>
     <p><a href={GITHUB_URL}>github.com/lipian-labs</a></p>
   </footer>
+  </div>
 </Base>
