@@ -30,25 +30,30 @@ npm run preview
 |---|---|
 | `src/pages/index.astro` | The page. |
 | `src/pages/404.astro` | The not-found page. |
+| `src/pages/licences.txt.ts` | `/licences.txt`: the site's licence, Motion's and every font's, read at build time (the font files are build assets, so their `OFL.txt` files are not copied with them). |
 | `src/data/projects.ts` | The projects list: add a project here. |
-| `src/data/settings.ts` | The choices offered in the settings panel. |
+| `src/data/settings.ts` | The settings: every choice, where it is stored, the attribute it sets and its default, for the panel, `<html>` and `settings.js` alike. `shellSettings()` narrows them for another site. |
+| `src/data/base.ts` | `withBase()`: an address under the base path of the site using the shell. |
+| `src/layouts/Base.astro` | The page shell: `<html>` with the defaults, the shared `<head>` and the settings table for `settings.js`. |
 | `src/components/glyphs.ts`, `PixelText.astro` | The pixel lettering, drawn as an inline SVG in the current text colour. |
 | `src/components/Wordmark.astro`, `src/data/wordmarks.ts` | The hero's wordmark in every font set, and each display face's measurements. |
-| `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
+| `src/components/Header.astro`, `SettingsPanel.astro` | The top bar (with a site's own links, if it passes any) and the settings panel. |
+| `src/components/Effects.astro` | Loads the animation and the background effects; each page includes it. |
 | `src/styles/` | `site.css` (layout, the scrolling shell and scroll bars), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `backdrops.css` (backgrounds and the stage), `simple.css` (the Simple layout), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
-| `src/scripts/backdrop.ts` | Runs the Background setting: downloads the chosen background's module and starts or stops it. |
+| `src/scripts/follow.ts`, `backdrop.ts` | Run the Background, Background motion and Pointer settings: `follow.ts` downloads the chosen choice's module and starts or stops it, `backdrop.ts` lists the website's modules. |
 | `src/scripts/shimmer.ts`, `model.ts`, `wireframe.ts`, `scene.ts` | The Shimmer, 3D blocks, 3D wireframe and Image backgrounds. `canvas.ts` and `letters.ts` are what they share. |
-| `scripts/make-scene.mjs`, `public/scene.svg` | The script that draws the Image background, and the drawing. |
-| `public/settings.js` | Applies and remembers the settings, and opens and closes the panel. |
-| `public/fonts/` | The font files, each folder with its licence. |
+| `scripts/make-scene.mjs`, `src/assets/scene.svg` | The script that draws the Image background, and the drawing. |
+| `src/scripts/settings.js` | Applies and remembers the settings, and opens and closes the panel. Served as a file, not bundled. |
+| `src/fonts/` | The font files, each folder with its licence. |
+| `src/assets/favicon.svg`, `favicon.png` | The favicon. |
 | `public/_headers` | Security headers that Cloudflare adds to every response. |
 | `brand/` | The brand files and the script that draws them. |
 | `wrangler.jsonc` | The Cloudflare deploy configuration. |
 
 ## Settings
 
-The Settings button in the top bar opens a panel with eight independent choices: colour theme, font set, layout, width, background, background motion, pointer and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `public/settings.js` before the first paint, as an attribute on the `<html>` element.
+The Settings button in the top bar opens a panel with eight independent choices: colour theme, font set, layout, width, background, background motion, pointer and corners. Each is a radio group, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` and applied by `src/scripts/settings.js` before the first paint, as an attribute on the `<html>` element. The script reads the table of settings from a `<meta name="lipian-settings">` tag that `Base.astro` writes from `src/data/settings.ts`, so the table is in one place.
 
 | Setting | Stored as | Attribute | Default |
 |---|---|---|---|
@@ -75,7 +80,7 @@ Each theme is two colours, a background and an ink, set as the CSS variables `--
 | Crimson | `#C1121F` | `#FDF0D5` | |
 | Auto | | | Dark or Light, following the system setting. |
 
-To remove a theme, delete its block in `themes.css`, its name in the `SETTINGS` table in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
+To remove a theme, delete its block in `themes.css` and its entry in `src/data/settings.ts`. Adding one is the same two places.
 
 Two trial themes are plainer, in the spirit of a flat poster: one ground, one ink and one accent. The accent (`--accent`, with `--on-accent` for text on it) colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model. A theme without a third colour uses its ink as the accent.
 
@@ -138,11 +143,11 @@ Under `prefers-reduced-motion` the dots stand still, the sweep and the glow are 
 | Wide (default) | At most 86rem (1376 px). |
 | Full | The whole window, less the side padding. |
 
-The column's widest size is one CSS variable, `--content`, in `src/styles/site.css`. The space at each side, `--side`, is the usual gutter or whatever it takes to centre a column of that width, and the hero, the projects, the footer and the top bar all use it, so the top bar's logo and Settings button line up with the column's edges. `public/settings.js` measures the page's scroll bar into `--scroll-bar` so that the bar, which has no scroll bar beside it, stays on the same column. On a window narrower than the column, and so on every phone, the three choices look the same.
+The column's widest size is one CSS variable, `--content`, in `src/styles/site.css`. The space at each side, `--side`, is the usual gutter or whatever it takes to centre a column of that width, and the hero, the projects, the footer and the top bar all use it, so the top bar's logo and Settings button line up with the column's edges. `settings.js` measures the page's scroll bar into `--scroll-bar` so that the bar, which has no scroll bar beside it, stays on the same column. On a window narrower than the column, and so on every phone, the three choices look the same.
 
 ### Scrolling
 
-When scripts run, `public/settings.js` adds the class `shell` to `<html>`: the top bar then stays put and only the page under it (`.page`) scrolls, so the scroll bar starts below the bar. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
+When scripts run, `settings.js` adds the class `shell` to `<html>`: the top bar then stays put and only the page under it (`.page`) scrolls, so the scroll bar starts below the bar. Keys that scroll a document (arrows, Page Up and Down, Space, Home, End) are passed on to that page when nothing in it has the focus. Without scripts the document scrolls as usual and the bar is sticky. Scroll bars are thin and square, with the track in the page colour and the thumb in the ink at reduced strength, stronger under the pointer.
 
 ### Font sets
 
@@ -163,9 +168,9 @@ In the top bar the square "LL" is always the pixel logo, and the name beside it 
 | Orbital (hidden) | Orbitron | Rajdhani |
 | Zen (hidden) | Zen Dots | Chakra Petch |
 
-The hidden sets are still in `fonts.css` and `public/fonts/`, but not in the settings panel or in the `SETTINGS` table, so a stored choice of one falls back to Ace. To offer one again, add its name to `SETTINGS` in `public/settings.js` and its entry to `fontSets` in `src/data/settings.ts`; the panel shows the Font set group once there are two.
+The hidden sets are still in `fonts.css` and `src/fonts/`, but not in `src/data/settings.ts`, so a stored choice of one falls back to Ace. To offer one again, add its entry to `fontSets` there; the panel shows the Font set group once there are two.
 
-To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` table in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
+To remove a set, delete its block in `fonts.css`, its entry in `src/data/settings.ts`, and the folders in `src/fonts/` that no other set uses.
 
 ### Background
 
@@ -185,7 +190,7 @@ The two 3D choices and the Image are not spread behind the page: each is drawn i
 - **3D blocks** (`src/scripts/model.ts`) uses three.js, pinned to an exact version in `package.json` and bundled into the site. The camera backs off until the whole model fits the stage. The tops of the blocks take the theme's accent. If WebGL is not available the background falls back to Off for that visit, the panel shows Off, and the saved choice is kept. If frames take too long to draw, it stops moving and stays as a still.
 - **3D wireframe** (`src/scripts/wireframe.ts`) projects the outline's lines by hand on a 2D canvas.
 
-The Image is `public/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the stage as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
+The Image is `src/assets/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the stage as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
 
 Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports each one's module on demand. With JavaScript off the page shows Grid.
 
@@ -197,7 +202,7 @@ Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports
 | 3D wireframe | `wireframe`, `canvas` and `letters` modules | 3 KB (1.7 KB) |
 | Image | `scene` and `canvas` modules and `scene.svg` | 22 KB (4 KB) |
 
-To remove a background, delete its entry in `src/data/settings.ts`, its name in `public/settings.js`, its line in `backdrop.ts` and its module. Removing 3D blocks also removes the `three` and `@types/three` packages.
+To remove a background, delete its entry in `src/data/settings.ts`, its line in `backdrop.ts` and its module. Removing 3D blocks also removes the `three` and `@types/three` packages.
 
 ### Corners
 
@@ -210,7 +215,7 @@ The cut is drawn in `src/styles/hud.css` with two layers behind each element: an
 
 ## Fonts and licences
 
-Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `public/fonts/` holds the font's own licence as `OFL.txt`. None of these licences declares a Reserved Font Name.
+Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `src/fonts/` holds the font's own licence as `OFL.txt`; the built site carries them all in `/licences.txt`. None of these licences declares a Reserved Font Name.
 
 | Font | Copyright holder | Source | Licence | Files |
 |---|---|---|---|---|
@@ -232,12 +237,46 @@ A font is added only if its own licence text allows commercial use and redistrib
 Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled into the site by Astro. `src/scripts/motion.ts` draws the wordmark in, reveals sections as they scroll into view, lifts project cards on hover, presses buttons, opens and closes the settings panel, and eases a theme or font change.
 
 - The module does nothing when the visitor asks for reduced motion (`prefers-reduced-motion`).
-- The page does not depend on it. Elements that animate in are hidden only after `public/settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
-- Client JavaScript on every visit: the bundled module (animation and the background loader) is about 20 KB (8 KB gzipped) and `public/settings.js` is about 7 KB (2 KB gzipped). A background that draws adds its own module when chosen: see the table under Background.
+- The page does not depend on it. Elements that animate in are hidden only after `settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
+- Client JavaScript on every visit: the bundled module (animation and the background loader) is about 20 KB (8 KB gzipped) and `settings.js` is about 7 KB (2 KB gzipped). A background that draws adds its own module when chosen: see the table under Background.
 
 ## Brand
 
-The wordmark is original pixel lettering on a 5 by 7 grid. `brand/make.py` draws the banner and icon files; `src/components/glyphs.ts` holds the same shapes for the page. The favicon is `brand/lipian-labs-icon-dark` copied to `public/`. See `brand/README.md`.
+The wordmark is original pixel lettering on a 5 by 7 grid. `brand/make.py` draws the banner and icon files; `src/components/glyphs.ts` holds the same shapes for the page. The favicon is `brand/lipian-labs-icon-dark` copied to `src/assets/`. See `brand/README.md`.
+
+## Using the shell from another site
+
+Another Astro site can use this site's shell, so the two look and behave the same and cannot drift apart: the layout, the top bar, the settings panel, `settings.js`, the stylesheets, the fonts and the effect scripts. The ERPCraft docs at https://lipian-labs.github.io/erpcraft/ do (`docs/site/` in the ERPCraft repository). The other site imports the files from this repository; nothing is copied by hand.
+
+1. Depend on this repository at a fixed commit, and on the same versions of Astro and Motion as `package.json` here:
+
+   ```json
+   "dependencies": {
+     "astro": "7.5.0",
+     "lipian-labs-website": "github:lipian-labs/lipian-labs.github.io#<commit>",
+     "motion": "15.0.2"
+   }
+   ```
+
+   Moving to a later commit is how the other site takes up changes made here.
+2. In its `astro.config.mjs`, have Vite compile the package's source (`vite.ssr.noExternal: ["lipian-labs-website"]`) and keep `build.inlineStylesheets: "never"` and `vite.build.assetsInlineLimit: 0`, as here. Give it its own `base` (for example `"/erpcraft/"`).
+3. Import the pieces from `lipian-labs-website/src/`: `layouts/Base.astro`, `components/Header.astro`, `components/SettingsPanel.astro`, `data/settings.ts`, `data/base.ts` and `scripts/follow.ts`.
+
+What the other site chooses:
+
+| What | How |
+|---|---|
+| Its settings | `shellSettings({ choose, extra })` from `data/settings.ts`. `choose` names a setting and gives the choices it offers and its default, for example `{ backdrop: { values: ["grid", "shimmer", "off"], fallback: "grid" } }`; a setting not named keeps the website's. `extra` adds settings of its own, each a full `Setting` with its own `localStorage` key. Pass the result to both `Base` (`settings`) and `SettingsPanel` (`settings`). |
+| Its top bar | `Header`'s `brand` (`href`, `label`, `ariaLabel`) and `links` (`href`, `label`, an optional `short` label for narrow windows, and `current` for the page shown). |
+| Its `<head>` | Anything put in `Base`'s `head` slot (`<Fragment slot="head">`) goes after the shared head. |
+| Its effects | `Base` loads none. The website's pages include `Effects.astro`; another site writes its own `<script>` that imports `scripts/motion` and calls `follow()` from `scripts/follow.ts` with the modules of the choices it offers (`scripts/shimmer`, `scripts/ambient`, `scripts/pointer`), so it never bundles a background it does not offer. |
+
+How it fits together:
+
+- Every address the shell emits respects the other site's base path. The fonts are referenced by relative paths in `fonts.css`, and `settings.js`, the favicon and `scene.svg` are imported with `?url`, so Vite copies each into the other site's build under its base. Files in `public/` here are not used by the other site.
+- The settings keep the website's `localStorage` keys (`lipian-labs-theme` and so on). Both sites are served from the same origin, so a choice made on one applies on the other; a value the other site does not offer falls back to its default there.
+- No inline script or style is added: the settings table travels in a meta tag, as here.
+- Keep the files named above, their props and the `Setting` type stable, or change the other site in the same step: it imports them by path.
 
 ## Deploy to GitHub Pages
 
@@ -289,8 +328,8 @@ If whole pages need to render on the server, add the `@astrojs/cloudflare` adapt
 
 ## Notes
 
-- The content security policy in `public/_headers` allows only same-origin scripts, styles, fonts, images and fetches (the Image background fetches `scene.svg`). That is why the settings script is a file and `astro.config.mjs` turns off inlined stylesheets and assets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
+- The content security policy in `public/_headers` allows only same-origin scripts, styles, fonts, images and fetches (the Image background fetches `scene.svg`). That is why the settings script is a file, its table is read from a meta tag rather than written into the page as a script, and `astro.config.mjs` turns off inlined stylesheets and assets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
 
 ## Licence
 
-The site's code is MIT. See `LICENSE`. Copyright (c) 2026 Lipian Labs. The fonts in `public/fonts/` keep their own licences, listed above.
+The site's code is MIT. See `LICENSE`. Copyright (c) 2026 Lipian Labs. The fonts in `src/fonts/` keep their own licences, listed above.

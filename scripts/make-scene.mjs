@@ -1,4 +1,4 @@
-// Draws public/scene.svg, the "Image" background: an isometric yard of blocks with the logo's
+// Draws src/assets/scene.svg, the "Image" background: an isometric yard of blocks with the logo's
 // pixel "LL" standing in the middle. Run it with `npm run scene`. The drawing is the same every
 // time: block heights come from a fixed hash of each block's place, not from a random number.
 import { writeFileSync } from "node:fs";
@@ -102,5 +102,5 @@ ${blocks}
 </svg>
 `;
 
-writeFileSync(new URL("../public/scene.svg", import.meta.url), svg);
+writeFileSync(new URL("../src/assets/scene.svg", import.meta.url), svg);
 console.log(`scene.svg: ${places.length} blocks, ${svg.length} bytes`);

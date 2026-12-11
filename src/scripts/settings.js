@@ -9,66 +9,21 @@
   var SCREENFUL_SHARE = 0.9;
 
   // One entry per group of radio buttons in the panel: the radio name, where the choice is stored,
-  // the attribute it sets on <html>, the allowed values and the default.
-  var SETTINGS = [
-    {
-      name: "theme",
-      key: "lipian-labs-theme",
-      attribute: "data-theme",
-      values: ["dark", "light", "paper", "crimson", "mint", "mono", "frost", "frost-dark", "blush", "blush-dark", "chalk", AUTO],
-      fallback: "frost",
-    },
-    {
-      name: "fonts",
-      key: "lipian-labs-fonts",
-      attribute: "data-fonts",
-      // The other sets are hidden for now (src/data/settings.ts): a stored one falls back to Ace.
-      values: ["ace"],
-      fallback: "ace",
-    },
-    {
-      name: "layout",
-      key: "lipian-labs-layout",
-      attribute: "data-layout",
-      values: ["hud", "simple"],
-      fallback: "simple",
-    },
-    {
-      name: "width",
-      key: "lipian-labs-width",
-      attribute: "data-width",
-      values: ["narrow", "wide", "full"],
-      fallback: "wide",
-    },
-    {
-      name: "backdrop",
-      key: "lipian-labs-backdrop",
-      attribute: "data-backdrop",
-      values: ["grid", "shimmer", "model", "wireframe", "image", "off"],
-      fallback: "image",
-    },
-    {
-      name: "ambient",
-      key: "lipian-labs-ambient",
-      attribute: "data-ambient",
-      values: ["off", "drift", "sweep", "blocks", "lines"],
-      fallback: "drift",
-    },
-    {
-      name: "pointer",
-      key: "lipian-labs-pointer",
-      attribute: "data-pointer",
-      values: ["off", "spotlight", "tilt", "parallax", "all"],
-      fallback: "all",
-    },
-    {
-      name: "corners",
-      key: "lipian-labs-corners",
-      attribute: "data-corners",
-      values: ["cut", "square"],
-      fallback: "cut",
-    },
-  ];
+  // the attribute it sets on <html>, the allowed values and the default. The table is
+  // src/data/settings.ts; Base.astro writes it into a meta tag above this script, so a site using
+  // the shell with its own choices needs no copy of this file.
+  var SETTINGS = readTable();
+
+  function readTable() {
+    var meta = document.querySelector("meta[name='lipian-settings']");
+    try {
+      var table = JSON.parse(meta ? meta.getAttribute("content") : "[]");
+      return Array.isArray(table) ? table : [];
+    } catch (err) {
+      // A broken table: apply nothing, so the page keeps the defaults on <html>.
+      return [];
+    }
+  }
 
   var root = document.documentElement;
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -247,8 +202,9 @@
   root.classList.add("shell");
 
   systemDark.addEventListener("change", function () {
-    if (active.theme === AUTO) {
-      apply(find("theme"), AUTO);
+    var theme = find("theme");
+    if (theme && active.theme === AUTO) {
+      apply(theme, AUTO);
       document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: "theme" } }));
     }
   });

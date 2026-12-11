@@ -1,0 +1,11 @@
+---
+// The website's animation and background effects, on every page that includes this. It is not in
+// Base.astro, so another site using the shell can load only the effects it offers: the 3D
+// backgrounds need three.js, which such a site may never use (README.md, "Using the shell from
+// another site").
+---
+
+<script>
+  import "../scripts/motion";
+  import "../scripts/backdrop";
+</script>

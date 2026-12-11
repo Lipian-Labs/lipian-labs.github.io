@@ -1,38 +1,48 @@
 ---
+// The page shell: <html> with the settings' defaults, the head every page shares, and the skip
+// link. Another site can use it (README.md, "Using the shell from another site"): it passes its
+// own settings table, adds to <head> through the "head" slot, and puts its effects script in its
+// pages, as the website's pages put <Effects />.
 import "../styles/site.css";
+import faviconPng from "../assets/favicon.png?url";
+import faviconSvg from "../assets/favicon.svg?url";
+import settingsScript from "../scripts/settings.js?url";
+import { defaultAttributes, scriptTable, settings as websiteSettings } from "../data/settings";
+import type { Setting } from "../data/settings";
 
 interface Props {
   title: string;
   description: string;
+  /** The settings on offer; the website's when not given. */
+  settings?: Setting[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, settings = websiteSettings } = Astro.props;
 ---
 
 <!doctype html>
 <!-- The defaults, for a visitor without scripts; settings.js sets these again from the saved choices. -->
-<html lang="en" data-theme="frost" data-fonts="ace" data-layout="simple" data-width="wide" data-ambient="drift" data-corners="cut">
+<html lang="en" {...defaultAttributes(settings)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="600x600" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" href={faviconSvg} type="image/svg+xml" />
+    <link rel="icon" href={faviconPng} type="image/png" sizes="600x600" />
+    <link rel="apple-touch-icon" href={faviconPng} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <!-- The settings settings.js applies: read from here, so the script needs no inline copy. -->
+    <meta name="lipian-settings" content={scriptTable(settings)} />
     <!-- Runs before the first paint so saved settings never flash. -->
-    <script is:inline src="/settings.js"></script>
+    <script is:inline src={settingsScript}></script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
-    <script>
-      import "../scripts/motion";
-      import "../scripts/backdrop";
-    </script>
   </body>
 </html>

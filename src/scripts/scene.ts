@@ -1,11 +1,11 @@
 // The "Image" background: an isometric drawing of a yard of blocks with the logo's "LL" standing
-// in the middle, shown in the hero's stage. The drawing is public/scene.svg, made by
-// scripts/make-scene.mjs. It is fetched only when chosen and put into the page as inline SVG, so
+// in the middle, shown in the hero's stage. The drawing is src/assets/scene.svg, made by
+// scripts/make-scene.mjs; the build gives its address the site's base path. It is fetched only when chosen and put into the page as inline SVG, so
 // the stylesheet can colour its faces from the theme. The drawing is still, unless the Background
 // motion setting is on: then some of its blocks slowly rise and settle.
+import SCENE_URL from "../assets/scene.svg?url";
 import { findStage, stillQuery } from "./canvas";
 
-const SCENE_URL = "/scene.svg";
 const OFF = "off";
 // How many of the yard's blocks move, how far (in the drawing's own units) and how slowly.
 const MOVING_SHARE = 0.3;

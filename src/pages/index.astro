@@ -1,4 +1,5 @@
 ---
+import Effects from "../components/Effects.astro";
 import Header from "../components/Header.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import Wordmark from "../components/Wordmark.astro";
@@ -87,4 +88,5 @@ const pad = (count: number) => String(count).padStart(2, "0");
     <p><a href={GITHUB_URL}>github.com/lipian-labs</a></p>
   </footer>
   </div>
+  <Effects />
 </Base>
