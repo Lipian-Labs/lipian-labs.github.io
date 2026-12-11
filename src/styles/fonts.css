@@ -1,99 +1,101 @@
-/* Self-hosted fonts, all under the SIL Open Font License 1.1 (see public/fonts/<name>/OFL.txt).
-   A browser downloads a file only when the chosen font set uses it. */
+/* Self-hosted fonts, all under the SIL Open Font License 1.1 (see src/fonts/<name>/OFL.txt).
+   A browser downloads a file only when the chosen font set uses it. The paths are relative, so
+   the build copies each file it uses next to the scripts and gives it the site's base path:
+   another site that imports this stylesheet gets the fonts too, with no copying of its own. */
 @font-face {
   font-family: "Silkscreen";
-  src: url("/fonts/silkscreen/silkscreen-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/silkscreen/silkscreen-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Silkscreen";
-  src: url("/fonts/silkscreen/silkscreen-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/silkscreen/silkscreen-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Space Mono";
-  src: url("/fonts/space-mono/space-mono-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/space-mono/space-mono-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Space Mono";
-  src: url("/fonts/space-mono/space-mono-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/space-mono/space-mono-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Tektur";
-  src: url("/fonts/tektur/tektur-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/tektur/tektur-latin-wght-normal.woff2") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Chakra Petch";
-  src: url("/fonts/chakra-petch/chakra-petch-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/chakra-petch/chakra-petch-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Chakra Petch";
-  src: url("/fonts/chakra-petch/chakra-petch-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/chakra-petch/chakra-petch-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Michroma";
-  src: url("/fonts/michroma/michroma-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/michroma/michroma-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Oxanium";
-  src: url("/fonts/oxanium/oxanium-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/oxanium/oxanium-latin-wght-normal.woff2") format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Orbitron";
-  src: url("/fonts/orbitron/orbitron-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/orbitron/orbitron-latin-wght-normal.woff2") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Rajdhani";
-  src: url("/fonts/rajdhani/rajdhani-latin-500-normal.woff2") format("woff2");
+  src: url("../fonts/rajdhani/rajdhani-latin-500-normal.woff2") format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Rajdhani";
-  src: url("/fonts/rajdhani/rajdhani-latin-700-normal.woff2") format("woff2");
+  src: url("../fonts/rajdhani/rajdhani-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Zen Dots";
-  src: url("/fonts/zen-dots/zen-dots-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/zen-dots/zen-dots-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Bruno Ace";
-  src: url("/fonts/bruno-ace/bruno-ace-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/bruno-ace/bruno-ace-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }

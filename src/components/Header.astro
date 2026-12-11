@@ -1,18 +1,69 @@
 ---
+// The top bar: the brand, the site's own links if it has any, and the Settings button. The
+// website passes no links; another site using the shell passes its brand and its links.
+import { withBase } from "../data/base";
 import PixelText from "./PixelText.astro";
+
+export interface HeaderLink {
+  href: string;
+  label: string;
+  /** A shorter label for narrow windows. */
+  short?: string;
+  /** Whether the link is to the page being shown. */
+  current?: boolean;
+}
+
+export interface Brand {
+  href: string;
+  label: string;
+  ariaLabel: string;
+}
 
 interface Props {
   hasSettings?: boolean;
+  brand?: Brand;
+  links?: HeaderLink[];
+  /** The name of the links' navigation landmark. */
+  linksLabel?: string;
 }
 
-const { hasSettings = false } = Astro.props;
+const {
+  hasSettings = false,
+  brand = { href: withBase(""), label: "Lipian Labs", ariaLabel: "Lipian Labs, home" },
+  links = [],
+  linksLabel = "Site",
+} = Astro.props;
 ---
 
 <header class="bar">
-  <a class="bar__brand" href="/" aria-label="Lipian Labs, home">
+  <a class="bar__brand" href={brand.href} aria-label={brand.ariaLabel}>
     <PixelText text="LL" class="bar__mark" />
-    <span>Lipian Labs</span>
+    <span>{brand.label}</span>
   </a>
+  {
+    links.length > 0 && (
+      <nav class="bar__nav" aria-label={linksLabel}>
+        <ul>
+          {links.map(({ href, label, short, current }) => (
+            <li>
+              <a href={href} aria-current={current ? "page" : undefined}>
+                {short ? (
+                  <>
+                    <span class="bar__full">{label}</span>
+                    <span class="bar__short" aria-hidden="true">
+                      {short}
+                    </span>
+                  </>
+                ) : (
+                  label
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
   <!-- The button stays hidden until settings.js runs: with JavaScript off the page keeps the default theme and fonts. -->
   {
     hasSettings && (
