@@ -43,8 +43,9 @@ function follow(name: string, loaders: Loaders): void {
       }
     } catch (cause) {
       // The page is complete without the effect (WebGL may be missing, or a file did not arrive):
-      // report the failure, turn the setting off for this visit and mark Off in the panel. The
-      // saved choice is left as it is.
+      // report the failure, turn the setting off for this visit, mark Off in the panel and tell
+      // whoever follows the setting (the image moves with Background motion). The saved choice is
+      // left as it is.
       console.warn(`The "${choice}" ${name} could not be shown.`, cause);
       if (mine === request) {
         shown = OFF;
@@ -53,6 +54,7 @@ function follow(name: string, loaders: Loaders): void {
         if (off) {
           off.checked = true;
         }
+        document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: name } }));
       }
     }
   }

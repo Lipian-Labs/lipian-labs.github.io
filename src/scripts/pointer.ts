@@ -138,7 +138,8 @@ export function start(choice: string): Stop {
     stops.forEach((stop) => stop());
     stops = [];
   };
-  // Starts or stops with the visitor's motion setting, also when it changes while the page is open.
+  // Starts or stops with the visitor's motion setting and with the kind of pointer in use (a
+  // tablet may gain or lose a mouse), also when either changes while the page is open.
   const sync = () => {
     stopAll();
     if (finePointer.matches && !stillQuery.matches) {
@@ -146,9 +147,11 @@ export function start(choice: string): Stop {
     }
   };
   stillQuery.addEventListener("change", sync);
+  finePointer.addEventListener("change", sync);
   sync();
   return () => {
     stillQuery.removeEventListener("change", sync);
+    finePointer.removeEventListener("change", sync);
     stopAll();
   };
 }

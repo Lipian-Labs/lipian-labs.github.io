@@ -72,6 +72,8 @@
   var root = document.documentElement;
   var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // The choice in force for each setting, by name. Storage may be blocked, so it is not read back.
+  var active = {};
 
   function read(setting) {
     try {
@@ -112,7 +114,7 @@
     var inputs = panel.querySelectorAll("input[type='radio']");
     for (var i = 0; i < inputs.length; i += 1) {
       var setting = find(inputs[i].name);
-      inputs[i].checked = Boolean(setting) && inputs[i].value === read(setting);
+      inputs[i].checked = Boolean(setting) && inputs[i].value === active[setting.name];
     }
   }
 
@@ -122,6 +124,7 @@
       return;
     }
     apply(setting, event.target.value);
+    active[setting.name] = event.target.value;
     save(setting, event.target.value);
     document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: setting.name } }));
   }
@@ -186,8 +189,23 @@
     toggle.hidden = false;
   }
 
+  // True when a key pressed on `target` should scroll the page from here. Inside the page the
+  // browser scrolls it itself, and the settings panel keeps its keys (the arrows move between
+  // choices). On a control in the top bar, Space still presses that control.
+  function shouldScrollPage(event, page) {
+    var target = event.target;
+    if (target === document.body) {
+      return true;
+    }
+    if (!(target instanceof Element) || page.contains(target) || target.closest("[data-settings-panel]")) {
+      return false;
+    }
+    return event.key !== " ";
+  }
+
   // With the shell on, only the page under the top bar scrolls. Keys that scroll a document do
-  // nothing when nothing in that page has the focus, so they are passed on to it here.
+  // nothing when the focus is outside that page (on nothing, or in the top bar), so they are
+  // passed on to it here.
   function wireScrollKeys() {
     var page = document.querySelector("[data-page]");
     if (!page) {
@@ -201,7 +219,7 @@
     window.addEventListener("resize", measureScrollBar);
     document.addEventListener("keydown", function (event) {
       var isPlain = !event.ctrlKey && !event.metaKey && !event.altKey;
-      if (event.target !== document.body || event.defaultPrevented || !isPlain) {
+      if (event.defaultPrevented || !isPlain || !shouldScrollPage(event, page)) {
         return;
       }
       var screenful = page.clientHeight * SCREENFUL_SHARE;
@@ -222,14 +240,14 @@
   }
 
   for (var i = 0; i < SETTINGS.length; i += 1) {
-    apply(SETTINGS[i], read(SETTINGS[i]));
+    active[SETTINGS[i].name] = read(SETTINGS[i]);
+    apply(SETTINGS[i], active[SETTINGS[i].name]);
   }
   root.classList.add("shell");
 
   systemDark.addEventListener("change", function () {
-    var theme = find("theme");
-    if (read(theme) === AUTO) {
-      apply(theme, AUTO);
+    if (active.theme === AUTO) {
+      apply(find("theme"), AUTO);
       document.dispatchEvent(new CustomEvent("lipian:change", { detail: { kind: "theme" } }));
     }
   });

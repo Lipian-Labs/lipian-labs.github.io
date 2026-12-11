@@ -190,3 +190,23 @@
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--fg) 45%, transparent) 92%, var(--fg));
 }
+
+/* Forced colours (Windows contrast themes) paint over backgrounds, and the outlines above are
+   backgrounds: give each shape a real border there, and mark the chosen setting with it. */
+@media (forced-colors: active) {
+  .frame,
+  .button,
+  .choice,
+  .tags li {
+    border: 1px solid CanvasText;
+  }
+
+  .button,
+  .choice {
+    border-color: ButtonBorder;
+  }
+
+  .choice:has(input:checked) {
+    border: 3px solid Highlight;
+  }
+}

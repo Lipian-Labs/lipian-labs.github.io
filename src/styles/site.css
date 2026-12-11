@@ -184,6 +184,25 @@ html.shell .projects {
   }
 }
 
+/* On paper the document flows again: a page capped at the screen's height would print only its
+   first screenful. Anything still waiting to animate in is printed too. */
+@media print {
+  html.shell,
+  html.shell body {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  html.shell .page {
+    overflow: visible;
+  }
+
+  .motion [data-reveal] {
+    opacity: 1 !important;
+  }
+}
+
 /* Scroll bars: thin and square, the track in the page colour and the thumb in the ink at reduced
    strength, stronger under the pointer. Browsers without the WebKit parts get the standard
    properties, which have no hover state. */

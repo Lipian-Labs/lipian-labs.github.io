@@ -1,5 +1,6 @@
 // All of the page's animation, built on Motion (motion.dev). The page works without this module:
-// it only adds movement, and it does nothing when the visitor asks for reduced motion.
+// it only adds movement, and it does nothing while the visitor asks for reduced motion, also when
+// they change that setting with the page open.
 import { hover, inView, press, stagger } from "motion";
 import { animate } from "motion/mini";
 
@@ -19,7 +20,8 @@ const SHIFT_MS = 400;
 const TILT_CHOICES = ["tilt", "all"];
 
 const root = document.documentElement;
-const wantsMotion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stillQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const MOTION_CLASS = "motion";
 
 function show(element: HTMLElement): void {
   element.style.opacity = "1";
@@ -51,6 +53,9 @@ function revealOnScroll(): void {
       item,
       () => {
         show(item);
+        if (stillQuery.matches) {
+          return;
+        }
         animate(
           item,
           { opacity: [0, 1], transform: RISE },
@@ -65,7 +70,7 @@ function revealOnScroll(): void {
 function addFeedback(): void {
   hover("[data-lift]", (card) => {
     // With the Pointer setting on Tilt or All the card leans instead (pointer.ts).
-    if (TILT_CHOICES.includes(root.dataset.pointer ?? "")) {
+    if (stillQuery.matches || TILT_CHOICES.includes(root.dataset.pointer ?? "")) {
       return;
     }
     animate(card, { transform: "translateY(-0.4rem)" }, { duration: 0.2, ease: EASE_OUT });
@@ -74,6 +79,9 @@ function addFeedback(): void {
     };
   });
   press(".button, .choice", (control) => {
+    if (stillQuery.matches) {
+      return;
+    }
     animate(control, { scale: 0.95 }, { duration: 0.1 });
     return () => {
       animate(control, { scale: 1 }, { duration: 0.2, ease: EASE_OUT });
@@ -84,7 +92,7 @@ function addFeedback(): void {
 function animatePanel(): void {
   document.addEventListener("lipian:panel", () => {
     const panel = document.querySelector<HTMLElement>("[data-settings-panel]");
-    if (!panel) {
+    if (!panel || stillQuery.matches) {
       return;
     }
     animate(
@@ -99,6 +107,10 @@ function animatePanel(): void {
     );
   });
   window.lipianClosePanel = (panel, done) => {
+    if (stillQuery.matches) {
+      done();
+      return;
+    }
     animate(
       panel,
       { opacity: [1, 0], transform: ["translateY(0)", "translateY(-0.75rem)"] },
@@ -122,6 +134,9 @@ function sweep(): void {
 function animateChanges(): void {
   let timer = 0;
   document.addEventListener("lipian:change", (event) => {
+    if (stillQuery.matches) {
+      return;
+    }
     const { kind } = (event as CustomEvent<{ kind: string }>).detail;
     if (kind === "theme") {
       root.classList.add(SHIFT_CLASS);
@@ -141,11 +156,30 @@ function animateChanges(): void {
   });
 }
 
-if (wantsMotion) {
+let isStarted = false;
+
+function start(withEntrance: boolean): void {
+  isStarted = true;
   window.lipianMotionReady = true;
-  playEntrance();
+  if (withEntrance) {
+    playEntrance();
+  }
   revealOnScroll();
   addFeedback();
   animatePanel();
   animateChanges();
+}
+
+stillQuery.addEventListener("change", () => {
+  if (stillQuery.matches) {
+    // Whatever was waiting to animate in is shown at once. Animations already playing are under
+    // a second long and run out; no new one starts.
+    root.classList.remove(MOTION_CLASS);
+  } else if (!isStarted) {
+    start(false);
+  }
+});
+
+if (!stillQuery.matches) {
+  start(true);
 }
