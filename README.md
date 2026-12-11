@@ -71,19 +71,14 @@ Each theme is two colours, a background and an ink, set as the CSS variables `--
 | Light | `#B8F135` | `#16210A` | |
 | Paper | `#F4F1DE` | `#141414` | |
 | Crimson | `#C1121F` | `#FDF0D5` | |
-| Phosphor | `#07120B` | `#4DFFA1` | Trial. |
-| Ember | `#150C07` | `#FF7A2F` | Trial. |
-| Pulse | `#14061A` | `#FF5CD6` | Trial. |
 | Auto | | | Dark or Light, following the system setting. |
 
-The three trial themes are there to be compared with the four chosen ones. To remove one, delete its block in `themes.css`, its name in the `SETTINGS` table in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
+To remove a theme, delete its block in `themes.css`, its name in the `SETTINGS` table in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
 
-Four more trial themes are plainer, in the spirit of a flat poster: one ground, one ink and one accent. The accent (`--accent`, with `--on-accent` for text on it) colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model. A theme without a third colour uses its ink as the accent.
+Two trial themes are plainer, in the spirit of a flat poster: one ground, one ink and one accent. The accent (`--accent`, with `--on-accent` for text on it) colours the main button, caption blocks, the logo square in the top bar, and the tops of the 3D model. A theme without a third colour uses its ink as the accent.
 
 | Theme | Background | Ink | Accent | Text contrast | Note |
 |---|---|---|---|---|---|
-| Acid | `#0a0a0a` | `#c8ff2e` | `#7fe9ff` | 16.8:1 | Trial |
-| Pink | `#0b0b0b` | `#f4f4f0` | `#ff2d8a` | 17.9:1 | Trial |
 | Mint | `#dfe9e2` | `#17211d` | `#c8321a` | 13.3:1 | Trial |
 | Mono | `#0c0c0c` | `#f2f2ee` | `#b8f135` | 17.4:1 | Trial |
 
@@ -127,7 +122,6 @@ In the top bar the square "LL" is always the pixel logo, and the name beside it 
 | Pixel (default) | Silkscreen | Space Mono |
 | Techno | Tektur | Chakra Petch |
 | Wide | Michroma | Oxanium |
-| Terminal | VT323 | IBM Plex Mono |
 | Orbital | Orbitron | Rajdhani |
 | Zen (trial) | Zen Dots | Chakra Petch |
 | Ace (trial) | Bruno Ace | Oxanium |
@@ -187,8 +181,6 @@ Every font is under the SIL Open Font License 1.1, which allows commercial use a
 | Chakra Petch | The Chakra Petch Project Authors | github.com/m4rc1e/Chakra-Petch | OFL-1.1 | 400, 700 |
 | Michroma | The Michroma Project Authors | github.com/googlefonts/Michroma-font | OFL-1.1 | 400 |
 | Oxanium | The Oxanium Project Authors | github.com/sevmeyer/oxanium | OFL-1.1 | variable 200 to 800 |
-| VT323 | The VT323 Project Authors | npm package `@fontsource/vt323` | OFL-1.1 | 400 |
-| IBM Plex Mono | IBM Corp. | npm package `@fontsource/ibm-plex-mono` | OFL-1.1 | 400, 700 |
 | Orbitron | The Orbitron Project Authors | github.com/theleagueof/orbitron | OFL-1.1 | variable 400 to 900 |
 | Zen Dots | The Dots Project Authors | github.com/googlefonts/zen-dots | OFL-1.1 | 400 |
 | Bruno Ace | The Bruno Ace Project Authors | github.com/googlefonts/Bruno-ace | OFL-1.1 | 400 |

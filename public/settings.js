@@ -15,14 +15,14 @@
       name: "theme",
       key: "lipian-labs-theme",
       attribute: "data-theme",
-      values: ["dark", "light", "paper", "crimson", "phosphor", "ember", "pulse", "acid", "pink", "mint", "mono", AUTO],
+      values: ["dark", "light", "paper", "crimson", "mint", "mono", AUTO],
       fallback: "dark",
     },
     {
       name: "fonts",
       key: "lipian-labs-fonts",
       attribute: "data-fonts",
-      values: ["pixel", "techno", "wide", "terminal", "orbital", "zen", "ace"],
+      values: ["pixel", "techno", "wide", "orbital", "zen", "ace"],
       fallback: "pixel",
     },
     {

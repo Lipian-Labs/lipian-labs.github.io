@@ -311,7 +311,6 @@ html[data-fonts]:not([data-fonts="pixel"]) .hero__word {
 
 html[data-fonts="techno"] .wordmark[data-set="techno"],
 html[data-fonts="wide"] .wordmark[data-set="wide"],
-html[data-fonts="terminal"] .wordmark[data-set="terminal"],
 html[data-fonts="orbital"] .wordmark[data-set="orbital"],
 html[data-fonts="zen"] .wordmark[data-set="zen"],
 html[data-fonts="ace"] .wordmark[data-set="ace"] {

@@ -34,42 +34,7 @@
   color-scheme: dark;
 }
 
-/* Trial themes, offered for comparison. */
-[data-theme="phosphor"] {
-  --bg: #07120b;
-  --fg: #4dffa1;
-  color-scheme: dark;
-}
-
-[data-theme="ember"] {
-  --bg: #150c07;
-  --fg: #ff7a2f;
-  color-scheme: dark;
-}
-
-[data-theme="pulse"] {
-  --bg: #14061a;
-  --fg: #ff5cd6;
-  color-scheme: dark;
-}
-
 /* Trial themes in a plainer, poster-like spirit: one flat ground, one ink, one accent. */
-[data-theme="acid"] {
-  --bg: #0a0a0a;
-  --fg: #c8ff2e;
-  --accent: #7fe9ff;
-  --on-accent: #0a0a0a;
-  color-scheme: dark;
-}
-
-[data-theme="pink"] {
-  --bg: #0b0b0b;
-  --fg: #f4f4f0;
-  --accent: #ff2d8a;
-  --on-accent: #0b0b0b;
-  color-scheme: dark;
-}
-
 [data-theme="mint"] {
   --bg: #dfe9e2;
   --fg: #17211d;
