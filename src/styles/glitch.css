@@ -1,0 +1,135 @@
+/* The Glitch setting: every few seconds the page stutters for a moment. Titles and the brand jump
+   sideways in slices with a red and a cyan ghost, the hero's picture splits into the same two
+   ghosts, and a few bands tear across the window. Between bursts nothing moves: the keyframes
+   name only the burst, so an element keeps whatever transform or filter it has the rest of the
+   time. CSS only. Soft is rare and small; Hard is more often and further. */
+html:is([data-glitch="soft"], [data-glitch="hard"]) {
+  --glitch-red: #ff2a6d;
+  --glitch-cyan: #05d9e8;
+  --glitch-every: 9s;
+  --glitch-push: 0.18rem;
+  --glitch-bands: 0.5;
+}
+
+html[data-glitch="hard"] {
+  --glitch-every: 4s;
+  --glitch-push: 0.5rem;
+  --glitch-bands: 1;
+}
+
+html:is([data-glitch="soft"], [data-glitch="hard"])
+  :is(.hero__title, .projects__title, .project__name, .bar__brand, .settings__title) {
+  animation: glitch-text var(--glitch-every) steps(1, end) infinite;
+}
+
+/* The cards stutter a beat after the titles above them. */
+html:is([data-glitch="soft"], [data-glitch="hard"]) .project__name {
+  animation-delay: 0.06s;
+}
+
+html:is([data-glitch="soft"], [data-glitch="hard"]) .stage {
+  animation: glitch-picture var(--glitch-every) steps(1, end) infinite;
+}
+
+/* The ghosts are drop shadows, not text shadows, so the wordmark (an SVG) gets them too. */
+@keyframes glitch-text {
+  93% {
+    transform: translateX(calc(-1 * var(--glitch-push))) skewX(-6deg);
+    clip-path: inset(0 0 58% 0);
+    filter: drop-shadow(var(--glitch-push) 0 var(--glitch-red))
+      drop-shadow(calc(-1 * var(--glitch-push)) 0 var(--glitch-cyan));
+  }
+
+  94.5% {
+    transform: translateX(var(--glitch-push));
+    clip-path: inset(42% 0 0 0);
+    filter: drop-shadow(calc(-1.5 * var(--glitch-push)) 0 var(--glitch-red))
+      drop-shadow(var(--glitch-push) 0 var(--glitch-cyan));
+  }
+
+  96% {
+    transform: translateX(calc(-0.5 * var(--glitch-push))) skewX(4deg);
+    clip-path: inset(18% 0 30% 0);
+    filter: drop-shadow(var(--glitch-push) 0 var(--glitch-cyan));
+  }
+
+  97.5% {
+    transform: none;
+    clip-path: none;
+    filter: drop-shadow(calc(0.5 * var(--glitch-push)) 0 var(--glitch-red))
+      drop-shadow(calc(-0.5 * var(--glitch-push)) 0 var(--glitch-cyan));
+  }
+
+  99% {
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+}
+
+@keyframes glitch-picture {
+  93% {
+    filter: drop-shadow(calc(2 * var(--glitch-push)) 0 var(--glitch-red))
+      drop-shadow(calc(-2 * var(--glitch-push)) 0 var(--glitch-cyan));
+  }
+
+  95.5% {
+    filter: drop-shadow(calc(-1 * var(--glitch-push)) 0 var(--glitch-red));
+  }
+
+  97.5% {
+    filter: none;
+  }
+}
+
+/* The tears: three bands as wide as the window, over everything and out of the pointer's way.
+   Each step of the burst puts them somewhere else. */
+html:is([data-glitch="soft"], [data-glitch="hard"])::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--glitch-red), var(--glitch-red)) 0 var(--tear-a, 20%) / 100% 2px no-repeat,
+    linear-gradient(var(--glitch-cyan), var(--glitch-cyan)) 0 var(--tear-b, 60%) / 100% 3px no-repeat,
+    linear-gradient(var(--tear-ink), var(--tear-ink)) 0 var(--tear-c, 40%) / 100% 7vh no-repeat;
+  --tear-ink: color-mix(in srgb, var(--fg) 14%, transparent);
+  animation: glitch-tears var(--glitch-every) steps(1, end) infinite;
+}
+
+@keyframes glitch-tears {
+  93% {
+    opacity: var(--glitch-bands);
+    --tear-a: 12%;
+    --tear-b: 71%;
+    --tear-c: 33%;
+  }
+
+  94.5% {
+    opacity: var(--glitch-bands);
+    --tear-a: 64%;
+    --tear-b: 27%;
+    --tear-c: 80%;
+  }
+
+  96% {
+    opacity: var(--glitch-bands);
+    --tear-a: 41%;
+    --tear-b: 88%;
+    --tear-c: 9%;
+  }
+
+  97.5% {
+    opacity: 0;
+  }
+}
+
+/* Nothing stutters for a visitor who asked for less motion, or on paper. */
+@media (prefers-reduced-motion: reduce), print {
+  html:is([data-glitch="soft"], [data-glitch="hard"]) :is(.hero__title, .projects__title, .project__name, .bar__brand, .settings__title, .stage),
+  html:is([data-glitch="soft"], [data-glitch="hard"])::after {
+    animation: none;
+  }
+}

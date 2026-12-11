@@ -3,6 +3,7 @@
 @import "./hud.css";
 @import "./backdrops.css";
 @import "./ambient.css";
+@import "./glitch.css";
 @import "./settings.css";
 @import "./simple.css";
 
@@ -17,6 +18,10 @@
   /* The top bar is as wide as the window, and the page under it is narrower by its scroll bar
      (settings.js measures it into --scroll-bar). These keep the bar's contents on the column. */
   --scroll-bar: 0px;
+  /* The top bar's height, for the room the page leaves under it (settings.js measures it). */
+  --bar-height: 4.25rem;
+  /* How solid the top bar's background is. */
+  --bar-opacity: 45%;
   --bar-left: max(var(--gutter), calc((100% - var(--scroll-bar) - var(--content)) / 2));
   --bar-right: calc(var(--bar-left) + var(--scroll-bar));
   --grid: 3rem;
@@ -145,9 +150,11 @@ button {
   opacity: 0;
 }
 
-/* The shell. settings.js adds "shell" to <html> when scripts run: the top bar then stays put and
-   only the page under it scrolls, so the scroll bar starts below the bar. Without scripts the
-   document scrolls as usual and the bar is sticky. */
+/* The shell. settings.js adds "shell" to <html> when scripts run: only the page scrolls, and the
+   top bar lies over its top edge, which the page keeps clear with padding as tall as the bar
+   (settings.js measures it into --bar-height). Scrolling down slides the bar away ("bar-away" on
+   <html>) and scrolling up brings it back; it stays while the settings panel is open or the
+   focus is in it. Without scripts the document scrolls as usual and the bar is sticky. */
 html.shell,
 html.shell body {
   height: 100%;
@@ -155,6 +162,7 @@ html.shell body {
 }
 
 html.shell body {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100dvh;
@@ -162,13 +170,22 @@ html.shell body {
 }
 
 html.shell .bar {
-  position: static;
-  flex: none;
+  position: absolute;
+  inset: 0 0 auto;
+  transition:
+    transform 0.25s ease,
+    visibility 0.25s;
+}
+
+html.shell.bar-away .bar:not(:focus-within) {
+  transform: translateY(-100%);
+  visibility: hidden;
 }
 
 html.shell .page {
   flex: 1;
   min-height: 0;
+  padding-top: var(--bar-height);
   overflow-x: hidden;
   overflow-y: auto;
   scroll-behavior: smooth;
@@ -182,6 +199,10 @@ html.shell .projects {
   html.shell .page {
     scroll-behavior: auto;
   }
+
+  html.shell .bar {
+    transition: none;
+  }
 }
 
 /* On paper the document flows again: a page capped at the screen's height would print only its
@@ -194,7 +215,14 @@ html.shell .projects {
     overflow: visible;
   }
 
+  html.shell .bar {
+    position: static;
+    transform: none;
+    visibility: visible;
+  }
+
   html.shell .page {
+    padding-top: 0;
     overflow: visible;
   }
 
@@ -250,7 +278,9 @@ html.shell .projects {
   gap: 1rem;
   padding: 0.75rem var(--bar-right) 0.75rem var(--bar-left);
   border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  /* See-through, so the page and the background's dots show as they pass under the bar. There is
+     no blur: it would smear the dots away. */
+  background: color-mix(in srgb, var(--bg) var(--bar-opacity), transparent);
 }
 
 .bar__brand {

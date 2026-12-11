@@ -8,9 +8,9 @@ const OVERSHOOT = 2;
 const WORD_GAP = 0.55;
 const LINE_GAP = 0.32;
 
-const drawings = wordmarks.map(({ set, capHeight, inkStart, lipian, labs }) => {
-  const lipianInk = lipian - 2 * inkStart;
-  const labsInk = labs - 2 * inkStart;
+const drawings = wordmarks.map(({ set, capHeight, inkStart, lipian, labs, lipianEnd, labsEnd }) => {
+  const lipianInk = lipian - inkStart - lipianEnd;
+  const labsInk = labs - inkStart - labsEnd;
   const baseline = capHeight + OVERSHOOT;
   const secondLine = baseline + capHeight * (1 + LINE_GAP);
   return {
@@ -23,7 +23,7 @@ const drawings = wordmarks.map(({ set, capHeight, inkStart, lipian, labs }) => {
     // On one line, LABS starts where LIPIAN's ink ends plus the gap.
     labsStart: lipianInk + capHeight * WORD_GAP - inkStart,
     rowBox: `0 0 ${lipianInk + capHeight * WORD_GAP + labsInk} ${baseline}`,
-    stackBox: `0 0 ${lipianInk} ${secondLine}`,
+    stackBox: `0 0 ${Math.max(lipianInk, labsInk)} ${secondLine}`,
   };
 });
 ---
