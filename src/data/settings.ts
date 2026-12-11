@@ -28,6 +28,9 @@ export const fontSets: Choice[] = [
 export const backdrops: Choice[] = [
   { value: "grid", label: "Grid", note: "Grid lines and scan lines" },
   { value: "shimmer", label: "Shimmer", note: "Small squares that glow and fade" },
+  { value: "model", label: "3D blocks", note: "The LL in solid blocks, with three.js" },
+  { value: "wireframe", label: "3D wireframe", note: "The LL in outline, drawn by hand" },
+  { value: "image", label: "Image", note: "A still isometric yard of blocks" },
   { value: "off", label: "Off", note: "A plain page" },
 ];
 

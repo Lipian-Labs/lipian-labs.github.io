@@ -27,7 +27,7 @@
       name: "backdrop",
       key: "lipian-labs-backdrop",
       attribute: "data-backdrop",
-      values: ["grid", "shimmer", "off"],
+      values: ["grid", "shimmer", "model", "wireframe", "image", "off"],
       fallback: "grid",
     },
     {

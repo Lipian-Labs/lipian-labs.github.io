@@ -35,9 +35,14 @@ html {
 
 /* Background "Shimmer": text blocks get a veil of the page colour, so a glowing square behind
    them is dimmed to a fraction and never comes near the text's contrast. */
-html[data-backdrop="shimmer"] {
+html:is([data-backdrop="shimmer"], [data-backdrop="model"], [data-backdrop="wireframe"], [data-backdrop="image"]) {
   --surface: color-mix(in srgb, var(--bg) 84%, transparent);
   --veil: var(--surface);
+}
+
+/* The 3D models stand behind the hero, whose text is large, so its veil is thinner there. */
+html:is([data-backdrop="model"], [data-backdrop="wireframe"]) {
+  --veil: color-mix(in srgb, var(--bg) 62%, transparent);
 }
 
 body {
@@ -71,8 +76,9 @@ html[data-backdrop="grid"] body::after {
   );
 }
 
-/* The shimmer's canvas: fixed to the window, behind everything, out of the pointer's way. */
-.shimmer {
+/* A drawn background (the shimmer's or a 3D model's canvas): fixed to the window, behind
+   everything, out of the pointer's way. */
+.backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -81,8 +87,55 @@ html[data-backdrop="grid"] body::after {
   pointer-events: none;
 }
 
+/* The 3D blocks' canvas: a square that model.ts places and sizes. */
+.backdrop-box {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Background "Image": the drawing sits along the bottom of the window. Its faces are solid
+   mixes of the theme's two colours, so nearer blocks cover the ones behind. */
+.scene {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: 72vh;
+  pointer-events: none;
+}
+
+.scene path {
+  stroke: color-mix(in srgb, var(--fg) 46%, var(--bg));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene .ground {
+  fill: none;
+}
+
+.scene .t {
+  fill: color-mix(in srgb, var(--fg) 24%, var(--bg));
+}
+
+.scene .l {
+  fill: color-mix(in srgb, var(--fg) 13%, var(--bg));
+}
+
+.scene .r {
+  fill: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+
+.scene .b {
+  fill: color-mix(in srgb, var(--fg) 62%, var(--bg));
+}
+
 @media print, (forced-colors: active) {
-  .shimmer {
+  .backdrop,
+  .backdrop-box,
+  .scene {
     display: none;
   }
 }

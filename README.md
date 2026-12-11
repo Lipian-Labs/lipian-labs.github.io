@@ -36,7 +36,9 @@ npm run preview
 | `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
 | `src/styles/` | `site.css` (layout and backgrounds), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (cut corners, frames, captions, buttons), `settings.css` (the panel). |
 | `src/scripts/motion.ts` | All animation, built on Motion. |
-| `src/scripts/shimmer.ts` | The Shimmer background, drawn on one canvas. |
+| `src/scripts/backdrop.ts` | Runs the Background setting: downloads the chosen background's module and starts or stops it. |
+| `src/scripts/shimmer.ts`, `model.ts`, `wireframe.ts`, `scene.ts` | The Shimmer, 3D blocks, 3D wireframe and Image backgrounds. `canvas.ts` and `letters.ts` are what they share. |
+| `scripts/make-scene.mjs`, `public/scene.svg` | The script that draws the Image background, and the drawing. |
 | `public/settings.js` | Applies and remembers the settings, and opens and closes the panel. |
 | `public/fonts/` | The font files, each folder with its licence. |
 | `public/_headers` | Security headers that Cloudflare adds to every response. |
@@ -71,7 +73,7 @@ Each theme is two colours, a background and an ink, set as the CSS variables `--
 | Pulse | `#14061A` | `#FF5CD6` | Trial. |
 | Auto | | | Dark or Light, following the system setting. |
 
-The three trial themes are there to be compared with the four chosen ones. To remove one, delete its block in `themes.css`, its name in `THEMES` in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
+The three trial themes are there to be compared with the four chosen ones. To remove one, delete its block in `themes.css`, its name in the `SETTINGS` table in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
 
 ### Font sets
 
@@ -85,7 +87,7 @@ A font set is a display face for headings and a text face for everything else, s
 | Terminal | VT323 | IBM Plex Mono |
 | Orbital | Orbitron | Rajdhani |
 
-To remove a set, delete its block in `fonts.css`, its name in `FONT_SETS` in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
+To remove a set, delete its block in `fonts.css`, its name in the `SETTINGS` table in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
 
 ### Background
 
@@ -93,9 +95,31 @@ To remove a set, delete its block in `fonts.css`, its name in `FONT_SETS` in `pu
 |---|---|
 | Grid (default) | Grid lines behind the page and scan lines over it, in CSS only. |
 | Shimmer | A field of small squares in faint shades of the theme's ink, a few of which glow and fade at random. |
-| Off | A plain page. |
+| 3D blocks | The pixel "LL" of the logo built from solid blocks, swaying slowly and leaning a little towards the pointer. Drawn with [three.js](https://threejs.org) (MIT). |
+| 3D wireframe | The same "LL" as an outline, with the same movement. Drawn by hand on a canvas, with no library. |
+| Image | A still isometric drawing of a yard of blocks with the "LL" standing in the middle, along the bottom of the window. |
+| Off | A plain page in the theme's background colour: nothing is drawn and nothing moves. |
 
 Shimmer is drawn by `src/scripts/shimmer.ts` on one `<canvas>` fixed behind the page. The field is drawn once, and after that only the squares that are changing are redrawn, about eleven times a second, and not at all while the tab is hidden. It takes its colour from the theme's `--fg`, so it works in every theme, and it is redrawn when the theme or the window's size changes. Under `prefers-reduced-motion` the field stays and stops moving. With Shimmer on, the hero, the cards and the footer get a veil of the page colour (84% opaque), so a square glowing behind text is dimmed to a sixth of its strength.
+
+The two 3D choices are there to be compared: they show the same shape, and differ in look and in cost. Both take their colours from the theme's `--bg` and `--fg` and are redrawn when the theme changes. Both stand to the right of the hero's text on a wide window and low in the window on a narrow one, behind the same veils as Shimmer (thinner on the hero, whose text is large). Under `prefers-reduced-motion` each is one still frame, and neither draws while the tab is hidden.
+
+- **3D blocks** (`src/scripts/model.ts`) uses three.js, pinned to an exact version in `package.json` and bundled into the site. It draws on a square canvas only as large as the model, at about thirty frames a second. If WebGL is not available the background falls back to Off for that visit and the saved choice is kept. If frames take too long to draw, it stops moving and stays as a still.
+- **3D wireframe** (`src/scripts/wireframe.ts`) projects the outline's lines by hand on a 2D canvas.
+
+The Image is `public/scene.svg`, drawn by `scripts/make-scene.mjs`: run `npm run scene` to draw it again. Block heights come from a fixed hash of each block's place, so the drawing is the same every time. `src/scripts/scene.ts` fetches the file when Image is chosen and puts it into the page as inline SVG, so `site.css` can mix each face's colour from the theme's two colours. The file also carries its own colours (the Dark theme's) for when it is opened alone.
+
+Nothing is downloaded for a background that is not chosen: `backdrop.ts` imports each one's module on demand. With JavaScript off the page shows Grid.
+
+| Background | Downloaded when chosen | Size (gzipped) |
+|---|---|---|
+| Grid, Off | Nothing | 0 |
+| Shimmer | `shimmer` and `canvas` modules | 2 KB (1.2 KB) |
+| 3D blocks | three.js with the model, and `letters` | 532 KB (131 KB) |
+| 3D wireframe | `wireframe`, `canvas` and `letters` modules | 3 KB (1.7 KB) |
+| Image | `scene` module and `scene.svg` | 42 KB (7 KB) |
+
+To remove a background, delete its entry in `src/data/settings.ts`, its name in `public/settings.js`, its line in `backdrop.ts` and its module. Removing 3D blocks also removes the `three` and `@types/three` packages.
 
 ### Corners
 
@@ -131,7 +155,7 @@ Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled
 
 - The module does nothing when the visitor asks for reduced motion (`prefers-reduced-motion`).
 - The page does not depend on it. Elements that animate in are hidden only after `public/settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
-- Client JavaScript: the bundled module (animation and the Shimmer background) is about 19 KB (7.5 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). Nothing else is loaded.
+- Client JavaScript on every visit: the bundled module (animation and the background loader) is about 20 KB (8 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). A background that draws adds its own module when chosen: see the table under Background.
 
 ## Brand
 
@@ -179,7 +203,7 @@ If whole pages need to render on the server, add the `@astrojs/cloudflare` adapt
 
 ## Notes
 
-- The content security policy in `public/_headers` allows only same-origin scripts, styles, fonts and images. That is why the settings script is a file and `astro.config.mjs` turns off inlined stylesheets and assets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
+- The content security policy in `public/_headers` allows only same-origin scripts, styles, fonts, images and fetches (the Image background fetches `scene.svg`). That is why the settings script is a file and `astro.config.mjs` turns off inlined stylesheets and assets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
 
 ## Licence
 

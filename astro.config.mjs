@@ -11,6 +11,8 @@ export default defineConfig({
     build: {
       // Never inline a script or a font into the page, for the same reason.
       assetsInlineLimit: 0,
+      // three.js is one large chunk, downloaded only when the 3D blocks background is chosen.
+      chunkSizeWarningLimit: 600,
     },
   },
 });
