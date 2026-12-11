@@ -1,17 +1,12 @@
 ---
-import PixelText from "../components/PixelText.astro";
+import Header from "../components/Header.astro";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Page not found: Lipian Labs" description="This page does not exist.">
-  <header class="bar">
-    <a class="bar__brand" href="/" aria-label="Lipian Labs, home">
-      <PixelText text="LL" class="bar__mark" />
-      <span>Lipian Labs</span>
-    </a>
-  </header>
-  <main id="main" class="hero">
-    <h1 class="label">404: page not found</h1>
+  <Header />
+  <main id="main" class="hero frame">
+    <h1 class="caption caption--block">404 / Page not found</h1>
     <p class="hero__lead">There is nothing at this address.</p>
     <p class="hero__links"><a class="button" href="/">Back to the front page</a></p>
   </main>

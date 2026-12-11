@@ -1,6 +1,6 @@
 # Lipian Labs website
 
-The Lipian Labs marketing site: one static page that introduces Lipian Labs and lists its projects. It is built with [Astro](https://astro.build) as fully static output and is meant to be served from Cloudflare Workers static assets. There is no worker code, no server route, no tracker and no third-party script.
+The Lipian Labs marketing site: one static page that introduces Lipian Labs and lists its projects. It is built with [Astro](https://astro.build) as fully static output and is meant to be served from Cloudflare Workers static assets. There is no worker code, no server route, no tracker and no third-party request: fonts and scripts are served from the site itself.
 
 ## Run and build
 
@@ -31,28 +31,80 @@ npm run preview
 | `src/pages/index.astro` | The page. |
 | `src/pages/404.astro` | The not-found page. |
 | `src/data/projects.ts` | The projects list: add a project here. |
+| `src/data/settings.ts` | The colour themes and font sets offered in the settings panel. |
 | `src/components/glyphs.ts`, `PixelText.astro` | The pixel lettering, drawn as an inline SVG in the current text colour. |
-| `src/components/ThemeSwitcher.astro` | The theme radio buttons. |
-| `src/styles/site.css` | All styles, including the four themes. |
-| `public/theme.js` | The only script: applies and remembers the theme. |
+| `src/components/Header.astro`, `SettingsPanel.astro` | The top bar and the settings panel. |
+| `src/styles/` | `site.css` (layout), `themes.css` (colours), `fonts.css` (font files and font sets), `hud.css` (frames, captions, buttons), `settings.css` (the panel). |
+| `src/scripts/motion.ts` | All animation, built on Motion. |
+| `public/settings.js` | Applies and remembers the settings, and opens and closes the panel. |
+| `public/fonts/` | The font files, each folder with its licence. |
 | `public/_headers` | Security headers that Cloudflare adds to every response. |
 | `brand/` | The brand files and the script that draws them. |
 | `wrangler.jsonc` | The Cloudflare deploy configuration. |
 
-## Themes
+## Settings
 
-Each theme is two colours, a background and an ink, set as the CSS variables `--bg` and `--fg` in `src/styles/site.css`.
+The Settings button in the top bar opens a panel with two independent choices: a colour theme and a font set. Both are radio groups, so Tab moves between the groups, the arrow keys change the choice, and Escape closes the panel. Each choice is saved in `localStorage` (`lipian-labs-theme` and `lipian-labs-fonts`) and applied by `public/settings.js` before the first paint, as `data-theme` and `data-fonts` on the `<html>` element.
 
-| Theme | Background | Ink |
+With JavaScript off the Settings button stays hidden and the page shows the Dark theme and the Pixel font set.
+
+### Colour themes
+
+Each theme is two colours, a background and an ink, set as the CSS variables `--bg` and `--fg` in `src/styles/themes.css`. Grid lines and frame lines are mixed from the pair, and text always uses the full ink colour.
+
+| Theme | Background | Ink | Note |
+|---|---|---|---|
+| Dark | `#141414` | `#B8F135` | The brand and the default. |
+| Light | `#B8F135` | `#16210A` | |
+| Paper | `#F4F1DE` | `#141414` | |
+| Crimson | `#C1121F` | `#FDF0D5` | |
+| Phosphor | `#07120B` | `#4DFFA1` | Trial. |
+| Ember | `#150C07` | `#FF7A2F` | Trial. |
+| Pulse | `#14061A` | `#FF5CD6` | Trial. |
+| Auto | | | Dark or Light, following the system setting. |
+
+The three trial themes are there to be compared with the four chosen ones. To remove one, delete its block in `themes.css`, its name in `THEMES` in `public/settings.js`, and its entry in `src/data/settings.ts`. Adding one is the same three places.
+
+### Font sets
+
+A font set is a display face for headings and a text face for everything else, set as `--display` and `--text` in `src/styles/fonts.css`. The pixel wordmark is drawn from `glyphs.ts` and does not change with the font set. A browser downloads a font file only when the chosen set uses it.
+
+| Set | Display | Text |
 |---|---|---|
-| Dark | `#141414` | `#B8F135` |
-| Light | `#B8F135` | `#16210A` |
-| Paper | `#F4F1DE` | `#141414` |
-| Crimson | `#C1121F` | `#FDF0D5` |
+| Pixel (default) | Silkscreen | Space Mono |
+| Techno | Tektur | Chakra Petch |
+| Wide | Michroma | Oxanium |
+| Terminal | VT323 | IBM Plex Mono |
+| Orbital | Orbitron | Rajdhani |
 
-With no saved choice the page follows the system setting: Dark when the system is dark, Light otherwise. `public/theme.js` saves a choice in `localStorage` and sets `data-theme` on the `<html>` element before the first paint. With JavaScript off the switcher stays hidden and the page follows the system setting.
+To remove a set, delete its block in `fonts.css`, its name in `FONT_SETS` in `public/settings.js`, its entry in `src/data/settings.ts`, and the folders in `public/fonts/` that no other set uses.
 
-To add a theme, add a `:root[data-theme="name"]` block in `site.css`, the name in `THEMES` in `public/theme.js`, and a choice in `ThemeSwitcher.astro`.
+## Fonts and licences
+
+Every font is under the SIL Open Font License 1.1, which allows commercial use and redistribution of the font files. The files are the Latin subsets in WOFF2 as published by [Fontsource](https://fontsource.org) from the Google Fonts sources, unmodified, and each folder in `public/fonts/` holds the font's own licence as `OFL.txt`. None of these licences declares a Reserved Font Name.
+
+| Font | Copyright holder | Source | Licence | Files |
+|---|---|---|---|---|
+| Silkscreen | The Silkscreen Project Authors | github.com/googlefonts/silkscreen | OFL-1.1 | 400, 700 |
+| Space Mono | The Space Mono Project Authors | github.com/googlefonts/spacemono | OFL-1.1 | 400, 700 |
+| Tektur | The Tektur Project Authors | github.com/hyvyys/Tektur | OFL-1.1 | variable 400 to 900 |
+| Chakra Petch | The Chakra Petch Project Authors | github.com/m4rc1e/Chakra-Petch | OFL-1.1 | 400, 700 |
+| Michroma | The Michroma Project Authors | github.com/googlefonts/Michroma-font | OFL-1.1 | 400 |
+| Oxanium | The Oxanium Project Authors | github.com/sevmeyer/oxanium | OFL-1.1 | variable 200 to 800 |
+| VT323 | The VT323 Project Authors | npm package `@fontsource/vt323` | OFL-1.1 | 400 |
+| IBM Plex Mono | IBM Corp. | npm package `@fontsource/ibm-plex-mono` | OFL-1.1 | 400, 700 |
+| Orbitron | The Orbitron Project Authors | github.com/theleagueof/orbitron | OFL-1.1 | variable 400 to 900 |
+| Rajdhani | Indian Type Foundry | npm package `@fontsource/rajdhani` | OFL-1.1 | 500, 700 |
+
+A font is added only if its own licence text allows commercial use and redistribution of the font file: SIL OFL, Apache-2.0, or public domain or CC0. A listing's "free" tag is not enough.
+
+## Motion
+
+Animation uses [Motion](https://motion.dev) (the `motion` package, MIT), bundled into the site by Astro. `src/scripts/motion.ts` draws the wordmark in, reveals sections as they scroll into view, lifts project cards on hover, presses buttons, opens and closes the settings panel, and eases a theme or font change.
+
+- The module does nothing when the visitor asks for reduced motion (`prefers-reduced-motion`).
+- The page does not depend on it. Elements that animate in are hidden only after `public/settings.js` has run, and are shown again if the module has not arrived within 2.5 seconds.
+- Client JavaScript: the animation module is about 17 KB (7 KB gzipped) and `public/settings.js` is about 5 KB (2 KB gzipped). Nothing else is loaded.
 
 ## Brand
 
@@ -100,8 +152,8 @@ If whole pages need to render on the server, add the `@astrojs/cloudflare` adapt
 
 ## Notes
 
-- The content security policy in `public/_headers` allows only same-origin scripts, styles and images. That is why the theme script is a file and `astro.config.mjs` turns off inlined stylesheets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
+- The content security policy in `public/_headers` allows only same-origin scripts, styles, fonts and images. That is why the settings script is a file and `astro.config.mjs` turns off inlined stylesheets and assets. `astro preview` does not apply `_headers`; `npx wrangler dev` does.
 
 ## Licence
 
-MIT. See `LICENSE`. Copyright (c) 2026 Lipian Labs.
+The site's code is MIT. See `LICENSE`. Copyright (c) 2026 Lipian Labs. The fonts in `public/fonts/` keep their own licences, listed above.

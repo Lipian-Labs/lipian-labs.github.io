@@ -7,4 +7,10 @@ export default defineConfig({
     // Keep styles in files so the content security policy needs no 'unsafe-inline'.
     inlineStylesheets: "never",
   },
+  vite: {
+    build: {
+      // Never inline a script or a font into the page, for the same reason.
+      assetsInlineLimit: 0,
+    },
+  },
 });

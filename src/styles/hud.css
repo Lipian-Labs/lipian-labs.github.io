@@ -1,0 +1,86 @@
+/* The heads-up-display pieces: frames with corner marks, captions and buttons. */
+
+/* A thin frame with a heavier mark in each corner. */
+.frame {
+  --mark: 0.9rem;
+  position: relative;
+  border: 1px solid var(--line);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fg), var(--fg)) top left / var(--mark) var(--edge),
+    linear-gradient(var(--fg), var(--fg)) top left / var(--edge) var(--mark),
+    linear-gradient(var(--fg), var(--fg)) top right / var(--mark) var(--edge),
+    linear-gradient(var(--fg), var(--fg)) top right / var(--edge) var(--mark),
+    linear-gradient(var(--fg), var(--fg)) bottom left / var(--mark) var(--edge),
+    linear-gradient(var(--fg), var(--fg)) bottom left / var(--edge) var(--mark),
+    linear-gradient(var(--fg), var(--fg)) bottom right / var(--mark) var(--edge),
+    linear-gradient(var(--fg), var(--fg)) bottom right / var(--edge) var(--mark);
+  background-repeat: no-repeat;
+}
+
+/* Small uppercase caption. */
+.caption {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.caption--block {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: var(--edge) solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button--plain,
+.button:hover {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.button--plain:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.button[hidden] {
+  display: none;
+}
+
+/* The line that crosses the page when the theme changes. */
+.sweep {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 22vh;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--fg) 45%, transparent) 92%, var(--fg));
+}

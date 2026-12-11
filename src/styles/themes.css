@@ -1,0 +1,45 @@
+/* Colour themes: two colours each, a background and an ink. Lines and grids are mixed from the pair.
+   Dark is the brand and the default. The selectors are not tied to :root so a swatch can show its own theme. */
+:root,
+[data-theme="dark"] {
+  --bg: #141414;
+  --fg: #b8f135;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #b8f135;
+  --fg: #16210a;
+  color-scheme: light;
+}
+
+[data-theme="paper"] {
+  --bg: #f4f1de;
+  --fg: #141414;
+  color-scheme: light;
+}
+
+[data-theme="crimson"] {
+  --bg: #c1121f;
+  --fg: #fdf0d5;
+  color-scheme: dark;
+}
+
+/* Trial themes, offered for comparison. */
+[data-theme="phosphor"] {
+  --bg: #07120b;
+  --fg: #4dffa1;
+  color-scheme: dark;
+}
+
+[data-theme="ember"] {
+  --bg: #150c07;
+  --fg: #ff7a2f;
+  color-scheme: dark;
+}
+
+[data-theme="pulse"] {
+  --bg: #14061a;
+  --fg: #ff5cd6;
+  color-scheme: dark;
+}
